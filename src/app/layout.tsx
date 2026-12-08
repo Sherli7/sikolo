@@ -3,6 +3,7 @@ import { Montserrat, Playfair_Display } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { LOCALE } from "@/i18n/request";
+import { urlDuSite } from "@/lib/site";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -21,8 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations({ locale: LOCALE, namespace: "accueil.meta" });
   const marque = await getTranslations({ locale: LOCALE, namespace: "marque" });
   return {
+    metadataBase: new URL(urlDuSite()),
     title: { default: t("titre"), template: `%s — ${marque("nom")}` },
     description: t("description"),
+    openGraph: { siteName: marque("nom"), locale: "fr_FR", type: "website" },
   };
 }
 

@@ -45,6 +45,14 @@ describe("traiterDemande", () => {
     expect(inserer).not.toHaveBeenCalled();
   });
 
+  it("signale les champs invalides même si l'envoi est rapide (personne pressée, pas un robot)", async () => {
+    const inserer = vi.fn();
+    const etat = await traiterDemande(formulaire({ duree: "800" }), { inserer });
+    expect(etat.statut).toBe("erreur");
+    expect(etat.erreurs).toHaveProperty("email");
+    expect(inserer).not.toHaveBeenCalled();
+  });
+
   it("enregistre quand la durée est inconnue (navigateur sans JavaScript)", async () => {
     const inserer = vi.fn().mockResolvedValue({ ok: true });
     const etat = await traiterDemande(formulaire({ ...VALIDE, duree: "" }), { inserer });

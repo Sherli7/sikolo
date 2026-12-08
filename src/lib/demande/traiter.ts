@@ -26,22 +26,30 @@ function lireChamps(formData: FormData) {
   return valeurs;
 }
 
-function ressembleAUnRobot(formData: FormData): boolean {
+function champPiegeRempli(formData: FormData): boolean {
   const piege = formData.get("site_web");
-  if (typeof piege === "string" && piege.trim() !== "") return true;
-  const duree = Number(formData.get("duree"));
+  return typeof piege === "string" && piege.trim() !== "";
+}
+
+function envoiTropRapide(formData: FormData): boolean {
+  const brut = formData.get("duree");
   // Durée absente ou illisible (navigateur sans JavaScript) : on ne bloque pas une personne réelle.
-  const dureeConnue = formData.get("duree") !== "" && Number.isFinite(duree);
-  return dureeConnue && duree < DELAI_MINIMAL_MS;
+  if (typeof brut !== "string" || brut.trim() === "") return false;
+  const duree = Number(brut);
+  return Number.isFinite(duree) && duree < DELAI_MINIMAL_MS;
 }
 
 export async function traiterDemande(formData: FormData, { inserer }: { inserer: Inserer }): Promise<EtatFormulaire> {
   // Aux robots, on répond comme à une personne : rien ne leur indique qu'ils ont été repérés.
-  if (ressembleAUnRobot(formData)) return { statut: "succes" };
+  if (champPiegeRempli(formData)) return { statut: "succes" };
 
+  // La validation passe avant le filtre de délai : une personne pressée qui envoie un
+  // formulaire incomplet doit voir ses erreurs, pas un faux accusé de réception.
   const valeurs = lireChamps(formData);
   const resultat = validerDemande(valeurs);
   if (!resultat.succes) return { statut: "erreur", erreurs: resultat.erreurs, message: "champs", valeurs };
+
+  if (envoiTropRapide(formData)) return { statut: "succes" };
 
   try {
     const { ok } = await inserer(resultat.donnees);

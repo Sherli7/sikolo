@@ -16,8 +16,8 @@ export async function AppelDiagnostic({ pole, libelle, variante = "default" }: P
       variant={variante === "inverse" ? "default" : variante}
       className={
         variante === "inverse"
-          ? "h-11 bg-white px-5 text-base text-bleu-fonce hover:bg-creme"
-          : "h-11 px-5 text-base"
+          ? "h-auto min-h-11 bg-white px-5 py-2 text-base whitespace-normal text-bleu-fonce hover:bg-creme"
+          : "h-auto min-h-11 px-5 py-2 text-base whitespace-normal"
       }
     >
       <Link href={href}>{libelle ?? t("demanderDiagnostic")}</Link>

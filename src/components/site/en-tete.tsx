@@ -12,7 +12,7 @@ export async function EnTete() {
   return (
     <header className="border-b border-border bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex items-center gap-3" aria-label={`${marque("nom")} — ${t("accueil")}`}>
+        <Link href="/" className="flex items-center gap-3">
           <Image src="/logo.png" alt="" width={48} height={48} priority className="size-12" />
           <span className="flex flex-col leading-tight">
             <span className="font-titre text-xl font-semibold tracking-widest text-bleu-fonce">
