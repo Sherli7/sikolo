@@ -26,7 +26,7 @@ export function LiensNavigation({ className, lienClassName, onNavigate }: Props)
               aria-current={actif ? "page" : undefined}
               onClick={onNavigate}
               className={cn(
-                "rounded-md px-2 py-1 text-sm font-medium text-texte hover:text-bleu-fonce hover:underline",
+                "rounded-md px-2 py-1 text-sm font-medium whitespace-nowrap text-texte hover:text-bleu-fonce hover:underline",
                 actif && "text-bleu-fonce underline decoration-2",
                 lienClassName,
               )}

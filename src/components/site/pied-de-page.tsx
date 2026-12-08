@@ -29,7 +29,7 @@ export async function PiedDePage({ parametres, reseaux = [] }: Props) {
         </div>
         {coordonnees.length > 0 && (
           <div>
-            <h2 className="text-sm font-semibold tracking-wide uppercase">{t("coordonnees")}</h2>
+            <h2 className="font-texte text-base font-semibold">{t("coordonnees")}</h2>
             <dl className="mt-3 space-y-2 text-sm">
               {coordonnees.map(({ cle, contenu }) => (
                 <div key={cle}>
@@ -43,7 +43,7 @@ export async function PiedDePage({ parametres, reseaux = [] }: Props) {
         <div className="space-y-6">
           {reseaux.length > 0 && (
             <div>
-              <h2 className="text-sm font-semibold tracking-wide uppercase">{t("reseaux")}</h2>
+              <h2 className="font-texte text-base font-semibold">{t("reseaux")}</h2>
               <ul className="mt-3 space-y-2 text-sm">
                 {reseaux.map((r) => (
                   <li key={r.url}>
@@ -57,7 +57,7 @@ export async function PiedDePage({ parametres, reseaux = [] }: Props) {
             </div>
           )}
           <div>
-            <h2 className="text-sm font-semibold tracking-wide uppercase">{t("legal")}</h2>
+            <h2 className="font-texte text-base font-semibold">{t("legal")}</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link href="/mentions-legales" className="text-bleu-fonce underline">

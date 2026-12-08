@@ -21,11 +21,11 @@ export async function EnTete() {
             <span className="text-xs tracking-[0.2em] text-texte uppercase">{marque("descripteur")}</span>
           </span>
         </Link>
-        <nav aria-label={t("principale")} className="hidden md:block">
+        <nav aria-label={t("principale")} className="hidden lg:block">
           <LiensNavigation className="flex items-center gap-1 lg:gap-3" />
         </nav>
         <div className="flex items-center gap-2">
-          <Button asChild size="lg" className="hidden lg:inline-flex">
+          <Button asChild size="lg" className="hidden xl:inline-flex">
             <Link href="/contact">{t("demanderDiagnostic")}</Link>
           </Button>
           <MenuMobile />
