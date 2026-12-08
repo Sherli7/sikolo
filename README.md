@@ -13,7 +13,8 @@ Cadrage : [`docs/cadrage-phase-0.md`](docs/cadrage-phase-0.md).
 ```bash
 npm install
 npx supabase start          # démarre Supabase en local (Docker)
-cp .env.example .env.local  # puis y reporter l'URL et la clé « anon » affichées
+cp .env.example .env.local  # puis y reporter l'URL, la clé « anon » et la clé « service_role »
+                            # (`npx supabase status -o env` : API_URL, ANON_KEY, SERVICE_ROLE_KEY)
 npx supabase db reset       # applique les migrations et les données initiales
 npm run dev                 # http://localhost:3000
 ```
