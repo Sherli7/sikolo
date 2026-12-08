@@ -1,0 +1,331 @@
+{
+  "marque": {
+    "nom": "SIKOLO Agence Conseil",
+    "nomCourt": "SIKOLO",
+    "descripteur": "Agence Conseil",
+    "slogan": "Le savoir au service de la transformation",
+    "signature": "Conseiller aujourd’hui, valoriser demain.",
+    "logoAlt": "Logotype de SIKOLO Agence Conseil"
+  },
+  "navigation": {
+    "principale": "Navigation principale",
+    "evitement": "Aller au contenu",
+    "ouvrirMenu": "Ouvrir le menu",
+    "fermerMenu": "Fermer le menu",
+    "menu": "Menu",
+    "accueil": "Accueil",
+    "agence": "L’agence",
+    "poles": "Nos pôles",
+    "methode": "Notre méthode",
+    "formules": "Formules",
+    "contact": "Contact",
+    "demanderDiagnostic": "Demander un diagnostic"
+  },
+  "pied": {
+    "coordonnees": "Coordonnées",
+    "reseaux": "Réseaux sociaux",
+    "email": "E-mail",
+    "telephone": "Téléphone",
+    "adresse": "Adresse",
+    "legal": "Informations légales",
+    "mentionsLegales": "Mentions légales",
+    "confidentialite": "Politique de confidentialité",
+    "nouvelOnglet": "(nouvel onglet)"
+  },
+  "verbes": {
+    "titre": "La promesse se dit en quatre verbes",
+    "ordre": "L’ordre évite de proposer d’emblée une solution technique à un problème d’organisation.",
+    "liste": {
+      "diagnostiquer": {
+        "verbe": "Diagnostiquer",
+        "definition": "comprendre l’existant avant de proposer"
+      },
+      "structurer": {
+        "verbe": "Structurer",
+        "definition": "organiser supports, contenus, responsabilités et circuits"
+      },
+      "transmettre": {
+        "verbe": "Transmettre",
+        "definition": "former les équipes pour qu’elles gardent la main"
+      },
+      "transformer": {
+        "verbe": "Transformer",
+        "definition": "accompagner la mise en œuvre progressive"
+      }
+    }
+  },
+  "valeurs": {
+    "titre": "Nos valeurs",
+    "liste": {
+      "savoir": { "nom": "Savoir" },
+      "integrite": {
+        "nom": "Intégrité",
+        "precision": "L’intégrité exige des règles de confidentialité sur les données des clients et une présentation honnête des résultats, même peu flatteurs."
+      },
+      "excellence": { "nom": "Excellence" },
+      "innovation": { "nom": "Innovation" },
+      "responsabilite": {
+        "nom": "Responsabilité",
+        "precision": "La responsabilité s’applique avant tout à l’intelligence artificielle, avec vérification humaine de toute production et refus de saisir des données sensibles dans des outils publics."
+      },
+      "proximite": { "nom": "Proximité" }
+    }
+  },
+  "accueil": {
+    "meta": {
+      "titre": "SIKOLO Agence Conseil — Le savoir au service de la transformation",
+      "description": "Cabinet spécialisé dans l’accompagnement des institutions académiques : communication institutionnelle, transformation numérique et usage approprié de l’intelligence artificielle."
+    },
+    "surtitre": "Agence conseil des institutions académiques",
+    "intro": "SIKOLO accompagne les universités, instituts, grandes écoles et centres de recherche dans trois domaines : la communication institutionnelle, la transformation numérique et l’usage approprié de l’intelligence artificielle.",
+    "polesTitre": "Cinq pôles de services",
+    "polesLien": "Découvrir les pôles",
+    "methodeTitre": "Une méthode d’audit à trois niveaux",
+    "methodeTexte": "Les conditions, ce qui est émis, ce qui est reçu : la mise en regard des trois niveaux dit où se situe la cause de chaque difficulté.",
+    "methodeLien": "Découvrir la méthode",
+    "appelTitre": "Commencer par un diagnostic",
+    "appelTexte": "Court, le diagnostic initial vérifie l’existant pour décider si une mission complète est utile et sur quel périmètre."
+  },
+  "agence": {
+    "meta": {
+      "titre": "L’agence",
+      "description": "SIKOLO Agence Conseil : un cabinet spécialisé dans les institutions académiques, sa promesse en quatre verbes et ses six valeurs."
+    },
+    "titre": "L’agence",
+    "presentation": "SIKOLO Agence Conseil est conçu comme un cabinet spécialisé dans l’accompagnement des institutions académiques et éducatives (universités, instituts, grandes écoles, centres de recherche), dans trois domaines : la communication institutionnelle, la transformation numérique et l’usage approprié de l’intelligence artificielle.",
+    "specialisation": "La spécialisation est un choix : elle mise sur une compréhension de ces institutions (publics multiples, informations diverses, besoin d’une parole identifiable, articulation de la communication interne et externe).",
+    "missionTitre": "Mission",
+    "mission": "Accompagner les organisations dans le diagnostic de leurs pratiques, la structuration de leur communication, l’amélioration de leurs dispositifs numériques, le développement de leurs compétences et l’intégration raisonnée de nouveaux outils.",
+    "visionTitre": "Vision",
+    "vision": "Contribuer à la transformation responsable des institutions académiques.",
+    "propositionTitre": "Proposition de valeur",
+    "proposition": "Aider les institutions académiques à comprendre leurs pratiques numériques, structurer leur communication, professionnaliser leurs dispositifs, renforcer les compétences de leurs équipes et utiliser les technologies émergentes de façon appropriée.",
+    "propositionPrecision": "La proposition de valeur ne réside pas dans la seule production de contenus, que de nombreux prestataires savent fournir, mais dans la capacité de comprendre le système où les contenus sont décidés, produits, diffusés et reçus.",
+    "transfertTitre": "Le transfert de compétences",
+    "transfert": "Un principe distingue le conseil de la prestation : le transfert de compétences. L’agence ne doit pas créer de dépendance durable : une mission réussie est une mission après laquelle l’équipe accompagnée comprend mieux ses dispositifs et peut en conduire une partie seule.",
+    "nomTitre": "Le nom SIKOLO",
+    "nom": "Le terme sikolo renvoie à l’école, aux études ou à l’apprentissage ; cette proximité de sens est cohérente avec un secteur dont la mission est de produire, transmettre et organiser le savoir, et installe l’agence dans la posture de l’expert qui met son savoir au service des institutions, comme l’école transmet ce qu’elle sait.",
+    "nomDescripteur": "SIKOLO ne décrit aucune prestation, c’est le descripteur « Agence Conseil » qui porte la fonction, et le nom pourra demeurer si l’offre évolue.",
+    "signatureTitre": "Notre signature",
+    "signatureExplication": "Conseiller renvoie à diagnostiquer et structurer, valoriser à transmettre et transformer."
+  },
+  "poles": {
+    "meta": {
+      "titre": "Nos pôles",
+      "description": "Audit et diagnostic numérique, conseil et structuration, accompagnement et gestion des plateformes, formation, intelligence artificielle responsable."
+    },
+    "titre": "Nos pôles",
+    "intro": "L’offre suit la logique des quatre verbes et compte cinq pôles.",
+    "porteEntree": "Porte d’entrée",
+    "livrables": "Livrables",
+    "liste": {
+      "audit": {
+        "libelle": "L’audit et le diagnostic numérique",
+        "description": "L’audit et le diagnostic numérique, porte d’entrée, portent sur le site, les réseaux sociaux, l’identité, les contenus, l’interactivité, l’organisation, les usages et l’articulation des dispositifs.",
+        "livrables": "Une cartographie des dispositifs et un rapport d’audit assorti de recommandations hiérarchisées."
+      },
+      "conseil": {
+        "libelle": "Le conseil et la structuration",
+        "description": "Le conseil et la structuration couvrent la stratégie et le plan de communication, la ligne et le calendrier éditoriaux, les circuits de validation, la désignation et l’identité, avec une charte graphique et des modèles de contenus."
+      },
+      "accompagnement": {
+        "libelle": "L’accompagnement et la gestion des plateformes",
+        "description": "L’accompagnement et la gestion des plateformes vont du conseil à la gestion déléguée lorsque le contrat la prévoit, avec la production de sites et de supports d’identité."
+      },
+      "formation": {
+        "libelle": "La formation",
+        "description": "La formation porte sur la communication institutionnelle numérique, les médias sociaux, la production de contenus, la stratégie éditoriale, la lecture des statistiques et la communication de crise."
+      },
+      "ia-responsable": {
+        "libelle": "L’intelligence artificielle responsable",
+        "description": "Le pôle intelligence artificielle responsable propose sensibilisation, repérage des tâches concernées, consignes de travail et règles d’encadrement."
+      }
+    },
+    "demanderPourCePole": "Demander un diagnostic pour ce pôle"
+  },
+  "methode": {
+    "meta": {
+      "titre": "Notre méthode",
+      "description": "Un audit à trois niveaux — les conditions, ce qui est émis, ce qui est reçu — et une mission en cinq temps, jusqu’au plan d’action."
+    },
+    "titre": "Notre méthode",
+    "intro": "Une agence conseil se distingue d’un prestataire de production par sa méthode, c’est-à-dire par la manière dont elle passe d’une demande à un diagnostic, puis à une recommandation applicable.",
+    "niveauxTitre": "Trois niveaux d’analyse",
+    "niveauxIntro": "L’audit distingue les conditions de la communication, ce qui est émis et ce qui est reçu.",
+    "question": "La question",
+    "moyens": "Les moyens",
+    "niveaux": {
+      "conditions": {
+        "numero": "Niveau 1",
+        "titre": "Les conditions",
+        "question": "Qui décide, avec quels moyens techniques, humains et organisationnels, et sur la base de quels documents ?",
+        "moyens": "Entretiens avec le décideur et les agents, lecture des textes d’organisation et de cadrage, inventaire des moyens (connexion, énergie, équipement, effectifs). La première question porte sur les propriétaires et les accès : site, domaine, comptes."
+      },
+      "emis": {
+        "numero": "Niveau 2",
+        "titre": "Ce qui est émis",
+        "question": "Que montrent réellement le site et les réseaux, à quel rythme et avec quelle cohérence d’identité ?",
+        "moyens": "Observation datée avec captures d’écran, relevé des publications, lecture de l’identité émise."
+      },
+      "recu": {
+        "numero": "Niveau 3",
+        "titre": "Ce qui est reçu",
+        "question": "Que savent, utilisent et attendent les publics, et que pensent-ils des réponses qu’ils obtiennent ?",
+        "moyens": "Questionnaire court à modalités communes, lecture des commentaires, entretiens ciblés."
+      }
+    },
+    "synthese": "La mise en regard des trois niveaux dit enfin où se situe la cause de chaque difficulté, et débouche sur un rapport d’audit, des recommandations hiérarchisées et un plan d’action.",
+    "sourcesTitre": "Distinguer les sources",
+    "sources": "Chaque constat est rattaché à sa nature : le fait observé, la déclaration, la prescription ou la perception.",
+    "tempsTitre": "Une mission en cinq temps",
+    "tempsIntro": "La mission suit cinq temps.",
+    "temps": {
+      "cadrage": {
+        "titre": "Cadrage",
+        "texte": "Le cadrage fixe le mandat, le périmètre, l’interlocuteur qui décide et la confidentialité, avant toute observation."
+      },
+      "recueil": {
+        "titre": "Recueil",
+        "texte": "Le recueil mobilise les trois niveaux sans les confondre."
+      },
+      "analyse": {
+        "titre": "Analyse",
+        "texte": "L’analyse met les données en regard avec prudence : elle compare des données de natures différentes et ne démontre aucune cause."
+      },
+      "restitution": {
+        "titre": "Restitution",
+        "texte": "La restitution classe les recommandations selon l’effet attendu, l’effort demandé et la part qui dépend d’une décision de l’organisation : les actions peu coûteuses que le service conduit seul passent avant celles qui supposent un arbitrage de la direction."
+      },
+      "plan-action": {
+        "titre": "Plan d’action",
+        "texte": "Le plan d’action désigne pour chaque action une personne responsable, une échéance et un indicateur."
+      }
+    }
+  },
+  "formules": {
+    "meta": {
+      "titre": "Formules",
+      "description": "Pack diagnostic, pack structuration, pack accompagnement, pack intelligence artificielle responsable et pack transformation."
+    },
+    "titre": "Formules",
+    "intro": "Cinq formules regroupent nos prestations.",
+    "recommandee": "Porte d’entrée recommandée",
+    "contenu": "Contenu",
+    "tarif": "Tarif indicatif",
+    "personnalisee": "Une proposition personnalisée reste possible.",
+    "liste": {
+      "diagnostic": {
+        "nom": "Pack diagnostic",
+        "contenu": "Audit, rapport, recommandations hiérarchisées."
+      },
+      "structuration": {
+        "nom": "Pack structuration",
+        "contenu": "Audit, stratégie, ligne et calendrier éditoriaux."
+      },
+      "accompagnement": {
+        "nom": "Pack accompagnement",
+        "contenu": "Un accompagnement mensuel, du conseil à la gestion déléguée des plateformes lorsque le contrat la prévoit."
+      },
+      "ia-responsable": {
+        "nom": "Pack intelligence artificielle responsable",
+        "contenu": "Diagnostic des usages, formation, consignes, règles."
+      },
+      "transformation": {
+        "nom": "Pack transformation",
+        "contenu": "Sur devis, pour un accompagnement qui combine plusieurs pôles."
+      }
+    },
+    "unites": {
+      "forfait": "",
+      "jour": "par jour",
+      "session": "par session",
+      "mois": "par mois"
+    },
+    "surDevis": "Sur devis"
+  },
+  "contact": {
+    "meta": {
+      "titre": "Demander un diagnostic",
+      "description": "Présentez votre institution et votre besoin : demande de diagnostic auprès de SIKOLO Agence Conseil."
+    },
+    "titre": "Demander un diagnostic",
+    "intro": "Présentez votre institution et votre besoin. Les informations transmises restent confidentielles.",
+    "obligatoire": "obligatoire",
+    "champsObligatoires": "Tous les champs sont obligatoires, sauf le pôle concerné.",
+    "champs": {
+      "institution": "Institution",
+      "nom": "Nom et prénom",
+      "fonction": "Fonction",
+      "email": "Adresse e-mail",
+      "telephone": "Téléphone",
+      "besoin": "Votre besoin",
+      "besoinAide": "Quelques lignes suffisent : contexte, supports concernés, ce que vous attendez.",
+      "pole": "Pôle concerné",
+      "poleVide": "Je ne sais pas encore",
+      "consentement": "J’accepte que ces informations soient utilisées pour traiter ma demande, dans les conditions décrites par la politique de confidentialité."
+    },
+    "lienConfidentialite": "Lire la politique de confidentialité",
+    "envoyer": "Envoyer la demande",
+    "envoiEnCours": "Envoi en cours…",
+    "succesTitre": "Demande bien reçue",
+    "succesTexte": "Merci. Votre demande de diagnostic est enregistrée ; nous vous répondrons à l’adresse e-mail indiquée.",
+    "erreurTitre": "La demande n’a pas été envoyée",
+    "erreurChamps": "Corrigez les champs signalés ci-dessous.",
+    "erreurServeur": "Un incident technique a empêché l’envoi. Vos informations sont conservées dans le formulaire : réessayez dans un instant.",
+    "erreurs": {
+      "institution": "Indiquez le nom de l’institution (2 à 200 caractères).",
+      "nom": "Indiquez votre nom (2 à 200 caractères).",
+      "fonction": "Indiquez votre fonction (2 à 200 caractères).",
+      "email": "Indiquez une adresse e-mail valide.",
+      "telephone": "Indiquez un numéro de téléphone valide (chiffres, espaces, +, points, tirets ou parenthèses).",
+      "besoin": "Décrivez votre besoin (10 à 5 000 caractères).",
+      "pole": "Choisissez un pôle dans la liste.",
+      "consentement": "Votre accord est nécessaire pour traiter la demande."
+    },
+    "autresMoyens": "Nous joindre autrement"
+  },
+  "legal": {
+    "aCompleter": "À compléter",
+    "mentions": {
+      "meta": {
+        "titre": "Mentions légales",
+        "description": "Mentions légales du site de SIKOLO Agence Conseil."
+      },
+      "titre": "Mentions légales",
+      "editeurTitre": "Éditeur du site",
+      "editeur": "Raison sociale, forme juridique, numéro d’immatriculation, adresse du siège.",
+      "publicationTitre": "Responsable de la publication",
+      "publication": "Nom et qualité de la personne responsable de la publication.",
+      "hebergementTitre": "Hébergement",
+      "hebergement": "Application hébergée par Vercel Inc. ; données hébergées par Supabase, région Union européenne (Paris).",
+      "hebergementComplement": "Adresses postales des hébergeurs.",
+      "proprieteTitre": "Propriété intellectuelle",
+      "propriete": "Le nom, le logotype et les contenus de ce site sont la propriété de SIKOLO Agence Conseil. Toute reproduction sans autorisation est interdite."
+    },
+    "confidentialite": {
+      "meta": {
+        "titre": "Politique de confidentialité",
+        "description": "Comment SIKOLO Agence Conseil traite les informations transmises par le formulaire de demande de diagnostic."
+      },
+      "titre": "Politique de confidentialité",
+      "responsableTitre": "Responsable du traitement",
+      "responsable": "Identité et coordonnées du responsable du traitement.",
+      "donneesTitre": "Données recueillies",
+      "donnees": "Le formulaire « Demander un diagnostic » recueille : le nom de l’institution, vos nom et prénom, votre fonction, votre adresse e-mail, votre numéro de téléphone, la description de votre besoin et, si vous l’indiquez, le pôle concerné.",
+      "finaliteTitre": "Finalité",
+      "finalite": "Ces informations servent uniquement à étudier votre demande et à vous recontacter. Elles ne sont ni vendues ni cédées, et ne sont pas utilisées à des fins de prospection sans votre accord.",
+      "conservationTitre": "Durée de conservation",
+      "conservation": "Une demande qui ne donne pas lieu à une mission est conservée 12 mois au plus, puis supprimée.",
+      "hebergementTitre": "Hébergement et sécurité",
+      "hebergement": "Les données sont hébergées par Supabase, région Union européenne (Paris). L’accès en est réservé aux membres habilités de l’agence.",
+      "droitsTitre": "Vos droits",
+      "droits": "Vous pouvez demander l’accès à vos données, leur rectification ou leur suppression.",
+      "droitsContact": "Adresse à laquelle exercer ces droits."
+    }
+  },
+  "erreur404": {
+    "titre": "Page introuvable",
+    "texte": "La page demandée n’existe pas ou a été déplacée.",
+    "retour": "Retour à l’accueil"
+  }
+}

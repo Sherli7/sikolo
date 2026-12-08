@@ -1,0 +1,54 @@
+# Textes du site qui ne sont pas repris mot pour mot du mémoire
+
+Tous les autres textes de `messages/fr.json` sont des citations exactes du chapitre 6 (pp. 112–132).
+Légende : **R** = reformulation d'un passage du mémoire · **A** = ajout (absent du mémoire) · **O** = omission volontaire dans un passage repris.
+
+| Clé | Type | Texte du site | Passage du mémoire / raison |
+|---|---|---|---|
+| `marque.logoAlt` | A | Logotype de SIKOLO Agence Conseil | Accessibilité |
+| `navigation.*`, `pied.*` | A | libellés de navigation | Interface ; « Demander un diagnostic » vient du prompt |
+| `verbes.liste.*.verbe` | R | Diagnostiquer, Structurer… | Majuscule initiale ; définitions mot pour mot (§ 1.1) |
+| `valeurs.titre` | A | Nos valeurs | Titre de section |
+| `valeurs.liste.*.precision` | R | L'intégrité exige… / La responsabilité s'applique… | Majuscule initiale, phrase autonome (§ 1.1) |
+| `accueil.meta.*` | R | — | Résumé du § 1.1 pour les moteurs de recherche |
+| `accueil.surtitre` | A | Agence conseil des institutions académiques | Accroche |
+| `accueil.intro` | R | SIKOLO accompagne les universités… | § 1.1, « SIKOLO Agence Conseil est conçu comme un cabinet spécialisé… » |
+| `accueil.polesTitre` | R | Cinq pôles de services | § 1.3, « avec cinq pôles de services » |
+| `accueil.methodeTitre`, `accueil.methodeTexte` | R | — | § 2.2 et § 2.4 |
+| `accueil.appelTitre` | A | Commencer par un diagnostic | Appel à l'action |
+| `accueil.appelTexte` | R | Court, le diagnostic initial vérifie l'existant… | § 4.1, « Le diagnostic initial, court et peu coûteux, vérifie le premier niveau et un échantillon du deuxième pour décider si une mission complète est utile et sur quel périmètre. » |
+| `*.meta.description` | R | — | Résumés pour les moteurs de recherche |
+| `agence.specialisation` | R + O | La spécialisation est un choix : elle mise sur une compréhension… | § 1.1 ; omis : « elle écarte la clientèle généraliste, où une agence débutante n'aurait aucun signe distinctif » (registre interne) |
+| `agence.mission` | R | Accompagner les organisations… | § 1.1, « La mission est d'accompagner… » |
+| `agence.vision` | R | Contribuer à la transformation responsable… | § 1.1, « la vision, de contribuer à… » |
+| `agence.proposition` | R | Aider les institutions académiques… | § 2.3, majuscule initiale |
+| `agence.propositionPrecision` | R | La proposition de valeur ne réside pas… | § 2.3, « Elle ne réside pas… » (sujet explicité) |
+| `agence.nom` | O | Le terme sikolo renvoie à l'école… | § 1.2 ; omis : « que nous rattachons au contexte camerounais et au bulu (sens à confirmer par une source linguistique) » et « Nous le traitons comme une unité lexicale globale… » |
+| `agence.signatureExplication` | R | Conseiller renvoie à… | § 1.3, majuscule initiale |
+| `poles.porteEntree`, `poles.livrables`, `poles.demanderPourCePole` | A | — | Interface |
+| `poles.liste.ia-responsable.libelle` | R | L'intelligence artificielle responsable | § 2.3, « Le pôle intelligence artificielle responsable » |
+| `poles.liste.audit.livrables` | R | Une cartographie des dispositifs et un rapport… | § 2.3, « livrent une cartographie… » |
+| (pôle IA) | O | — | Omis : « Le pôle intelligence artificielle responsable est le moins fondé… » (§ 2.3, analyse interne) |
+| `methode.niveauxTitre` | A | Trois niveaux d'analyse | Titre de section |
+| `methode.niveauxIntro` | R | L'audit distingue les conditions de la communication… | § 2.2, « Le modèle du chapitre 1 distinguait… » |
+| `methode.niveaux.*.titre` | R | Les conditions / Ce qui est émis / Ce qui est reçu | § 2.2 et prompt |
+| `methode.niveaux.*.question` | R | questions à la forme interrogative | § 2.4, « Le premier niveau demande qui décide… » |
+| `methode.niveaux.conditions.moyens` | R | … La première question porte sur les propriétaires et les accès : site, domaine, comptes. | § 2.4, « faire de l'inventaire des propriétaires et des accès (site, domaine, comptes) […] la première question du premier niveau » |
+| `methode.niveaux.emis.moyens` | O | … lecture de l'identité émise. | § 2.4 ; omis : « par le prisme de Kapferer » (référence académique) |
+| `methode.sourcesTitre`, `methode.sources` | R | Chaque constat est rattaché à sa nature… | § 2.4, « la règle qui sépare le fait observé, la déclaration, la prescription et la perception » |
+| `methode.tempsTitre` | A | Une mission en cinq temps | Titre de section |
+| `methode.temps.*.titre` | R | Cadrage, Recueil… | § 2.4, noms des cinq temps |
+| `methode.temps.analyse.texte` | R | L'analyse met les données en regard avec prudence… | § 2.4 ; « avec la même prudence que dans ce mémoire » → « avec prudence » |
+| `methode.temps.plan-action.texte` | R | … pour chaque action… | § 2.4, « pour chacune » |
+| `formules.intro` | R | Cinq formules regroupent nos prestations. | § 4.2, « Cinq formules regroupent ces prestations » |
+| `formules.recommandee` | R | Porte d'entrée recommandée | § 4.2, « la porte d'entrée recommandée » |
+| `formules.contenu`, `formules.tarif`, `formules.unites`, `formules.surDevis` | A | — | Interface |
+| `formules.liste.*.nom` | R | Pack diagnostic… | § 4.2, majuscule initiale |
+| `formules.liste.*.contenu` (diagnostic, structuration) | R | Audit, rapport… | § 4.2, majuscule initiale et point final |
+| `formules.liste.accompagnement.contenu` | A | Un accompagnement mensuel, du conseil à la gestion déléguée… | Le mémoire ne décrit pas le contenu du pack ; repris du pôle 3 (§ 2.3) |
+| `formules.liste.ia-responsable.contenu` | R | Diagnostic des usages, formation, consignes, règles. | Tableau 3 |
+| `formules.liste.transformation.contenu` | A | Sur devis, pour un accompagnement qui combine plusieurs pôles. | Le mémoire dit seulement « sur devis » |
+| (formule diagnostic) | O | — | Omis : « qui engage peu le client et documente une première référence » (registre interne) |
+| `contact.*` | A | tout le formulaire | Interface ; « Demander un diagnostic » vient du prompt |
+| `legal.*` | A | pages légales | Ajout validé au cadrage (§ 8, décision 6) ; les passages « À compléter » attendent vos informations |
+| `erreur404.*` | A | — | Interface |

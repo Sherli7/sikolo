@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import fr from "../../messages/fr.json";
+
+const SLUGS_POLES = ["audit", "conseil", "accompagnement", "formation", "ia-responsable"];
+const SLUGS_FORMULES = ["diagnostic", "structuration", "accompagnement", "ia-responsable", "transformation"];
+
+function toutesLesValeurs(objet: unknown): string[] {
+  if (typeof objet === "string") return [objet];
+  if (Array.isArray(objet)) return objet.flatMap(toutesLesValeurs);
+  if (objet && typeof objet === "object") return Object.values(objet).flatMap(toutesLesValeurs);
+  return [];
+}
+
+describe("messages/fr.json", () => {
+  it("reprend le slogan du mémoire mot pour mot", () => {
+    expect(fr.marque.slogan).toBe("Le savoir au service de la transformation");
+  });
+
+  it("reprend la signature du mémoire mot pour mot", () => {
+    expect(fr.marque.signature).toBe("Conseiller aujourd’hui, valoriser demain.");
+  });
+
+  it("liste les cinq pôles dans l'ordre du mémoire", () => {
+    expect(Object.keys(fr.poles.liste)).toEqual(SLUGS_POLES);
+  });
+
+  it("liste les cinq formules dans l'ordre du mémoire", () => {
+    expect(Object.keys(fr.formules.liste)).toEqual(SLUGS_FORMULES);
+  });
+
+  it("ne cite ni l'Université de Bertoua, ni le programme, ni le mémoire, ni ses précautions", () => {
+    const interdits = [/bertoua/i, /\bUBe\b/, /mémoire/i, /hypothèse/i, /à confirmer/i];
+    for (const valeur of toutesLesValeurs(fr)) {
+      for (const motif of interdits) {
+        expect(valeur, `« ${valeur} » contient ${motif}`).not.toMatch(motif);
+      }
+    }
+  });
+});
