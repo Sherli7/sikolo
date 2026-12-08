@@ -1,0 +1,28 @@
+# Documents personnels non versionnés
+/*.pdf
+docs/*.pdf
+
+# Dépendances et builds
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Divers
+.DS_Store
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.vercel
