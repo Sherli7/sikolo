@@ -28,7 +28,7 @@ const CHAMPS_TEXTE: ChampTexte[] = [
 
 const ORDRE_ERREURS: ChampDemande[] = ["institution", "nom", "fonction", "email", "telephone", "besoin", "pole", "consentement"];
 
-export function FormulaireDemande({ poleInitial = null }: { poleInitial?: SlugPole | null }) {
+export function FormulaireDemande() {
   const t = useTranslations("contact");
   const poles = useTranslations("poles.liste");
   const [etat, envoyer, enCours] = useActionState<EtatFormulaire, FormData>(soumettreDemande, ETAT_INITIAL);
@@ -36,9 +36,15 @@ export function FormulaireDemande({ poleInitial = null }: { poleInitial?: SlugPo
   const duree = useRef<HTMLInputElement>(null);
   const resume = useRef<HTMLDivElement>(null);
   const accuse = useRef<HTMLDivElement>(null);
+  const selectPole = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
     debut.current = performance.now();
+    // Présélection depuis ?pole= (liens de la page des pôles), sans écraser un choix déjà fait.
+    const pole = new URLSearchParams(window.location.search).get("pole");
+    if (selectPole.current && selectPole.current.value === "" && SLUGS_POLES.includes(pole as SlugPole)) {
+      selectPole.current.value = pole as string;
+    }
   }, []);
 
   useEffect(() => {
@@ -137,9 +143,10 @@ export function FormulaireDemande({ poleInitial = null }: { poleInitial?: SlugPo
           {t("champs.pole")}
         </Label>
         <select
+          ref={selectPole}
           id="champ-pole"
           name="pole"
-          defaultValue={v.pole ?? poleInitial ?? ""}
+          defaultValue={v.pole ?? ""}
           aria-invalid={erreurs.pole ? true : undefined}
           aria-describedby={aide("pole")}
           className="mt-2 h-11 w-full rounded-lg border border-input bg-white px-3 text-base focus-visible:ring-3 focus-visible:ring-ring/50"

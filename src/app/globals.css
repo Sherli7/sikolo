@@ -89,8 +89,11 @@
   a {
     text-underline-offset: 0.2em;
   }
-  :focus-visible {
-    outline: 3px solid var(--color-bleu-fonce);
-    outline-offset: 2px;
-  }
+}
+
+/* Hors couche : l'emporte sur les `outline-none` des composants shadcn (couche utilities),
+   pour un focus clavier visible partout (contraste ≥ 3:1, WCAG 1.4.11). */
+:focus-visible {
+  outline: 3px solid #4a6ca6;
+  outline-offset: 2px;
 }

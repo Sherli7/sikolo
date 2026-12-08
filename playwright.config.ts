@@ -1,4 +1,8 @@
+import { loadEnvConfig } from "@next/env";
 import { defineConfig, devices } from "@playwright/test";
+
+// Charge .env.local comme le fait `next start`, pour que les tests voient la même configuration.
+loadEnvConfig(process.cwd());
 
 const PORT = 3200;
 

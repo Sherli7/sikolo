@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { EnTetePage } from "@/components/site/en-tete-page";
 import { LOCALE } from "@/i18n/request";
 import { chargerParametresPublics, chargerReseauxSociaux } from "@/lib/donnees-publiques-cache";
-import { SLUGS_POLES, type SlugPole } from "@/lib/types-publics";
 import { FormulaireDemande } from "./formulaire-demande";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,14 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("titre"), description: t("description") };
 }
 
-/** Lit `?pole=` (lien depuis la page des pôles) pour présélectionner le pôle. */
-async function FormulaireSelonPole({ searchParams }: { searchParams: PageProps<"/contact">["searchParams"] }) {
-  const { pole } = await searchParams;
-  const poleInitial = SLUGS_POLES.includes(pole as SlugPole) ? (pole as SlugPole) : null;
-  return <FormulaireDemande poleInitial={poleInitial} />;
-}
-
-export default async function PageContact({ searchParams }: PageProps<"/contact">) {
+export default async function PageContact() {
   const t = await getTranslations({ locale: LOCALE, namespace: "contact" });
   const pied = await getTranslations({ locale: LOCALE, namespace: "pied" });
   const [parametres, reseaux] = await Promise.all([chargerParametresPublics(), chargerReseauxSociaux()]);
@@ -30,9 +21,9 @@ export default async function PageContact({ searchParams }: PageProps<"/contact"
       <EnTetePage titre={t("titre")} intro={t("intro")} />
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 lg:grid-cols-[1fr_18rem]">
         <div className="max-w-2xl">
-          <Suspense fallback={<FormulaireDemande />}>
-            <FormulaireSelonPole searchParams={searchParams} />
-          </Suspense>
+          {/* Une seule instance du formulaire : le pôle (?pole=) est lu dans le navigateur,
+              pour ne jamais remplacer un formulaire en cours de saisie. */}
+          <FormulaireDemande />
         </div>
         {aDesCoordonnees && (
           <aside aria-labelledby="titre-autres-moyens" className="space-y-4">

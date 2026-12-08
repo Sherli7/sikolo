@@ -2,7 +2,26 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const PAGES = ["/", "/agence", "/poles", "/methode", "/formules", "/contact", "/mentions-legales", "/confidentialite"];
-const BASE_CONFIGUREE = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+let baseJoignableEnCache: Promise<boolean> | undefined;
+
+/** Vrai si Supabase est configuré (.env.local) ET répond. */
+function baseJoignable(): Promise<boolean> {
+  baseJoignableEnCache ??= (async () => {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const cle = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (!url || !cle) return false;
+    try {
+      const r = await fetch(`${url}/rest/v1/parametres_site?select=id`, {
+        headers: { apikey: cle, Authorization: `Bearer ${cle}` },
+        signal: AbortSignal.timeout(3000),
+      });
+      return r.ok;
+    } catch {
+      return false;
+    }
+  })();
+  return baseJoignableEnCache;
+}
 
 async function remplirDemande(page: Page) {
   await page.getByLabel("Institution").fill("Institut de test");
@@ -79,7 +98,7 @@ test("un envoi en moins de 3 s est traité comme un robot : accusé affiché, ri
 });
 
 test("sans base joignable, l'envoi signale l'incident et conserve la saisie", async ({ page }) => {
-  test.skip(BASE_CONFIGUREE, "Une base est configurée : voir le test d'enregistrement.");
+  test.skip(await baseJoignable(), "La base répond : voir le test d'enregistrement.");
   await page.goto("/contact");
   await remplirDemande(page);
   await page.waitForTimeout(3200);
@@ -92,7 +111,7 @@ test("sans base joignable, l'envoi signale l'incident et conserve la saisie", as
 });
 
 test("avec la base, une demande valide est enregistrée et l'accusé s'affiche", async ({ page }) => {
-  test.skip(!BASE_CONFIGUREE, "Supabase local non configuré (.env.local).");
+  test.skip(!(await baseJoignable()), "Supabase local non configuré ou injoignable (.env.local).");
   await page.goto("/contact");
   await remplirDemande(page);
   await page.waitForTimeout(3200);
@@ -113,4 +132,23 @@ test("le sitemap liste les six pages publiques et robots.txt protège /espace", 
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Disallow: /espace");
   expect(robots).toContain("/sitemap.xml");
+});
+
+test("le focus clavier est nettement visible sur les boutons et les champs", async ({ page }) => {
+  await page.goto("/contact");
+  const cibles = [page.getByLabel("Institution"), page.getByRole("button", { name: "Envoyer la demande" })];
+  for (const cible of cibles) {
+    await cible.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(cible).toBeFocused();
+    const contour = () =>
+      cible.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return `${s.outlineStyle} ${parseFloat(s.outlineWidth)} ${s.outlineColor}`;
+      });
+    // Les composants animent leurs couleurs : on attend la fin de la transition.
+    // Bleu foncé de la charte (#4a6ca6), 3 px : contraste ≥ 3:1 sur blanc et sur crème.
+    await expect.poll(contour).toBe("solid 3 rgb(74, 108, 166)");
+  }
 });
