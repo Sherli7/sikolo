@@ -1,0 +1,12 @@
+/** État renvoyé par les Server Actions des formulaires de l'espace. */
+export type EtatAction = {
+  statut: "repos" | "erreur" | "succes";
+  /** Champ → clé de message dans espace.erreurs.<formulaire>. */
+  erreurs?: Record<string, string>;
+  /** Clé d'un message global (erreur serveur, refus…), propre à chaque formulaire. */
+  message?: string;
+  /** Saisie renvoyée pour la réafficher après une erreur (jamais de mot de passe). */
+  valeurs?: Record<string, string>;
+};
+
+export const ETAT_REPOS: EtatAction = { statut: "repos" };

@@ -57,18 +57,26 @@
   "valeurs": {
     "titre": "Nos valeurs",
     "liste": {
-      "savoir": { "nom": "Savoir" },
+      "savoir": {
+        "nom": "Savoir"
+      },
       "integrite": {
         "nom": "Intégrité",
         "precision": "L’intégrité exige des règles de confidentialité sur les données des clients et une présentation honnête des résultats, même peu flatteurs."
       },
-      "excellence": { "nom": "Excellence" },
-      "innovation": { "nom": "Innovation" },
+      "excellence": {
+        "nom": "Excellence"
+      },
+      "innovation": {
+        "nom": "Innovation"
+      },
       "responsabilite": {
         "nom": "Responsabilité",
         "precision": "La responsabilité s’applique avant tout à l’intelligence artificielle, avec vérification humaine de toute production et refus de saisir des données sensibles dans des outils publics."
       },
-      "proximite": { "nom": "Proximité" }
+      "proximite": {
+        "nom": "Proximité"
+      }
     }
   },
   "accueil": {
@@ -327,5 +335,81 @@
     "titre": "Page introuvable",
     "texte": "La page demandée n’existe pas ou a été déplacée.",
     "retour": "Retour à l’accueil"
+  },
+  "espace": {
+    "titre": "Espace agence",
+    "evitement": "Aller au contenu",
+    "chargement": "Chargement…",
+    "navigation": {
+      "libelle": "Navigation de l’espace agence",
+      "tableauDeBord": "Tableau de bord",
+      "demandes": "Demandes",
+      "institutions": "Institutions",
+      "missions": "Missions",
+      "utilisateurs": "Utilisateurs",
+      "parametres": "Paramètres",
+      "monCompte": "Mon compte",
+      "menu": "Menu de l’espace",
+      "fermer": "Fermer le menu",
+      "deconnexion": "Se déconnecter",
+      "connecteEnTantQue": "Connecté·e : {nom}"
+    },
+    "connexion": {
+      "titre": "Connexion à l’espace agence",
+      "intro": "Cet espace est réservé à l’équipe de l’agence.",
+      "email": "Adresse e-mail",
+      "motDePasse": "Mot de passe",
+      "envoyer": "Se connecter",
+      "envoiEnCours": "Connexion…",
+      "oubli": "Mot de passe oublié ?",
+      "erreurIdentifiants": "Adresse e-mail ou mot de passe incorrect.",
+      "erreurServeur": "La connexion n’a pas abouti. Réessayez dans un instant.",
+      "retourSite": "Retour au site"
+    },
+    "oubli": {
+      "titre": "Mot de passe oublié",
+      "intro": "Indiquez l’adresse e-mail de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.",
+      "email": "Adresse e-mail",
+      "envoyer": "Recevoir le lien",
+      "envoiEnCours": "Envoi…",
+      "confirmation": "Si un compte existe pour cette adresse, un e-mail vient de vous être envoyé. Le lien ne sert qu’une fois.",
+      "retourConnexion": "Retour à la connexion"
+    },
+    "motDePasse": {
+      "titre": "Choisir votre mot de passe",
+      "intro": "Au moins {min} caractères.",
+      "nouveau": "Nouveau mot de passe",
+      "confirmation": "Confirmer le mot de passe",
+      "envoyer": "Enregistrer le mot de passe",
+      "envoiEnCours": "Enregistrement…",
+      "erreurSession": "Ce lien n’est plus valable. Demandez un nouveau lien depuis la page « Mot de passe oublié ».",
+      "erreurServeur": "Le mot de passe n’a pas pu être enregistré. Réessayez dans un instant."
+    },
+    "lienExpire": {
+      "titre": "Ce lien n’est plus valable",
+      "texte": "Un lien d’invitation ou de réinitialisation ne sert qu’une fois et expire au bout d’une heure. Demandez un nouveau lien : pour une invitation, à l’administration de l’agence ; pour un mot de passe, depuis la page « Mot de passe oublié ».",
+      "oubli": "Mot de passe oublié",
+      "connexion": "Retour à la connexion"
+    },
+    "tableauDeBord": {
+      "salutation": "Bonjour, {nom}"
+    },
+    "formulaire": {
+      "erreurTitre": "Le formulaire contient des erreurs",
+      "erreurChamps": "Corrigez les champs signalés :"
+    },
+    "erreurs": {
+      "connexion": {
+        "email": "Saisissez une adresse e-mail valide.",
+        "motDePasse": "Saisissez votre mot de passe."
+      },
+      "oubli": {
+        "email": "Saisissez une adresse e-mail valide."
+      },
+      "motDePasse": {
+        "motDePasse": "Le mot de passe doit contenir au moins 10 caractères.",
+        "confirmation": "Les deux mots de passe ne sont pas identiques."
+      }
+    }
   }
 }

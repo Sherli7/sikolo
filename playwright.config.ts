@@ -9,7 +9,15 @@ const PORT = 3200;
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
+  // Poste partagé avec d'autres conteneurs : peu de navigateurs à la fois, délais plus longs.
+  workers: 2,
+  timeout: 60_000,
   reporter: [["list"]],
+  // Poste chargé (autres conteneurs Docker) : attentes plus longues que les 5 s par défaut.
+  expect: { timeout: 15_000 },
+  // Comptes de test de l'espace agence : retirés avant et après la suite.
+  globalSetup: "./tests/e2e/nettoyage.ts",
+  globalTeardown: "./tests/e2e/nettoyage.ts",
   use: { baseURL: `http://localhost:${PORT}`, locale: "fr-FR" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
@@ -18,5 +26,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     timeout: 240_000,
     reuseExistingServer: false,
+    // Les liens des e-mails (invitation, mot de passe) doivent pointer vers ce serveur de test.
+    env: { NEXT_PUBLIC_SITE_URL: `http://localhost:${PORT}` },
   },
 });
