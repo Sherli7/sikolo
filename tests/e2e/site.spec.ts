@@ -58,6 +58,17 @@ test("l'accueil affiche le slogan et la signature exacts", async ({ page }) => {
   await expect(page.getByText("Conseiller aujourd’hui, valoriser demain.").first()).toBeVisible();
 });
 
+test("l'accueil et l'agence disent ce que l'intelligence artificielle ne remplace pas", async ({ page }) => {
+  await page.goto("/");
+  const section = page.getByRole("region", { name: "Ce que l’intelligence artificielle ne remplace pas" });
+  await expect(section.getByRole("listitem")).toHaveCount(4);
+  for (const point of ["Comprendre le système", "Vérifier avant de diffuser", "Protéger les données", "Laisser l’équipe autonome"]) {
+    await expect(section.getByRole("heading", { name: point, level: 3 })).toBeVisible();
+  }
+  await page.goto("/agence");
+  await expect(page.getByText(/À l’heure où l’intelligence artificielle produit des contenus en quelques secondes/)).toBeVisible();
+});
+
 test("à 360 px, le menu s'ouvre et mène à Notre méthode", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");

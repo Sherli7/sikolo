@@ -12,7 +12,13 @@ Légende : **R** = reformulation d'un passage du mémoire · **A** = ajout (abse
 | `valeurs.liste.*.precision` | R | L'intégrité exige… / La responsabilité s'applique… | Majuscule initiale, phrase autonome (§ 1.1) |
 | `accueil.meta.*` | R | — | Résumé du § 1.1 pour les moteurs de recherche |
 | `accueil.surtitre` | A | Agence conseil des institutions académiques | Accroche |
+| `accueil.accroche` | A | Produire un texte, une affiche ou une publication est devenu facile… | Plus-value face à l’intelligence artificielle (à valider) ; résume le § 2.3, « la capacité de comprendre le système où les contenus sont décidés, produits, diffusés et reçus » |
 | `accueil.intro` | R | SIKOLO accompagne les universités… | § 1.1, « SIKOLO Agence Conseil est conçu comme un cabinet spécialisé… » |
+| `accueil.ia.titre` | A | Ce que l’intelligence artificielle ne remplace pas | Titre de section, plus-value face à l’intelligence artificielle (à valider) |
+| `accueil.ia.points.systeme` | R | Comprendre le système | § 2.3, « comprendre le système où les contenus sont décidés, produits, diffusés et reçus » ; § 2.4, la cause de chaque difficulté |
+| `accueil.ia.points.verification` | R | Vérifier avant de diffuser | § 5.2, « une vérification humaine systématique, la fondatrice relisant et validant avant diffusion » ; « plausibilité de réponses fausses » |
+| `accueil.ia.points.donnees` | R | Protéger les données | § 1.1, valeur Responsabilité, « refus de saisir des données sensibles dans des outils publics » |
+| `accueil.ia.points.autonomie` | R | Laisser l’équipe autonome | § 1.3, pôle intelligence artificielle responsable, « consignes de travail et règles d’encadrement » ; § 2.3, transfert de compétences |
 | `accueil.polesTitre` | R | Cinq pôles de services | § 1.3, « avec cinq pôles de services » |
 | `accueil.methodeTitre`, `accueil.methodeTexte` | R | — | § 2.2 et § 2.4 |
 | `accueil.appelTitre` | A | Commencer par un diagnostic | Appel à l'action |
@@ -22,7 +28,7 @@ Légende : **R** = reformulation d'un passage du mémoire · **A** = ajout (abse
 | `agence.mission` | R | Accompagner les organisations… | § 1.1, « La mission est d'accompagner… » |
 | `agence.vision` | R | Contribuer à la transformation responsable… | § 1.1, « la vision, de contribuer à… » |
 | `agence.proposition` | R | Aider les institutions académiques… | § 2.3, majuscule initiale |
-| `agence.propositionPrecision` | R | La proposition de valeur ne réside pas… | § 2.3, « Elle ne réside pas… » (sujet explicité) |
+| `agence.propositionPrecision` | R + A | À l’heure où l’intelligence artificielle produit des contenus… | § 2.3, « Elle ne réside pas dans la seule production de contenus, que de nombreux prestataires savent fournir, mais dans la capacité de comprendre le système… » ; ajouts (à valider) : le contexte de l’intelligence artificielle et la vérification par une personne (§ 5.2) |
 | `agence.nom` | O | Le terme sikolo renvoie à l'école… | § 1.2 ; omis : « que nous rattachons au contexte camerounais et au bulu (sens à confirmer par une source linguistique) » et « Nous le traitons comme une unité lexicale globale… » |
 | `agence.signatureExplication` | R | Conseiller renvoie à… | § 1.3, majuscule initiale |
 | `poles.porteEntree`, `poles.livrables`, `poles.demanderPourCePole` | A | — | Interface |
