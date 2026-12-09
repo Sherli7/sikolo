@@ -54,6 +54,28 @@ export async function creerMembre(opts: { role: RoleMembre; actif?: boolean; nom
 /** Supprime tous les comptes créés par creerMembre (profils puis comptes Auth). */
 export async function supprimerMembresDeTest(): Promise<void> {
   await avecPostgresLocal(async (pg) => {
+    // Références vers les comptes de test dans les tables des lots suivants (si elles existent déjà).
+    const motif = `${PREFIXE}%`;
+    const ids = "(select id from public.profils where email like $1)";
+    const existe = async (table: string) =>
+      (await pg.query("select to_regclass($1) is not null as ok", [`public.${table}`])).rows[0].ok as boolean;
+    if (await existe("notes_internes")) await pg.query(`delete from public.notes_internes where auteur_id in ${ids}`, [motif]);
+    if (await existe("missions")) {
+      await pg.query("alter table public.missions disable trigger user");
+      try {
+        await pg.query(`update public.missions set consultant_id = null where consultant_id in ${ids}`, [motif]);
+      } finally {
+        await pg.query("alter table public.missions enable trigger user");
+      }
+    }
+    await pg.query("alter table public.demandes disable trigger user");
+    try {
+      if ((await pg.query("select 1 from information_schema.columns where table_name = 'demandes' and column_name = 'assignee_a'")).rowCount) {
+        await pg.query(`update public.demandes set assignee_a = null where assignee_a in ${ids}`, [motif]);
+      }
+    } finally {
+      await pg.query("alter table public.demandes enable trigger user");
+    }
     await pg.query("alter table public.profils disable trigger user");
     try {
       await pg.query("update public.profils set invite_par = null where email like $1", [`${PREFIXE}%`]);
