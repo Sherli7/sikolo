@@ -409,7 +409,74 @@
       "motDePasse": {
         "motDePasse": "Le mot de passe doit contenir au moins 10 caractères.",
         "confirmation": "Les deux mots de passe ne sont pas identiques."
+      },
+      "invitation": {
+        "nom": "Saisissez un nom (2 caractères au moins).",
+        "email": "Saisissez une adresse e-mail valide.",
+        "role": "Choisissez un rôle."
+      },
+      "monCompte": {
+        "nom": "Saisissez un nom (2 caractères au moins)."
       }
+    },
+    "roles": {
+      "admin": "Administrateur",
+      "consultant": "Consultant"
+    },
+    "utilisateurs": {
+      "titre": "Utilisateurs",
+      "intro": "Les comptes sont créés par invitation : la personne reçoit un e-mail et choisit son mot de passe. Un compte n’est jamais supprimé ; il peut être désactivé.",
+      "inviterTitre": "Inviter une personne",
+      "nom": "Nom",
+      "email": "Adresse e-mail",
+      "role": "Rôle",
+      "envoyer": "Envoyer l’invitation",
+      "envoiEnCours": "Envoi…",
+      "invitationEnvoyee": "Invitation envoyée à {email}.",
+      "listeTitre": "Équipe",
+      "colonnes": {
+        "nom": "Nom",
+        "email": "Adresse e-mail",
+        "role": "Rôle",
+        "etat": "État",
+        "actions": "Actions"
+      },
+      "etats": {
+        "actif": "Actif",
+        "desactive": "Désactivé",
+        "enAttente": "Invitation en attente"
+      },
+      "actions": {
+        "desactiver": "Désactiver",
+        "reactiver": "Réactiver",
+        "passerAdmin": "Passer administrateur",
+        "passerConsultant": "Passer consultant",
+        "renvoyer": "Renvoyer l’invitation",
+        "confirmerDesactivation": "Désactiver ce compte ? La personne perdra aussitôt l’accès à l’espace."
+      },
+      "succes": {
+        "desactiver": "Compte désactivé.",
+        "reactiver": "Compte réactivé.",
+        "role": "Rôle modifié.",
+        "renvoyer": "Invitation renvoyée."
+      },
+      "messages": {
+        "deja_membre": "Un compte existe déjà pour cette adresse.",
+        "envoi": "L’invitation n’a pas pu être envoyée. Réessayez dans un instant.",
+        "soi_meme": "Vous ne pouvez pas désactiver votre propre compte ni retirer votre propre rôle d’administrateur.",
+        "dernier_admin": "Il doit rester au moins un administrateur actif.",
+        "serveur": "L’opération n’a pas abouti. Réessayez dans un instant."
+      }
+    },
+    "monCompte": {
+      "titre": "Mon compte",
+      "nomTitre": "Votre nom",
+      "nom": "Nom",
+      "enregistrerNom": "Enregistrer le nom",
+      "nomEnregistre": "Nom enregistré.",
+      "motDePasseTitre": "Changer de mot de passe",
+      "motDePasseEnregistre": "Mot de passe enregistré.",
+      "erreurServeur": "L’enregistrement n’a pas abouti. Réessayez dans un instant."
     }
   }
 }

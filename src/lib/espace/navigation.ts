@@ -5,6 +5,8 @@ export type LienEspace = { href: string; cle: string; roles: RoleEquipe[] };
 /** Entrées de la navigation de l'espace ; `cle` dans espace.navigation. */
 export const LIENS_ESPACE: LienEspace[] = [
   { href: "/espace", cle: "tableauDeBord", roles: ["admin", "consultant"] },
+  { href: "/espace/utilisateurs", cle: "utilisateurs", roles: ["admin"] },
+  { href: "/espace/mon-compte", cle: "monCompte", roles: ["admin", "consultant"] },
 ];
 
 export function liensPour(role: RoleEquipe): LienEspace[] {

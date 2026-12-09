@@ -45,3 +45,13 @@ export const schemaNouveauMotDePasse = z
     confirmation: z.string(),
   })
   .refine((v) => v.motDePasse === v.confirmation, { path: ["confirmation"] });
+
+const nom = z.string().trim().min(2).max(200);
+
+export const schemaInvitation = z.object({
+  nom,
+  email,
+  role: z.enum(["admin", "consultant"]),
+});
+
+export const schemaNom = z.object({ nom });

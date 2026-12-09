@@ -1,0 +1,78 @@
+import AxeBuilder from "@axe-core/playwright";
+import { randomUUID } from "node:crypto";
+import { expect, test } from "@playwright/test";
+import { creerMembre, seConnecter } from "../comptes";
+import { dernierLien } from "../mailpit";
+
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
+
+test("un consultant n'accède pas à la page Utilisateurs", async ({ page }) => {
+  const consultant = await creerMembre({ role: "consultant" });
+  await seConnecter(page, consultant);
+  await expect(page.getByRole("link", { name: "Utilisateurs" })).toHaveCount(0);
+  await page.goto("/espace/utilisateurs");
+  await expect(page).toHaveURL(/\/espace$/);
+});
+
+test("invitation par e-mail, activation, puis désactivation pendant une session ouverte", async ({ page, browser }) => {
+  const admin = await creerMembre({ role: "admin", nom: "Admin Invitante" });
+  await seConnecter(page, admin);
+  await page.getByRole("link", { name: "Utilisateurs" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Utilisateurs");
+
+  const email = `test-membre-invite-${randomUUID().slice(0, 8)}@exemple.org`;
+  await page.getByLabel("Nom", { exact: true }).fill("Consultante Invitée");
+  await page.getByLabel("Adresse e-mail").fill(email);
+  await page.getByLabel("Rôle").selectOption("consultant");
+  await page.getByRole("button", { name: "Envoyer l’invitation", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText(`Invitation envoyée à ${email}`);
+  const ligne = page.getByRole("row").filter({ hasText: email });
+  await expect(ligne).toContainText("Invitation en attente");
+
+  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+
+  // La personne invitée active son compte dans un autre navigateur.
+  const autre = await browser.newContext();
+  const invitee = await autre.newPage();
+  await invitee.goto(await dernierLien(email));
+  await expect(invitee).toHaveURL(/\/espace\/mot-de-passe$/);
+  await invitee.getByLabel("Nouveau mot de passe").fill("mot-de-passe-invitee");
+  await invitee.getByLabel("Confirmer le mot de passe").fill("mot-de-passe-invitee");
+  await invitee.getByRole("button", { name: "Enregistrer le mot de passe" }).click();
+  await expect(invitee.getByRole("heading", { level: 1 })).toHaveText("Bonjour, Consultante Invitée");
+
+  await page.reload();
+  await expect(ligne).toContainText("Actif");
+
+  // Désactivation : la session ouverte ne donne plus accès.
+  page.once("dialog", (d) => d.accept());
+  await ligne.getByRole("button", { name: "Désactiver" }).click();
+  await expect(ligne).toContainText("Désactivé");
+  await invitee.reload();
+  await expect(invitee).toHaveURL(/\/espace\/connexion$/);
+  await autre.close();
+});
+
+test("un administrateur ne peut pas se désactiver lui-même", async ({ page }) => {
+  const admin = await creerMembre({ role: "admin", nom: "Admin Prudent" });
+  await seConnecter(page, admin);
+  await page.goto("/espace/utilisateurs");
+  const ligne = page.getByRole("row").filter({ hasText: admin.email });
+  page.once("dialog", (d) => d.accept());
+  await ligne.getByRole("button", { name: "Désactiver" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "propre compte" })).toBeVisible();
+  await expect(ligne).toContainText("Actif");
+});
+
+test("Mon compte : le nouveau nom apparaît dans l'en-tête", async ({ page }) => {
+  const membre = await creerMembre({ role: "consultant", nom: "Nom Initial" });
+  await seConnecter(page, membre);
+  await page.getByRole("link", { name: "Mon compte" }).click();
+  await page.getByLabel("Nom", { exact: true }).fill("Nom Modifié");
+  await page.getByRole("button", { name: "Enregistrer le nom" }).click();
+  await expect(page.getByRole("status")).toContainText("Nom enregistré");
+  await expect(page.getByRole("banner")).toContainText("Nom Modifié");
+  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+});

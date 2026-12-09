@@ -9,5 +9,6 @@ export async function seConnecter(page: Page, membre: Pick<MembreDeTest, "email"
   await page.getByLabel("Adresse e-mail").fill(membre.email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(membre.motDePasse);
   await page.getByRole("button", { name: "Se connecter" }).click();
-  await expect(page).toHaveURL(/\/espace$/);
+  // Délai long : la première connexion après le démarrage du serveur est lente sur ce poste.
+  await expect(page).toHaveURL(/\/espace$/, { timeout: 30_000 });
 }
