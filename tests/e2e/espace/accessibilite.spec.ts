@@ -11,6 +11,8 @@ const INEXISTANTE = "00000000-0000-4000-8000-000000000000";
 async function parcourir(page: Page, chemin: string) {
   await page.goto(chemin);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  // Les boutons réactivés après un envoi finissent leur transition (opacité) avant la mesure des contrastes.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(violations.map((v) => `${chemin} ${v.id} : ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   await page.setViewportSize({ width: 360, height: 800 });

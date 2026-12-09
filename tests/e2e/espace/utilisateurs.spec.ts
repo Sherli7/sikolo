@@ -29,6 +29,8 @@ test("invitation par e-mail, activation, puis désactivation pendant une session
   const ligne = page.getByRole("row").filter({ hasText: email });
   await expect(ligne).toContainText("Invitation en attente");
 
+  // Les boutons réactivés après un envoi finissent leur transition (opacité) avant la mesure des contrastes.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
 
@@ -73,6 +75,8 @@ test("Mon compte : le nouveau nom apparaît dans l'en-tête", async ({ page }) =
   await page.getByRole("button", { name: "Enregistrer le nom" }).click();
   await expect(page.getByRole("status")).toContainText("Nom enregistré");
   await expect(page.getByRole("banner")).toContainText("Nom Modifié");
+  // Les boutons réactivés après un envoi finissent leur transition (opacité) avant la mesure des contrastes.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
 });
