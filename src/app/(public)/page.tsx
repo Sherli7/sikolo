@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { AppelDiagnostic } from "@/components/site/appel-diagnostic";
+import { ApportHumain } from "@/components/site/apport-humain";
 import { CerclesNiveaux } from "@/components/site/cercles-niveaux";
 import { QuatreVerbes } from "@/components/site/quatre-verbes";
 import { LOCALE } from "@/i18n/request";
@@ -21,7 +22,8 @@ export default async function Accueil() {
             <h1 id="titre-accueil" className="mt-4 max-w-3xl text-4xl leading-[1.1] font-semibold text-bleu sm:text-6xl">
               {marque("slogan")}
             </h1>
-            <p className="mt-8 max-w-[58ch] text-lg leading-relaxed">{t("intro")}</p>
+            <p className="mt-8 max-w-[52ch] text-xl leading-relaxed font-medium text-bleu-fonce">{t("accroche")}</p>
+            <p className="mt-4 max-w-[58ch] text-lg leading-relaxed">{t("intro")}</p>
             <div className="mt-10">
               <AppelDiagnostic />
             </div>
@@ -38,6 +40,8 @@ export default async function Accueil() {
       </section>
 
       <div className="mx-auto max-w-6xl space-y-24 px-4 py-20">
+        <ApportHumain />
+
         <QuatreVerbes />
 
         <section aria-labelledby="titre-poles">

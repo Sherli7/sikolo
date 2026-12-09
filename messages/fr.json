@@ -85,7 +85,29 @@
       "description": "Cabinet spécialisé dans l’accompagnement des institutions académiques : communication institutionnelle, transformation numérique et usage approprié de l’intelligence artificielle."
     },
     "surtitre": "Agence conseil des institutions académiques",
+    "accroche": "Produire un texte, une affiche ou une publication est devenu facile : l’intelligence artificielle le fait en quelques secondes. Ce qui reste rare, c’est de comprendre comment une institution décide, produit, diffuse et reçoit ses messages.",
     "intro": "SIKOLO accompagne les universités, instituts, grandes écoles et centres de recherche dans trois domaines : la communication institutionnelle, la transformation numérique et l’usage approprié de l’intelligence artificielle.",
+    "ia": {
+      "titre": "Ce que l’intelligence artificielle ne remplace pas",
+      "points": {
+        "systeme": {
+          "titre": "Comprendre le système",
+          "texte": "Avant de produire, l’agence observe où vos contenus sont décidés, produits, diffusés et reçus, pour situer la cause de chaque difficulté."
+        },
+        "verification": {
+          "titre": "Vérifier avant de diffuser",
+          "texte": "Une réponse plausible peut être fausse. Toute production assistée par l’intelligence artificielle est relue et validée par une personne avant diffusion."
+        },
+        "donnees": {
+          "titre": "Protéger les données",
+          "texte": "Aucune donnée sensible de votre institution n’est saisie dans un outil public."
+        },
+        "autonomie": {
+          "titre": "Laisser l’équipe autonome",
+          "texte": "L’agence forme vos équipes et leur laisse des consignes claires pour se servir de ces outils, afin qu’elles gardent la main après la mission."
+        }
+      }
+    },
     "polesTitre": "Cinq pôles de services",
     "polesLien": "Découvrir les pôles",
     "methodeTitre": "Une méthode d’audit à trois niveaux",
@@ -108,7 +130,7 @@
     "vision": "Contribuer à la transformation responsable des institutions académiques.",
     "propositionTitre": "Proposition de valeur",
     "proposition": "Aider les institutions académiques à comprendre leurs pratiques numériques, structurer leur communication, professionnaliser leurs dispositifs, renforcer les compétences de leurs équipes et utiliser les technologies émergentes de façon appropriée.",
-    "propositionPrecision": "La proposition de valeur ne réside pas dans la seule production de contenus, que de nombreux prestataires savent fournir, mais dans la capacité de comprendre le système où les contenus sont décidés, produits, diffusés et reçus.",
+    "propositionPrecision": "À l’heure où l’intelligence artificielle produit des contenus en quelques secondes, la valeur ne réside plus dans leur seule production. Elle tient à la capacité de comprendre le système où ces contenus sont décidés, produits, diffusés et reçus, et à l’assurance qu’une personne vérifie ce qui est diffusé au nom de l’institution.",
     "transfertTitre": "Le transfert de compétences",
     "transfert": "Un principe distingue le conseil de la prestation : le transfert de compétences. L’agence ne doit pas créer de dépendance durable : une mission réussie est une mission après laquelle l’équipe accompagnée comprend mieux ses dispositifs et peut en conduire une partie seule.",
     "nomTitre": "Le nom SIKOLO",
