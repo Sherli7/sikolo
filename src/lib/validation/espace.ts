@@ -55,3 +55,10 @@ export const schemaInvitation = z.object({
 });
 
 export const schemaNom = z.object({ nom });
+
+export const CIBLES_NOTE = ["demande", "institution", "mission"] as const;
+export type CibleNote = (typeof CIBLES_NOTE)[number];
+
+export const schemaNote = z.object({
+  contenu: z.string().trim().min(1).max(5000),
+});

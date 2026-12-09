@@ -1,9 +1,79 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { LOCALE } from "@/i18n/request";
+import { STATUTS_DEMANDE, type StatutDemande } from "@/lib/espace/demandes";
+import { formaterDate } from "@/lib/espace/format";
 import { exigerMembre } from "@/lib/espace/session";
+import { clientServeur } from "@/lib/supabase/serveur";
+
+type Compteurs = { demandes: Record<StatutDemande, number> };
+type Recente = { id: string; institution: string; created_at: string; statut: StatutDemande };
 
 export default async function TableauDeBord() {
   const membre = await exigerMembre();
-  const t = await getTranslations({ locale: LOCALE, namespace: "espace.tableauDeBord" });
-  return <h1 className="font-titre text-3xl font-semibold">{t("salutation", { nom: membre.nom })}</h1>;
+  const estAdmin = membre.role === "admin";
+  const t = await getTranslations({ locale: LOCALE, namespace: "espace" });
+  const supabase = await clientServeur();
+
+  // Chacun voit les chiffres de son périmètre : la fonction s'exécute avec les droits de l'appelant.
+  const { data: compteurs } = await supabase.rpc("tableau_de_bord");
+  const demandes = (compteurs as Compteurs | null)?.demandes;
+
+  let requete = supabase.from("demandes").select("id, institution, created_at, statut").order("created_at", { ascending: false }).limit(10);
+  if (estAdmin) requete = requete.eq("statut", "nouvelle");
+  const { data: recentes } = await requete;
+  const liste = (recentes ?? []) as Recente[];
+
+  return (
+    <>
+      <h1 className="font-titre text-3xl font-semibold">{t("tableauDeBord.salutation", { nom: membre.nom })}</h1>
+
+      <section aria-labelledby="titre-compteurs-demandes" className="mt-8">
+        <h2 id="titre-compteurs-demandes" className="text-xl font-semibold">
+          {t("tableauDeBord.demandesTitre")}
+        </h2>
+        <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {STATUTS_DEMANDE.map((s) => (
+            <div key={s} className="rounded-lg border border-border bg-white p-4">
+              <dt className="text-sm">
+                <Link href={`/espace/demandes?statut=${s}`} className="text-bleu-fonce underline">
+                  {t(`statuts.${s}`)}
+                </Link>
+              </dt>
+              <dd data-testid={`compteur-${s}`} className="mt-1 font-titre text-3xl font-semibold">
+                {demandes?.[s] ?? 0}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="titre-recentes" className="mt-10">
+        <h2 id="titre-recentes" className="text-xl font-semibold">
+          {estAdmin ? t("tableauDeBord.dernieresAdmin") : t("tableauDeBord.dernieresConsultant")}
+        </h2>
+        {liste.length === 0 ? (
+          <p className="mt-3">{t("tableauDeBord.aucune")}</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-border rounded-lg border border-border bg-white">
+            {liste.map((d) => (
+              <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-3">
+                <Link href={`/espace/demandes/${d.id}`} className="font-medium text-bleu-fonce underline">
+                  {d.institution}
+                </Link>
+                <span className="text-sm">
+                  {t(`statuts.${d.statut}`)}, {formaterDate(d.created_at)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="mt-4">
+          <Link href="/espace/demandes" className="font-semibold text-bleu-fonce underline">
+            {t("tableauDeBord.toutes")}
+          </Link>
+        </p>
+      </section>
+    </>
+  );
 }

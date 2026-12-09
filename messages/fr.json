@@ -392,7 +392,12 @@
       "connexion": "Retour à la connexion"
     },
     "tableauDeBord": {
-      "salutation": "Bonjour, {nom}"
+      "salutation": "Bonjour, {nom}",
+      "demandesTitre": "Demandes",
+      "dernieresAdmin": "Dernières demandes nouvelles",
+      "dernieresConsultant": "Vos dernières demandes",
+      "aucune": "Aucune demande pour l’instant.",
+      "toutes": "Voir toutes les demandes"
     },
     "formulaire": {
       "erreurTitre": "Le formulaire contient des erreurs",
@@ -417,6 +422,9 @@
       },
       "monCompte": {
         "nom": "Saisissez un nom (2 caractères au moins)."
+      },
+      "note": {
+        "contenu": "Saisissez une note (5 000 caractères au plus)."
       }
     },
     "roles": {
@@ -477,6 +485,129 @@
       "motDePasseTitre": "Changer de mot de passe",
       "motDePasseEnregistre": "Mot de passe enregistré.",
       "erreurServeur": "L’enregistrement n’a pas abouti. Réessayez dans un instant."
+    },
+    "statuts": {
+      "nouvelle": "Nouvelle",
+      "en_qualification": "En qualification",
+      "convertie": "Convertie",
+      "sans_suite": "Sans suite"
+    },
+    "refus": {
+      "soi_meme": "Vous ne pouvez pas faire cette opération sur votre propre compte.",
+      "dernier_admin": "Il doit rester au moins un administrateur actif.",
+      "reserve_admin": "Cette opération est réservée à l’administration.",
+      "champ_protege": "Ce champ ne peut pas être modifié ici.",
+      "transition_interdite": "Ce changement de statut n’est pas permis.",
+      "deja_convertie": "Cette demande a déjà été convertie en mission.",
+      "mission_close": "Cette mission est close : rouvrez-la d’abord.",
+      "motif_obligatoire": "Indiquez le motif.",
+      "formule_protegee": "Cette formule ne peut pas être supprimée.",
+      "serveur": "L’opération n’a pas abouti. Réessayez dans un instant."
+    },
+    "introuvable": {
+      "titre": "Introuvable",
+      "texte": "Cette page n’existe pas ou vous n’y avez pas accès.",
+      "retour": "Retour au tableau de bord"
+    },
+    "pagination": {
+      "libelle": "Pages",
+      "precedente": "Page précédente",
+      "suivante": "Page suivante",
+      "position": "Page {page} sur {total}"
+    },
+    "demandes": {
+      "titre": "Demandes",
+      "introAdmin": "Toutes les demandes reçues par le formulaire du site. Triez-les et assignez-les à un membre de l’équipe.",
+      "introConsultant": "Les demandes qui vous sont assignées.",
+      "filtres": {
+        "titre": "Filtrer",
+        "statut": "Statut",
+        "tous": "Tous",
+        "assignee": "Assignée à",
+        "personne": "Personne",
+        "toutes": "Toutes",
+        "aPurger": "Seulement les demandes à purger (sans suite depuis plus de 12 mois)",
+        "appliquer": "Filtrer",
+        "effacer": "Effacer les filtres"
+      },
+      "colonnes": {
+        "institution": "Institution",
+        "personne": "Personne",
+        "pole": "Pôle",
+        "recue": "Reçue le",
+        "statut": "Statut",
+        "assignee": "Assignée à"
+      },
+      "aucune": "Aucune demande ne correspond.",
+      "nombre": "{n, plural, =0 {Aucune demande} one {# demande} other {# demandes}}",
+      "poleNonPrecise": "Non précisé",
+      "nonAssignee": "Personne",
+      "supprimee": "Demande supprimée.",
+      "fiche": {
+        "retour": "Retour aux demandes",
+        "coordonnees": "Coordonnées",
+        "nom": "Nom et prénom",
+        "fonction": "Fonction",
+        "email": "Adresse e-mail",
+        "telephone": "Téléphone",
+        "pole": "Pôle souhaité",
+        "recue": "Reçue le",
+        "consentement": "Consentement donné le",
+        "besoin": "Besoin exprimé",
+        "suivi": "Suivi",
+        "statut": "Statut",
+        "depuis": "depuis le {date}",
+        "assignee": "Assignée à",
+        "transitions": {
+          "en_qualification": "Passer en qualification",
+          "sans_suite": "Classer sans suite",
+          "rouvrir": "Rouvrir la demande"
+        },
+        "statutEnregistre": "Statut enregistré.",
+        "assigner": "Assigner à",
+        "assignerBouton": "Assigner",
+        "assignationEnregistree": "Assignation enregistrée.",
+        "supprimer": "Supprimer la demande",
+        "confirmerSuppression": "Supprimer définitivement cette demande, ses coordonnées et ses notes ? Cette opération est irréversible.",
+        "aPurger": "Sans suite depuis plus de 12 mois : cette demande peut être supprimée."
+      }
+    },
+    "notes": {
+      "titre": "Notes internes",
+      "liste": "Notes",
+      "aucune": "Aucune note pour l’instant.",
+      "nouvelle": "Nouvelle note",
+      "aide": "Visible par l’équipe seulement, jamais par le client.",
+      "ajouter": "Ajouter la note",
+      "ajoutee": "Note ajoutée.",
+      "modifier": "Modifier",
+      "modifierLibelle": "Modifier la note",
+      "enregistrer": "Enregistrer",
+      "enregistree": "Note modifiée.",
+      "modifiee": "modifiée",
+      "parAuteur": "{auteur}, le {date}"
+    },
+    "journal": {
+      "titre": "Journal",
+      "liste": "Journal",
+      "aucun": "Aucune activité enregistrée.",
+      "formulaireSite": "Formulaire du site",
+      "systeme": "Système",
+      "actions": {
+        "creation": "Demande reçue",
+        "changement_statut": "Statut : {avant} → {apres}",
+        "assignation": "Assignée à {apres}",
+        "desassignation": "Assignation retirée",
+        "conversion": "Convertie en mission",
+        "suppression": "Demande supprimée",
+        "creation_note": "Note ajoutée",
+        "modification_note": "Note modifiée",
+        "invitation": "Compte invité",
+        "changement_role": "Rôle : {avant} → {apres}",
+        "desactivation": "Compte désactivé",
+        "reactivation": "Compte réactivé",
+        "inconnue": "Action : {action}"
+      }
     }
   }
 }
