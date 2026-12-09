@@ -1007,5 +1007,107 @@
       },
       "journalTitre": "Journal de l’administration"
     }
+  },
+  "diagnostic": {
+    "appreciations": {
+      "appui": "Appui",
+      "limite": "Limite",
+      "a_noter": "À noter",
+      "non_verifie": "Non vérifié"
+    },
+    "aspects": {
+      "connexion": "Sécurité de la connexion",
+      "domaine": "Nom de domaine",
+      "moteurs": "Ce qu’affichent les moteurs de recherche",
+      "langue": "Langue déclarée",
+      "telephone": "Lecture sur téléphone",
+      "images": "Images",
+      "coordonnees": "Coordonnées",
+      "reseaux": "Réseaux sociaux",
+      "liens": "Liens internes",
+      "poids": "Poids de la page",
+      "temps": "Temps de réponse"
+    },
+    "criteres": {
+      "coherence_standards": "Cohérence et standards",
+      "coherence": "Cohérence",
+      "qualite_contenu": "Qualité du contenu",
+      "lisibilite": "Lisibilité",
+      "lisibilite_exploitabilite": "Lisibilité, exploitabilité des contenus",
+      "guidage": "Guidage",
+      "coherence_erreurs": "Cohérence, gestion des erreurs",
+      "gestion_erreurs": "Gestion des erreurs",
+      "fonctionnement_technique": "Fonctionnement technique",
+      "aucun": "Information"
+    },
+    "plateformes": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn",
+      "x": "X (Twitter)",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "whatsapp": "WhatsApp"
+    },
+    "moyens": {
+      "email": "une adresse e-mail",
+      "telephone": "un numéro de téléphone",
+      "page": "un lien vers une page de contact"
+    },
+    "constats": {
+      "connexion": {
+        "https": "Le site s’ouvre en connexion sécurisée (https).",
+        "http": "Le site s’ouvre sans connexion sécurisée (http) : les navigateurs l’affichent comme « non sécurisé »."
+      },
+      "domaine": {
+        "meme": "L’adresse saisie mène au site sans changer de nom de domaine.",
+        "redirige": "L’adresse saisie renvoie vers un autre nom de domaine : {domaine}."
+      },
+      "moteurs": {
+        "complet": "La page a un titre et une description : l’extrait affiché par les moteurs de recherche est maîtrisé.",
+        "sans_titre": "La page n’a pas de titre : les moteurs de recherche et les onglets n’affichent rien de clair.",
+        "titre_generique": "Le titre de la page, « {titre} », ne nomme pas l’institution.",
+        "sans_description": "La page n’a pas de description : les moteurs de recherche choisissent eux-mêmes l’extrait affiché."
+      },
+      "langue": {
+        "declaree": "La langue de la page est déclarée ({langue}).",
+        "absente": "La langue de la page n’est pas déclarée : les lecteurs d’écran risquent de mal la prononcer.",
+        "une_seule": "Aucune autre version linguistique n’est signalée depuis la page d’accueil."
+      },
+      "telephone": {
+        "adapte": "La page est prévue pour s’adapter à la largeur des téléphones.",
+        "non_adapte": "La page n’est pas prévue pour les téléphones : elle s’y affiche en réduction."
+      },
+      "images": {
+        "decrites": "{total, plural, one {La seule image a} other {Les # images ont}} un texte alternatif.",
+        "sans_texte": "{sansTexte, plural, one {# image} other {# images}} sur {total} sans texte alternatif : leur contenu échappe aux lecteurs d’écran et aux moteurs de recherche.",
+        "aucune": "La page d’accueil ne contient pas d’image."
+      },
+      "coordonnees": {
+        "trouvees": "Depuis la page d’accueil, on trouve {moyens}.",
+        "absentes": "La page d’accueil ne donne ni adresse e-mail, ni numéro de téléphone, ni lien vers une page de contact."
+      },
+      "reseaux": {
+        "valides": "Les liens vers {plateformes} répondent.",
+        "vides": "Des icônes de réseaux ne mènent nulle part : {plateformes}.",
+        "casses": "Des liens de réseaux mènent à une page introuvable : {plateformes}.",
+        "refuses": "Les liens vers {plateformes} n’ont pas pu être vérifiés : ces plateformes bloquent souvent les robots. À contrôler à la main.",
+        "aucun": "La page d’accueil ne renvoie vers aucun réseau social."
+      },
+      "liens": {
+        "aucun_casse": "{n, plural, one {Le lien vérifié répond} other {Les # liens vérifiés répondent}}.",
+        "casses": "{n, plural, one {Un lien mène} other {# liens mènent}} à une page introuvable : {adresses}.",
+        "non_verifies": "{n, plural, one {Un lien n’a} other {# liens n’ont}} pas répondu à temps.",
+        "aucun": "La page d’accueil ne contient aucun lien interne à vérifier."
+      },
+      "poids": {
+        "leger": "Le code de la page pèse {ko} Ko : il se charge sans peine, même sur une connexion lente.",
+        "lourd": "Le code de la page pèse {ko} Ko, au-delà de 500 Ko : le chargement est lent sur une connexion mobile."
+      },
+      "temps": {
+        "mesure": "Le serveur a répondu en {ms} ms, mesuré depuis l’Europe : depuis le Cameroun, le temps peut être différent."
+      },
+      "contenu_javascript": "La page affiche son contenu par JavaScript : nous n’avons pas pu le lire. Ce point se vérifie à la main."
+    }
   }
 }
