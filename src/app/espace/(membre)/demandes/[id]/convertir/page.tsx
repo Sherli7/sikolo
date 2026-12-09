@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { Introuvable } from "@/components/espace/introuvable";
 import { getTranslations } from "next-intl/server";
 import { LOCALE } from "@/i18n/request";
 import { estUuid } from "@/lib/espace/format";
@@ -14,10 +14,10 @@ const exact = (s: string) => s.replace(/[\%_]/g, (c) => `\${c}`);
 export default async function ConvertirDemande({ params }: { params: Promise<{ id: string }> }) {
   await exigerAdmin();
   const { id } = await params;
-  if (!estUuid(id)) notFound();
+  if (!estUuid(id)) return <Introuvable />;
   const supabase = await clientServeur();
   const { data: d } = await supabase.from("demandes").select("id, institution, nom, fonction, pole, statut, assignee_a, mission_id").eq("id", id).maybeSingle();
-  if (!d) notFound();
+  if (!d) return <Introuvable />;
   const t = await getTranslations({ locale: LOCALE, namespace: "espace" });
   const poles = await getTranslations({ locale: LOCALE, namespace: "poles.liste" });
 

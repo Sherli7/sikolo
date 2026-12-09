@@ -1,0 +1,95 @@
+import AxeBuilder from "@axe-core/playwright";
+import { randomUUID } from "node:crypto";
+import { expect, test, type Page } from "@playwright/test";
+import { creerDemande } from "../../db/fabriques";
+import { creerMembre, seConnecter } from "../comptes";
+
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
+const INEXISTANTE = "00000000-0000-4000-8000-000000000000";
+
+/** axe, largeur de 360 px sans défilement horizontal, puis lien d'évitement au clavier jusqu'au contenu. */
+async function parcourir(page: Page, chemin: string) {
+  await page.goto(chemin);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(violations.map((v) => `${chemin} ${v.id} : ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  await page.setViewportSize({ width: 360, height: 800 });
+  const debordements = await page.evaluate(() =>
+    document.documentElement.scrollWidth <= window.innerWidth
+      ? []
+      : [...document.querySelectorAll("body *")]
+          .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 && !el.parentElement?.closest(".overflow-x-auto"))
+          .slice(0, 5)
+          .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)} (${Math.round(el.getBoundingClientRect().right)} px)`),
+  );
+  expect(debordements, `${chemin} déborde à 360 px`).toEqual([]);
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  await page.locator("body").focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Aller au contenu" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect.poll(() => page.evaluate(() => document.activeElement?.id), { message: `${chemin} : le lien d’évitement doit mener au contenu` }).toBe("contenu");
+}
+
+test("pages sans session : connexion, mot de passe oublié, lien expiré", async ({ page }) => {
+  for (const chemin of ["/espace/connexion", "/espace/mot-de-passe-oublie", "/espace/lien-expire"]) {
+    await parcourir(page, chemin);
+  }
+});
+
+test("chaque page de l'espace, en administration puis en consultant", async ({ browser }) => {
+  test.setTimeout(240_000);
+  const admin = await creerMembre({ role: "admin", nom: "Admin Accessibilité" });
+  const consultant = await creerMembre({ role: "consultant", nom: "Consultant Accessibilité" });
+  const demande = await creerDemande({ assignee: consultant.id, institution: `Test Institut ${randomUUID().slice(0, 6)}` });
+  const autre = await creerDemande({ assignee: consultant.id });
+  const conversion = await admin.client.rpc("convertir_demande", {
+    p_demande: demande,
+    p_nouvelle_institution: { nom: `Test Institut ${randomUUID().slice(0, 6)}`, type: "universite" },
+    p_contact: { nom: "Personne Test", fonction: "Chargée de communication" },
+    p_titre: "Mission d’accessibilité",
+  });
+  expect(conversion.error).toBeNull();
+  const mission = conversion.data as string;
+  const { data: m } = await admin.client.from("missions").select("institution_id").eq("id", mission).single();
+  const institution = m!.institution_id as string;
+
+  const pageAdmin = await (await browser.newContext()).newPage();
+  await seConnecter(pageAdmin, admin);
+  for (const chemin of [
+    "/espace",
+    "/espace/demandes",
+    `/espace/demandes/${autre}`,
+    `/espace/demandes/${autre}/convertir`,
+    `/espace/demandes/${demande}`,
+    "/espace/institutions",
+    "/espace/institutions/nouvelle",
+    `/espace/institutions/${institution}`,
+    "/espace/missions",
+    "/espace/missions/nouvelle",
+    `/espace/missions/${mission}`,
+    "/espace/utilisateurs",
+    "/espace/parametres",
+    "/espace/mon-compte",
+    `/espace/demandes/${INEXISTANTE}`,
+  ]) {
+    await parcourir(pageAdmin, chemin);
+  }
+
+  const pageConsultant = await (await browser.newContext()).newPage();
+  await seConnecter(pageConsultant, consultant);
+  for (const chemin of [
+    "/espace",
+    "/espace/demandes",
+    `/espace/demandes/${autre}`,
+    "/espace/institutions",
+    `/espace/institutions/${institution}`,
+    "/espace/missions",
+    `/espace/missions/${mission}`,
+    "/espace/mon-compte",
+    `/espace/missions/${INEXISTANTE}`,
+  ]) {
+    await parcourir(pageConsultant, chemin);
+  }
+});

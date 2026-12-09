@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { Introuvable } from "@/components/espace/introuvable";
 import { getTranslations } from "next-intl/server";
 import { Journal } from "@/components/espace/journal";
 import { Notes } from "@/components/espace/notes";
@@ -16,11 +16,11 @@ type Mission = { id: string; titre: string; etape: number; etat: string };
 export default async function FicheInstitution({ params }: { params: Promise<{ id: string }> }) {
   const membre = await exigerMembre();
   const { id } = await params;
-  if (!estUuid(id)) notFound();
+  if (!estUuid(id)) return <Introuvable />;
 
   const supabase = await clientServeur();
   const { data } = await supabase.from("institutions").select("id, nom, sigle, type, ville, pays, site_web").eq("id", id).maybeSingle();
-  if (!data) notFound();
+  if (!data) return <Introuvable />;
   const institution = data as Institution;
   const estAdmin = membre.role === "admin";
   const t = await getTranslations({ locale: LOCALE, namespace: "espace" });
