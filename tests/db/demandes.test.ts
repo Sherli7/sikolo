@@ -1,35 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { avecPostgresLocal, DEMANDE_VALIDE } from "./client";
+import { creerDemande, PREFIXE_DEMANDE, supprimerDonneesDeTest as supprimerDemandesDeTest } from "./fabriques";
 import { creerMembre, supprimerMembresDeTest, type MembreDeTest } from "./comptes";
-
-const PREFIXE_DEMANDE = "test-demande-";
-
-/** Insère une demande directement (connexion d'administration), assignée ou non. */
-async function creerDemande(opts: { assignee?: string; statut?: string; statutLe?: string } = {}): Promise<string> {
-  return avecPostgresLocal(async (pg) => {
-    const r = await pg.query(
-      `insert into public.demandes (institution, nom, fonction, email, telephone, besoin, pole, consentement, statut, assignee_a, statut_le)
-       values ($1, $2, $3, $4, $5, $6, $7, true, $8, $9, coalesce($10::timestamptz, now())) returning id`,
-      [
-        DEMANDE_VALIDE.institution,
-        DEMANDE_VALIDE.nom,
-        DEMANDE_VALIDE.fonction,
-        `${PREFIXE_DEMANDE}${Math.random().toString(36).slice(2, 8)}@exemple.org`,
-        DEMANDE_VALIDE.telephone,
-        DEMANDE_VALIDE.besoin,
-        DEMANDE_VALIDE.pole,
-        opts.statut ?? "nouvelle",
-        opts.assignee ?? null,
-        opts.statutLe ?? null,
-      ],
-    );
-    return r.rows[0].id as string;
-  });
-}
-
-async function supprimerDemandesDeTest() {
-  await avecPostgresLocal((pg) => pg.query("delete from public.demandes where email like $1", [`${PREFIXE_DEMANDE}%`]));
-}
 
 describe("demandes : périmètre, transitions, notes, purge", () => {
   let admin: MembreDeTest;

@@ -608,6 +608,27 @@
         "reactivation": "Compte réactivé",
         "inconnue": "Action : {action}"
       }
+    },
+    "parcours": {
+      "etapes": {
+        "1": "Prospection",
+        "2": "Prise de contact",
+        "3": "Diagnostic initial",
+        "4": "Rendez-vous",
+        "5": "Proposition commerciale",
+        "6": "Contrat",
+        "7": "Onboarding",
+        "8": "Prestation",
+        "9": "Reporting",
+        "10": "Évaluation",
+        "11": "Fidélisation"
+      },
+      "phases": {
+        "avant_vente": "avant-vente",
+        "engagement": "engagement",
+        "realisation": "réalisation",
+        "bilan_fidelisation": "bilan et fidélisation"
+      }
     }
   }
 }
