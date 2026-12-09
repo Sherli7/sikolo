@@ -52,3 +52,7 @@ Légende : **R** = reformulation d'un passage du mémoire · **A** = ajout (abse
 | `contact.*` | A | tout le formulaire | Interface ; « Demander un diagnostic » vient du prompt |
 | `legal.*` | A | pages légales | Ajout validé au cadrage (§ 8, décision 6) ; les passages « À compléter » attendent vos informations |
 | `erreur404.*` | A | — | Interface |
+
+## Espace agence (phase 2)
+
+Tous les textes de `espace.*` (connexion, mot de passe, utilisateurs, mon compte, et ceux des lots suivants) sont des **textes d'interface rédigés par nous [A]** : le mémoire ne décrit pas l'outil interne. Seuls les libellés des onze étapes du parcours client et de leurs quatre phases sont repris **mot pour mot** (figure 19), ainsi que les noms des cinq formules (§ 4.2, déjà utilisés par le site). Les textes de l’espace respectent la même garde que le site : ni « mémoire », ni « hypothèse », ni « à confirmer ». Les e-mails d'invitation et de réinitialisation (`supabase/templates/`) sont également rédigés par nous.

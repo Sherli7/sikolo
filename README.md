@@ -13,7 +13,8 @@ Cadrage : [`docs/cadrage-phase-0.md`](docs/cadrage-phase-0.md).
 ```bash
 npm install
 npx supabase start          # démarre Supabase en local (Docker)
-cp .env.example .env.local  # puis y reporter l'URL et la clé « anon » affichées
+cp .env.example .env.local  # puis y reporter l'URL, la clé « anon » et la clé « service_role »
+                            # (`npx supabase status -o env` : API_URL, ANON_KEY, SERVICE_ROLE_KEY)
 npx supabase db reset       # applique les migrations et les données initiales
 npm run dev                 # http://localhost:3000
 ```
@@ -27,6 +28,29 @@ npm run dev                 # http://localhost:3000
 | `npm test` | Tests unitaires |
 | `npm run test:db` | Tests des règles d'accès (Supabase local démarré) |
 | `npm run test:e2e` | Tests de bout en bout (Playwright) |
+| `npm run admin:inviter -- <email> "<nom>"` | Invite le premier administrateur de l'espace agence |
+
+## Espace agence (`/espace`)
+
+Les comptes se créent par invitation : l'administrateur saisit nom, adresse et rôle, la personne reçoit un lien et choisit son mot de passe. Personne ne pouvant inviter le tout premier administrateur, `npm run admin:inviter` s'en charge (clé `SUPABASE_SERVICE_ROLE_KEY` de `.env.local`).
+
+En local, aucun e-mail ne part : Supabase les intercepte dans la boîte de test Mailpit, http://127.0.0.1:54324.
+
+Ce que fait chaque rôle :
+
+| | Administrateur | Consultant |
+|---|---|---|
+| Demandes | toutes : tri, assignation, qualification, conversion en mission, suppression des demandes sans suite | celles qui lui sont assignées (avant conversion) |
+| Institutions et contacts | toutes ; création et modification | celles où il a une mission ; lecture seule |
+| Missions | toutes ; création, attribution, réouverture | les siennes : étape, dates, clôture |
+| Notes internes et journal | partout | sur son périmètre ; chacun ne modifie que ses notes |
+| Utilisateurs, paramètres | oui | non |
+
+Toutes ces règles sont appliquées par la base (RLS et déclencheurs), pas seulement par l'interface : `npm run test:db` les vérifie rôle par rôle. Une mission suit les onze étapes du parcours client, regroupées en quatre phases ; un abandon exige un motif et seule l'administration rouvre une mission close.
+
+Les paramètres (coordonnées, réseaux, tarifs, affichage des tarifs) s'appliquent **immédiatement** au site public : chaque enregistrement invalide l'étiquette de cache concernée (`updateTag`). Le test de bout en bout des paramètres tourne dans un projet Playwright à part, après les autres, car il modifie ces réglages partagés.
+
+En ligne, avant d'inviter de vraies personnes : brancher un service d'envoi d'e-mails (SMTP, par exemple Resend) et un domaine vérifié dans les réglages Auth du projet Supabase, désactiver les inscriptions libres, reprendre les modèles d'e-mails de `supabase/templates/` et autoriser l'adresse `https://<domaine>/espace/auth/confirmer` dans les URL de redirection.
 
 ## Textes
 

@@ -8,5 +8,8 @@ export default defineConfig({
     environment: "node",
     env: loadEnv("test", process.cwd(), ""),
     fileParallelism: false,
+    // Création de comptes Auth et connexions : lent quand le poste est chargé.
+    hookTimeout: 60_000,
+    testTimeout: 30_000,
   },
 });

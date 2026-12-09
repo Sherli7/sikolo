@@ -57,18 +57,26 @@
   "valeurs": {
     "titre": "Nos valeurs",
     "liste": {
-      "savoir": { "nom": "Savoir" },
+      "savoir": {
+        "nom": "Savoir"
+      },
       "integrite": {
         "nom": "Intégrité",
         "precision": "L’intégrité exige des règles de confidentialité sur les données des clients et une présentation honnête des résultats, même peu flatteurs."
       },
-      "excellence": { "nom": "Excellence" },
-      "innovation": { "nom": "Innovation" },
+      "excellence": {
+        "nom": "Excellence"
+      },
+      "innovation": {
+        "nom": "Innovation"
+      },
       "responsabilite": {
         "nom": "Responsabilité",
         "precision": "La responsabilité s’applique avant tout à l’intelligence artificielle, avec vérification humaine de toute production et refus de saisir des données sensibles dans des outils publics."
       },
-      "proximite": { "nom": "Proximité" }
+      "proximite": {
+        "nom": "Proximité"
+      }
     }
   },
   "accueil": {
@@ -327,5 +335,655 @@
     "titre": "Page introuvable",
     "texte": "La page demandée n’existe pas ou a été déplacée.",
     "retour": "Retour à l’accueil"
+  },
+  "espace": {
+    "titre": "Espace agence",
+    "evitement": "Aller au contenu",
+    "chargement": "Chargement…",
+    "navigation": {
+      "libelle": "Navigation de l’espace agence",
+      "tableauDeBord": "Tableau de bord",
+      "demandes": "Demandes",
+      "institutions": "Institutions",
+      "missions": "Missions",
+      "utilisateurs": "Utilisateurs",
+      "parametres": "Paramètres",
+      "monCompte": "Mon compte",
+      "menu": "Menu de l’espace",
+      "fermer": "Fermer le menu",
+      "deconnexion": "Se déconnecter",
+      "connecteEnTantQue": "Connecté·e : {nom}"
+    },
+    "connexion": {
+      "titre": "Connexion à l’espace agence",
+      "intro": "Cet espace est réservé à l’équipe de l’agence.",
+      "email": "Adresse e-mail",
+      "motDePasse": "Mot de passe",
+      "envoyer": "Se connecter",
+      "envoiEnCours": "Connexion…",
+      "oubli": "Mot de passe oublié ?",
+      "erreurIdentifiants": "Adresse e-mail ou mot de passe incorrect.",
+      "erreurServeur": "La connexion n’a pas abouti. Réessayez dans un instant.",
+      "retourSite": "Retour au site"
+    },
+    "oubli": {
+      "titre": "Mot de passe oublié",
+      "intro": "Indiquez l’adresse e-mail de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.",
+      "email": "Adresse e-mail",
+      "envoyer": "Recevoir le lien",
+      "envoiEnCours": "Envoi…",
+      "confirmation": "Si un compte existe pour cette adresse, un e-mail vient de vous être envoyé. Le lien ne sert qu’une fois.",
+      "retourConnexion": "Retour à la connexion"
+    },
+    "motDePasse": {
+      "titre": "Choisir votre mot de passe",
+      "intro": "Au moins {min} caractères.",
+      "nouveau": "Nouveau mot de passe",
+      "confirmation": "Confirmer le mot de passe",
+      "envoyer": "Enregistrer le mot de passe",
+      "envoiEnCours": "Enregistrement…",
+      "erreurSession": "Ce lien n’est plus valable. Demandez un nouveau lien depuis la page « Mot de passe oublié ».",
+      "erreurServeur": "Le mot de passe n’a pas pu être enregistré. Réessayez dans un instant."
+    },
+    "lienExpire": {
+      "titre": "Ce lien n’est plus valable",
+      "texte": "Un lien d’invitation ou de réinitialisation ne sert qu’une fois et expire au bout d’une heure. Demandez un nouveau lien : pour une invitation, à l’administration de l’agence ; pour un mot de passe, depuis la page « Mot de passe oublié ».",
+      "oubli": "Mot de passe oublié",
+      "connexion": "Retour à la connexion"
+    },
+    "tableauDeBord": {
+      "salutation": "Bonjour, {nom}",
+      "demandesTitre": "Demandes",
+      "dernieresAdmin": "Dernières demandes nouvelles",
+      "dernieresConsultant": "Vos dernières demandes",
+      "aucune": "Aucune demande pour l’instant.",
+      "toutes": "Voir toutes les demandes",
+      "missionsTitre": "Missions en cours",
+      "missionsIntro": "Par phase du parcours client, puis par étape.",
+      "phaseTotal": "{n, plural, =0 {aucune mission} one {# mission} other {# missions}}",
+      "terminees": "Terminées",
+      "abandonnees": "Abandonnées",
+      "toutesMissions": "Voir toutes les missions"
+    },
+    "formulaire": {
+      "erreurTitre": "Le formulaire contient des erreurs",
+      "erreurChamps": "Corrigez les champs signalés :"
+    },
+    "erreurs": {
+      "connexion": {
+        "email": "Saisissez une adresse e-mail valide.",
+        "motDePasse": "Saisissez votre mot de passe."
+      },
+      "oubli": {
+        "email": "Saisissez une adresse e-mail valide."
+      },
+      "motDePasse": {
+        "motDePasse": "Le mot de passe doit contenir au moins 10 caractères.",
+        "confirmation": "Les deux mots de passe ne sont pas identiques."
+      },
+      "invitation": {
+        "nom": "Saisissez un nom (2 caractères au moins).",
+        "email": "Saisissez une adresse e-mail valide.",
+        "role": "Choisissez un rôle."
+      },
+      "monCompte": {
+        "nom": "Saisissez un nom (2 caractères au moins)."
+      },
+      "note": {
+        "contenu": "Saisissez une note (5 000 caractères au plus)."
+      },
+      "institution": {
+        "nom": "Saisissez le nom de l’institution (2 caractères au moins).",
+        "sigle": "Le sigle ne doit pas dépasser 30 caractères.",
+        "type": "Choisissez un type.",
+        "ville": "La ville ne doit pas dépasser 100 caractères.",
+        "pays": "Saisissez le pays.",
+        "site_web": "L’adresse du site doit commencer par https://"
+      },
+      "contact": {
+        "nom": "Saisissez le nom du contact (2 caractères au moins).",
+        "fonction": "La fonction ne doit pas dépasser 200 caractères.",
+        "email": "Saisissez une adresse e-mail valide, ou laissez le champ vide.",
+        "telephone": "Le téléphone ne doit pas dépasser 40 caractères."
+      },
+      "mission": {
+        "institution_id": "Choisissez une institution.",
+        "titre": "Saisissez un titre (2 caractères au moins).",
+        "formule": "Choisissez une formule de la liste.",
+        "consultant_id": "Choisissez un membre de la liste."
+      },
+      "conversion": {
+        "institution_id": "Choisissez l’institution.",
+        "nouvelle_nom": "Saisissez le nom de l’institution (2 caractères au moins).",
+        "nouvelle_type": "Choisissez un type.",
+        "nouvelle_ville": "La ville ne doit pas dépasser 100 caractères.",
+        "titre": "Saisissez un titre (2 caractères au moins).",
+        "formule": "Choisissez une formule de la liste.",
+        "consultant_id": "Choisissez un membre de la liste."
+      },
+      "cloture": {
+        "etat": "Choisissez l’issue de la mission.",
+        "motif": "Indiquez le motif de l’abandon."
+      },
+      "dates": {
+        "date_debut": "Saisissez une date valide.",
+        "date_fin": "La fin ne peut pas précéder le début."
+      },
+      "coordonnees": {
+        "email_contact": "Saisissez une adresse e-mail valide, ou laissez le champ vide.",
+        "telephone": "Le téléphone ne doit pas dépasser 40 caractères.",
+        "adresse": "L’adresse ne doit pas dépasser 500 caractères."
+      },
+      "reseau": {
+        "plateforme": "Saisissez le nom de la plateforme.",
+        "url": "L’adresse doit commencer par https://",
+        "ordre": "Saisissez un nombre entre 0 et 999."
+      },
+      "tarif": {
+        "montant_min": "Saisissez un montant en chiffres, ou laissez vide.",
+        "montant_max": "Le maximum doit être supérieur ou égal au minimum.",
+        "unite": "Choisissez une unité.",
+        "note": "La note ne doit pas dépasser 200 caractères.",
+        "prestation": "Saisissez le nom de la prestation.",
+        "ordre": "Saisissez un nombre entre 0 et 999."
+      }
+    },
+    "roles": {
+      "admin": "Administrateur",
+      "consultant": "Consultant"
+    },
+    "utilisateurs": {
+      "titre": "Utilisateurs",
+      "intro": "Les comptes sont créés par invitation : la personne reçoit un e-mail et choisit son mot de passe. Un compte n’est jamais supprimé ; il peut être désactivé.",
+      "inviterTitre": "Inviter une personne",
+      "nom": "Nom",
+      "email": "Adresse e-mail",
+      "role": "Rôle",
+      "envoyer": "Envoyer l’invitation",
+      "envoiEnCours": "Envoi…",
+      "invitationEnvoyee": "Invitation envoyée à {email}.",
+      "listeTitre": "Équipe",
+      "colonnes": {
+        "nom": "Nom",
+        "email": "Adresse e-mail",
+        "role": "Rôle",
+        "etat": "État",
+        "actions": "Actions"
+      },
+      "etats": {
+        "actif": "Actif",
+        "desactive": "Désactivé",
+        "enAttente": "Invitation en attente"
+      },
+      "actions": {
+        "desactiver": "Désactiver",
+        "reactiver": "Réactiver",
+        "passerAdmin": "Passer administrateur",
+        "passerConsultant": "Passer consultant",
+        "renvoyer": "Renvoyer l’invitation",
+        "confirmerDesactivation": "Désactiver ce compte ? La personne perdra aussitôt l’accès à l’espace."
+      },
+      "succes": {
+        "desactiver": "Compte désactivé.",
+        "reactiver": "Compte réactivé.",
+        "role": "Rôle modifié.",
+        "renvoyer": "Invitation renvoyée."
+      },
+      "messages": {
+        "deja_membre": "Un compte existe déjà pour cette adresse.",
+        "envoi": "L’invitation n’a pas pu être envoyée. Réessayez dans un instant.",
+        "soi_meme": "Vous ne pouvez pas désactiver votre propre compte ni retirer votre propre rôle d’administrateur.",
+        "dernier_admin": "Il doit rester au moins un administrateur actif.",
+        "serveur": "L’opération n’a pas abouti. Réessayez dans un instant."
+      }
+    },
+    "monCompte": {
+      "titre": "Mon compte",
+      "nomTitre": "Votre nom",
+      "nom": "Nom",
+      "enregistrerNom": "Enregistrer le nom",
+      "nomEnregistre": "Nom enregistré.",
+      "motDePasseTitre": "Changer de mot de passe",
+      "motDePasseEnregistre": "Mot de passe enregistré.",
+      "erreurServeur": "L’enregistrement n’a pas abouti. Réessayez dans un instant."
+    },
+    "statuts": {
+      "nouvelle": "Nouvelle",
+      "en_qualification": "En qualification",
+      "convertie": "Convertie",
+      "sans_suite": "Sans suite"
+    },
+    "refus": {
+      "soi_meme": "Vous ne pouvez pas faire cette opération sur votre propre compte.",
+      "dernier_admin": "Il doit rester au moins un administrateur actif.",
+      "reserve_admin": "Cette opération est réservée à l’administration.",
+      "champ_protege": "Ce champ ne peut pas être modifié ici.",
+      "transition_interdite": "Ce changement de statut n’est pas permis.",
+      "deja_convertie": "Cette demande a déjà été convertie en mission.",
+      "mission_close": "Cette mission est close : rouvrez-la d’abord.",
+      "motif_obligatoire": "Indiquez le motif.",
+      "formule_protegee": "Cette formule ne peut pas être supprimée.",
+      "serveur": "L’opération n’a pas abouti. Réessayez dans un instant."
+    },
+    "introuvable": {
+      "titre": "Introuvable",
+      "texte": "Cette page n’existe pas ou vous n’y avez pas accès.",
+      "retour": "Retour au tableau de bord"
+    },
+    "pagination": {
+      "libelle": "Pages",
+      "precedente": "Page précédente",
+      "suivante": "Page suivante",
+      "position": "Page {page} sur {total}"
+    },
+    "demandes": {
+      "titre": "Demandes",
+      "introAdmin": "Toutes les demandes reçues par le formulaire du site. Triez-les et assignez-les à un membre de l’équipe.",
+      "introConsultant": "Les demandes qui vous sont assignées.",
+      "filtres": {
+        "titre": "Filtrer",
+        "statut": "Statut",
+        "tous": "Tous",
+        "assignee": "Assignée à",
+        "personne": "Personne",
+        "toutes": "Toutes",
+        "aPurger": "Seulement les demandes à purger (sans suite depuis plus de 12 mois)",
+        "appliquer": "Filtrer",
+        "effacer": "Effacer les filtres"
+      },
+      "colonnes": {
+        "institution": "Institution",
+        "personne": "Personne",
+        "pole": "Pôle",
+        "recue": "Reçue le",
+        "statut": "Statut",
+        "assignee": "Assignée à"
+      },
+      "aucune": "Aucune demande ne correspond.",
+      "nombre": "{n, plural, =0 {Aucune demande} one {# demande} other {# demandes}}",
+      "poleNonPrecise": "Non précisé",
+      "nonAssignee": "Personne",
+      "supprimee": "Demande supprimée.",
+      "fiche": {
+        "retour": "Retour aux demandes",
+        "coordonnees": "Coordonnées",
+        "nom": "Nom et prénom",
+        "fonction": "Fonction",
+        "email": "Adresse e-mail",
+        "telephone": "Téléphone",
+        "pole": "Pôle souhaité",
+        "recue": "Reçue le",
+        "consentement": "Consentement donné le",
+        "besoin": "Besoin exprimé",
+        "suivi": "Suivi",
+        "statut": "Statut",
+        "depuis": "depuis le {date}",
+        "assignee": "Assignée à",
+        "transitions": {
+          "en_qualification": "Passer en qualification",
+          "sans_suite": "Classer sans suite",
+          "rouvrir": "Rouvrir la demande"
+        },
+        "statutEnregistre": "Statut enregistré.",
+        "assigner": "Assigner à",
+        "assignerBouton": "Assigner",
+        "assignationEnregistree": "Assignation enregistrée.",
+        "supprimer": "Supprimer la demande",
+        "confirmerSuppression": "Supprimer définitivement cette demande, ses coordonnées et ses notes ? Cette opération est irréversible.",
+        "aPurger": "Sans suite depuis plus de 12 mois : cette demande peut être supprimée."
+      }
+    },
+    "notes": {
+      "titre": "Notes internes",
+      "liste": "Notes",
+      "aucune": "Aucune note pour l’instant.",
+      "nouvelle": "Nouvelle note",
+      "aide": "Visible par l’équipe seulement, jamais par le client.",
+      "ajouter": "Ajouter la note",
+      "ajoutee": "Note ajoutée.",
+      "modifier": "Modifier",
+      "modifierLibelle": "Modifier la note",
+      "enregistrer": "Enregistrer",
+      "enregistree": "Note modifiée.",
+      "modifiee": "modifiée",
+      "parAuteur": "{auteur}, le {date}"
+    },
+    "journal": {
+      "titre": "Journal",
+      "liste": "Journal",
+      "aucun": "Aucune activité enregistrée.",
+      "formulaireSite": "Formulaire du site",
+      "systeme": "Système",
+      "actions": {
+        "creation": "Demande reçue",
+        "changement_statut": "Statut : {avant} → {apres}",
+        "assignation": "Assignée à {apres}",
+        "desassignation": "Assignation retirée",
+        "conversion": "Convertie en mission",
+        "suppression": "Demande supprimée",
+        "creation_note": "Note ajoutée",
+        "modification_note": "Note modifiée",
+        "invitation": "Compte invité",
+        "changement_role": "Rôle : {avant} → {apres}",
+        "desactivation": "Compte désactivé",
+        "reactivation": "Compte réactivé",
+        "inconnue": "Action : {action}",
+        "modification": "Modification : {champs}",
+        "creation_institution": "Institution créée",
+        "creation_contact": "Contact ajouté",
+        "modification_contact": "Contact modifié : {champs}",
+        "suppression_contact": "Contact supprimé",
+        "creation_mission": "Mission créée à l’étape « {etape} »",
+        "changement_etape": "Étape : {avant} → {apres}",
+        "changement_consultant": "Confiée à {apres}",
+        "retrait_consultant": "Mission sans consultant",
+        "changement_dates": "Dates : {debut} – {fin}",
+        "cloture": "Mission close : {etat}",
+        "cloture_motif": "Mission close : {etat} ({motif})",
+        "reouverture": "Mission rouverte",
+        "modification_mission": "Mission modifiée : {champs}",
+        "dateVide": "non fixée",
+        "affichage_tarifs_on": "Tarifs affichés sur le site",
+        "affichage_tarifs_off": "Tarifs masqués sur le site",
+        "modification_coordonnees": "Coordonnées modifiées : {champs}",
+        "modification_tarif": "Tarif modifié : {cible}",
+        "ajout_prestation": "Prestation ajoutée : {cible}",
+        "suppression_prestation": "Prestation retirée : {cible}",
+        "ajout_reseau": "Réseau ajouté : {cible}",
+        "modification_reseau": "Réseau modifié : {cible}",
+        "suppression_reseau": "Réseau supprimé : {cible}"
+      },
+      "champs": {
+        "nom": "nom",
+        "sigle": "sigle",
+        "type": "type",
+        "ville": "ville",
+        "pays": "pays",
+        "site_web": "site web",
+        "fonction": "fonction",
+        "email": "adresse e-mail",
+        "telephone": "téléphone",
+        "est_decideur": "décideur",
+        "titre": "titre",
+        "formule": "formule",
+        "email_contact": "adresse e-mail",
+        "adresse": "adresse",
+        "url": "adresse de la page",
+        "actif": "affichage",
+        "ordre": "ordre",
+        "montant_min": "montant minimum",
+        "montant_max": "montant maximum",
+        "unite": "unité",
+        "note": "note",
+        "plateforme": "plateforme",
+        "prestation": "prestation"
+      },
+      "formules": {
+        "diagnostic": "Pack diagnostic",
+        "structuration": "Pack structuration",
+        "accompagnement": "Pack accompagnement",
+        "ia-responsable": "Pack intelligence artificielle responsable",
+        "transformation": "Pack transformation"
+      }
+    },
+    "parcours": {
+      "etapes": {
+        "1": "Prospection",
+        "2": "Prise de contact",
+        "3": "Diagnostic initial",
+        "4": "Rendez-vous",
+        "5": "Proposition commerciale",
+        "6": "Contrat",
+        "7": "Onboarding",
+        "8": "Prestation",
+        "9": "Reporting",
+        "10": "Évaluation",
+        "11": "Fidélisation"
+      },
+      "phases": {
+        "avant_vente": "avant-vente",
+        "engagement": "engagement",
+        "realisation": "réalisation",
+        "bilan_fidelisation": "bilan et fidélisation"
+      }
+    },
+    "typesInstitution": {
+      "universite": "Université",
+      "institut": "Institut",
+      "grande_ecole": "Grande école",
+      "centre_recherche": "Centre de recherche",
+      "autre": "Autre"
+    },
+    "institutions": {
+      "titre": "Institutions",
+      "introAdmin": "Les institutions clientes et leurs contacts.",
+      "introConsultant": "Les institutions où vous menez une mission.",
+      "nouvelle": "Nouvelle institution",
+      "aucune": "Aucune institution pour l’instant.",
+      "nombre": "{n, plural, =0 {Aucune institution} one {# institution} other {# institutions}}",
+      "colonnes": {
+        "nom": "Institution",
+        "type": "Type",
+        "ville": "Ville",
+        "pays": "Pays"
+      },
+      "retour": "Retour aux institutions",
+      "creationTitre": "Nouvelle institution",
+      "creationIntro": "Les champs marqués d’un astérisque sont obligatoires.",
+      "champs": {
+        "nom": "Nom de l’institution *",
+        "sigle": "Sigle",
+        "type": "Type *",
+        "ville": "Ville",
+        "pays": "Pays *",
+        "site_web": "Site web",
+        "siteWebAide": "Adresse complète, commençant par https://"
+      },
+      "creer": "Créer l’institution",
+      "enregistrer": "Enregistrer l’institution",
+      "enregistree": "Institution enregistrée.",
+      "informations": "Informations",
+      "modifierTitre": "Modifier l’institution",
+      "aucunSite": "Non renseigné",
+      "contacts": {
+        "titre": "Contacts",
+        "liste": "Contacts",
+        "aucun": "Aucun contact pour l’instant.",
+        "decideur": "Décideur",
+        "ajouterTitre": "Ajouter un contact",
+        "nom": "Nom et prénom *",
+        "fonction": "Fonction",
+        "email": "Adresse e-mail",
+        "telephone": "Téléphone",
+        "estDecideur": "Décideur (signe ou valide les engagements)",
+        "ajouter": "Ajouter le contact",
+        "ajoute": "Contact ajouté.",
+        "modifier": "Modifier",
+        "modifierTitre": "Modifier le contact {nom}",
+        "enregistrer": "Enregistrer le contact",
+        "enregistre": "Contact enregistré.",
+        "supprimer": "Supprimer",
+        "confirmerSuppression": "Supprimer le contact {nom} ?"
+      },
+      "missions": {
+        "titre": "Missions",
+        "aucune": "Aucune mission visible pour cette institution."
+      }
+    },
+    "etatsMission": {
+      "en_cours": "En cours",
+      "terminee": "Terminée",
+      "abandonnee": "Abandonnée"
+    },
+    "missions": {
+      "titre": "Missions",
+      "introAdmin": "Toutes les missions, de la prospection à la fidélisation.",
+      "introConsultant": "Les missions dont vous avez la charge.",
+      "nouvelle": "Nouvelle mission",
+      "aucune": "Aucune mission ne correspond.",
+      "nombre": "{n, plural, =0 {Aucune mission} one {# mission} other {# missions}}",
+      "filtres": {
+        "titre": "Filtrer",
+        "etat": "État",
+        "enCours": "En cours",
+        "terminees": "Terminées",
+        "abandonnees": "Abandonnées",
+        "toutes": "Toutes",
+        "phase": "Phase",
+        "etape": "Étape",
+        "toutesPhases": "Toutes",
+        "toutesEtapes": "Toutes",
+        "consultant": "Consultant",
+        "tous": "Tous",
+        "personne": "Personne",
+        "appliquer": "Filtrer",
+        "effacer": "Effacer les filtres"
+      },
+      "colonnes": {
+        "titre": "Mission",
+        "institution": "Institution",
+        "etape": "Étape",
+        "consultant": "Consultant",
+        "etat": "État"
+      },
+      "nonAttribuee": "Personne",
+      "retour": "Retour aux missions",
+      "creationTitre": "Nouvelle mission",
+      "creationIntro": "Une mission créée sans demande démarre à l’étape « Prospection ».",
+      "champs": {
+        "institution": "Institution *",
+        "titre": "Titre de la mission *",
+        "formule": "Formule",
+        "aucuneFormule": "Pas encore choisie",
+        "consultant": "Consultant",
+        "personne": "Personne pour l’instant"
+      },
+      "aucuneInstitution": "Créez d’abord une institution.",
+      "creer": "Créer la mission",
+      "fiche": {
+        "institution": "Institution",
+        "demande": "Demande d’origine",
+        "voirDemande": "Voir la demande",
+        "formule": "Formule",
+        "suivi": "Suivi",
+        "etape": "Étape",
+        "phase": "Phase : {phase}",
+        "etat": "État",
+        "closeLe": "close le {date}",
+        "motif": "Motif : {motif}",
+        "consultant": "Consultant",
+        "assigner": "Confier la mission à",
+        "assignerBouton": "Confier",
+        "consultantEnregistre": "Consultant enregistré.",
+        "dates": "Dates",
+        "dateDebut": "Début",
+        "dateFin": "Fin",
+        "enregistrerDates": "Enregistrer les dates",
+        "datesEnregistrees": "Dates enregistrées.",
+        "clore": "Clore la mission",
+        "cloreLegende": "Issue de la mission",
+        "terminee": "Terminée",
+        "abandonnee": "Abandonnée",
+        "motifLibelle": "Motif",
+        "motifAide": "Obligatoire en cas d’abandon.",
+        "rouvrir": "Rouvrir la mission",
+        "rouverte": "Mission rouverte.",
+        "close": "Cette mission est close. Seule l’administration peut la rouvrir."
+      },
+      "selecteur": {
+        "titre": "Changer d’étape",
+        "precedente": "Étape précédente : {etape}",
+        "suivante": "Étape suivante : {etape}",
+        "aller": "Aller à l’étape",
+        "changer": "Changer d’étape",
+        "enregistree": "Étape enregistrée : {etape}.",
+        "option": "{n}. {etape}"
+      }
+    },
+    "conversion": {
+      "titre": "Convertir en mission",
+      "intro": "La conversion crée la mission à l’étape « Prise de contact » et classe la demande « Convertie ». Elle ne se fait qu’une fois.",
+      "lien": "Convertir en mission",
+      "voirMission": "Voir la mission",
+      "impossible": "Cette demande ne peut plus être convertie.",
+      "institutionTitre": "Institution",
+      "existante": "Rattacher à l’institution existante « {nom} »",
+      "nouvelle": "Créer une nouvelle institution",
+      "nouvelleNom": "Nom de la nouvelle institution",
+      "nouvelleType": "Type",
+      "nouvelleVille": "Ville",
+      "contactTitre": "Contact",
+      "ajouterContact": "Ajouter {nom} ({fonction}) comme contact de l’institution",
+      "missionTitre": "Mission",
+      "convertir": "Convertir",
+      "dejaConvertieSuite": "Vos choix n’ont pas été appliqués : voici la mission créée."
+    },
+    "parametres": {
+      "titre": "Paramètres",
+      "intro": "Ces réglages s’appliquent au site public dès leur enregistrement.",
+      "coordonnees": {
+        "titre": "Coordonnées publiques",
+        "intro": "Affichées dans le pied de page et sur la page Contact. Un champ vide n’est pas affiché.",
+        "email_contact": "Adresse e-mail de contact",
+        "telephone": "Téléphone",
+        "adresse": "Adresse",
+        "enregistrer": "Enregistrer les coordonnées",
+        "enregistrees": "Coordonnées enregistrées."
+      },
+      "affichage": {
+        "titre": "Affichage des tarifs",
+        "intro": "Tant que l’affichage est désactivé, le site ne montre aucun montant : vérifiez la grille avant de l’activer.",
+        "case": "Afficher les tarifs sur le site",
+        "enregistrer": "Enregistrer l’affichage",
+        "affiches": "Les tarifs sont affichés sur la page Formules.",
+        "masques": "Les tarifs sont masqués sur le site."
+      },
+      "tarifs": {
+        "titre": "Tarifs des formules",
+        "intro": "Montants en FCFA. Laissez les deux montants vides pour afficher seulement la note (par exemple « Sur devis »).",
+        "montant_min": "Montant minimum",
+        "montant_max": "Montant maximum",
+        "unite": "Unité",
+        "note": "Note",
+        "enregistrer": "Enregistrer",
+        "enregistre": "Tarif enregistré.",
+        "ordre": "Ordre d’affichage"
+      },
+      "unites": {
+        "forfait": "Forfait",
+        "jour": "Par jour",
+        "session": "Par session",
+        "mois": "Par mois"
+      },
+      "prestations": {
+        "titre": "Prestations",
+        "intro": "Grille interne des prestations. Elle n’est pas affichée sur le site.",
+        "libelle": "Prestation",
+        "ajouterTitre": "Ajouter une prestation",
+        "ajouter": "Ajouter la prestation",
+        "ajoutee": "Prestation ajoutée.",
+        "retirer": "Retirer",
+        "confirmerRetrait": "Retirer la prestation « {nom} » ?",
+        "aucune": "Aucune prestation."
+      },
+      "reseaux": {
+        "titre": "Réseaux sociaux",
+        "intro": "Un réseau s’affiche sur le site quand il est actif et que son adresse est renseignée.",
+        "plateforme": "Plateforme",
+        "url": "Adresse de la page",
+        "urlAide": "Adresse complète, commençant par https://",
+        "ordre": "Ordre d’affichage",
+        "actif": "Afficher sur le site",
+        "enregistrer": "Enregistrer",
+        "enregistre": "Réseau enregistré.",
+        "supprimer": "Supprimer",
+        "confirmerSuppression": "Supprimer le réseau « {nom} » ?",
+        "ajouterTitre": "Ajouter un réseau",
+        "ajouter": "Ajouter le réseau",
+        "ajoute": "Réseau ajouté.",
+        "aucun": "Aucun réseau."
+      },
+      "journalTitre": "Journal de l’administration"
+    }
   }
 }
