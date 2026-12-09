@@ -57,3 +57,23 @@ describe("missions", () => {
     });
   });
 });
+
+describe("paramètres", () => {
+  it("un réseau en http est refusé ; une adresse vide est permise", async () => {
+    const { schemaReseau } = await import("@/lib/validation/espace");
+    expect(validerFormulaire(schemaReseau, { plateforme: "LinkedIn", url: "http://exemple.org" })).toEqual({ succes: false, erreurs: { url: "url" } });
+    expect(validerFormulaire(schemaReseau, { plateforme: "LinkedIn", url: "" })).toMatchObject({ succes: true, donnees: { actif: false, ordre: 0 } });
+  });
+  it("un tarif accepte « 250 000 » et refuse un minimum au-dessus du maximum", async () => {
+    const { schemaTarif } = await import("@/lib/validation/espace");
+    expect(validerFormulaire(schemaTarif, { montant_min: "250 000", montant_max: "300 000", unite: "forfait" })).toMatchObject({
+      succes: true,
+      donnees: { montant_min: 250000, montant_max: 300000 },
+    });
+    expect(validerFormulaire(schemaTarif, { montant_min: "500000", montant_max: "300000", unite: "forfait" })).toEqual({
+      succes: false,
+      erreurs: { montant_max: "montant_max" },
+    });
+    expect(validerFormulaire(schemaTarif, { montant_min: "", montant_max: "", unite: "forfait", note: "Sur devis" }).succes).toBe(true);
+  });
+});

@@ -19,7 +19,11 @@ export default defineConfig({
   globalSetup: "./tests/e2e/nettoyage.ts",
   globalTeardown: "./tests/e2e/nettoyage.ts",
   use: { baseURL: `http://localhost:${PORT}`, locale: "fr-FR" },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: /parametres\.spec\.ts/ },
+    // Change des réglages partagés du site public (tarifs, coordonnées) : seul, après les autres.
+    { name: "parametres", use: { ...devices["Desktop Chrome"] }, testMatch: /parametres\.spec\.ts/, dependencies: ["chromium"] },
+  ],
   webServer: {
     // Teste le build de production, comme en ligne.
     command: `npm run build && npx next start -p ${PORT}`,

@@ -71,6 +71,20 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
       }
       case "reouverture":
         return a("reouverture");
+      case "affichage_tarifs":
+        return a(l.details.apres ? "affichage_tarifs_on" : "affichage_tarifs_off");
+      case "modification_coordonnees":
+        return a("modification_coordonnees", { champs: champs(l.details.champs) });
+      case "modification_tarif":
+      case "ajout_prestation":
+      case "suppression_prestation":
+      case "ajout_reseau":
+      case "modification_reseau":
+      case "suppression_reseau": {
+        const formule = l.details.formule ? String(l.details.formule) : "";
+        const cible = formule && t.has(`journal.formules.${formule}`) ? t(`journal.formules.${formule}`) : String(l.details.prestation ?? l.details.plateforme ?? "");
+        return a(l.action, { cible });
+      }
       case "suppression":
         return a(l.entite === "contact" ? "suppression_contact" : "suppression");
       case "conversion":

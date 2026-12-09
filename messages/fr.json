@@ -468,6 +468,23 @@
       "dates": {
         "date_debut": "Saisissez une date valide.",
         "date_fin": "La fin ne peut pas précéder le début."
+      },
+      "coordonnees": {
+        "email_contact": "Saisissez une adresse e-mail valide, ou laissez le champ vide.",
+        "telephone": "Le téléphone ne doit pas dépasser 40 caractères.",
+        "adresse": "L’adresse ne doit pas dépasser 500 caractères."
+      },
+      "reseau": {
+        "plateforme": "Saisissez le nom de la plateforme.",
+        "url": "L’adresse doit commencer par https://",
+        "ordre": "Saisissez un nombre entre 0 et 999."
+      },
+      "tarif": {
+        "montant_min": "Saisissez un montant en chiffres, ou laissez vide.",
+        "montant_max": "Le maximum doit être supérieur ou égal au minimum.",
+        "unite": "Choisissez une unité.",
+        "note": "La note ne doit pas dépasser 200 caractères.",
+        "prestation": "Saisissez le nom de la prestation."
       }
     },
     "roles": {
@@ -664,7 +681,16 @@
         "cloture_motif": "Mission close : {etat} ({motif})",
         "reouverture": "Mission rouverte",
         "modification_mission": "Mission modifiée : {champs}",
-        "dateVide": "non fixée"
+        "dateVide": "non fixée",
+        "affichage_tarifs_on": "Tarifs affichés sur le site",
+        "affichage_tarifs_off": "Tarifs masqués sur le site",
+        "modification_coordonnees": "Coordonnées modifiées : {champs}",
+        "modification_tarif": "Tarif modifié : {cible}",
+        "ajout_prestation": "Prestation ajoutée : {cible}",
+        "suppression_prestation": "Prestation retirée : {cible}",
+        "ajout_reseau": "Réseau ajouté : {cible}",
+        "modification_reseau": "Réseau modifié : {cible}",
+        "suppression_reseau": "Réseau supprimé : {cible}"
       },
       "champs": {
         "nom": "nom",
@@ -678,7 +704,25 @@
         "telephone": "téléphone",
         "est_decideur": "décideur",
         "titre": "titre",
-        "formule": "formule"
+        "formule": "formule",
+        "email_contact": "adresse e-mail",
+        "adresse": "adresse",
+        "url": "adresse de la page",
+        "actif": "affichage",
+        "ordre": "ordre",
+        "montant_min": "montant minimum",
+        "montant_max": "montant maximum",
+        "unite": "unité",
+        "note": "note",
+        "plateforme": "plateforme",
+        "prestation": "prestation"
+      },
+      "formules": {
+        "diagnostic": "Pack diagnostic",
+        "structuration": "Pack structuration",
+        "accompagnement": "Pack accompagnement",
+        "ia-responsable": "Pack intelligence artificielle responsable",
+        "transformation": "Pack transformation"
       }
     },
     "parcours": {
@@ -871,6 +915,72 @@
       "ajouterContact": "Ajouter {nom} ({fonction}) comme contact de l’institution",
       "missionTitre": "Mission",
       "convertir": "Convertir"
+    },
+    "parametres": {
+      "titre": "Paramètres",
+      "intro": "Ces réglages s’appliquent au site public dès leur enregistrement.",
+      "coordonnees": {
+        "titre": "Coordonnées publiques",
+        "intro": "Affichées dans le pied de page et sur la page Contact. Un champ vide n’est pas affiché.",
+        "email_contact": "Adresse e-mail de contact",
+        "telephone": "Téléphone",
+        "adresse": "Adresse",
+        "enregistrer": "Enregistrer les coordonnées",
+        "enregistrees": "Coordonnées enregistrées."
+      },
+      "affichage": {
+        "titre": "Affichage des tarifs",
+        "intro": "Tant que l’affichage est désactivé, le site ne montre aucun montant : vérifiez la grille avant de l’activer.",
+        "case": "Afficher les tarifs sur le site",
+        "enregistrer": "Enregistrer l’affichage",
+        "affiches": "Les tarifs sont affichés sur la page Formules.",
+        "masques": "Les tarifs sont masqués sur le site."
+      },
+      "tarifs": {
+        "titre": "Tarifs des formules",
+        "intro": "Montants en FCFA. Laissez les deux montants vides pour afficher seulement la note (par exemple « Sur devis »).",
+        "montant_min": "Montant minimum",
+        "montant_max": "Montant maximum",
+        "unite": "Unité",
+        "note": "Note",
+        "enregistrer": "Enregistrer",
+        "enregistre": "Tarif enregistré."
+      },
+      "unites": {
+        "forfait": "Forfait",
+        "jour": "Par jour",
+        "session": "Par session",
+        "mois": "Par mois"
+      },
+      "prestations": {
+        "titre": "Prestations",
+        "intro": "Grille interne des prestations. Elle n’est pas affichée sur le site.",
+        "libelle": "Prestation",
+        "ajouterTitre": "Ajouter une prestation",
+        "ajouter": "Ajouter la prestation",
+        "ajoutee": "Prestation ajoutée.",
+        "retirer": "Retirer",
+        "confirmerRetrait": "Retirer la prestation « {nom} » ?",
+        "aucune": "Aucune prestation."
+      },
+      "reseaux": {
+        "titre": "Réseaux sociaux",
+        "intro": "Un réseau s’affiche sur le site quand il est actif et que son adresse est renseignée.",
+        "plateforme": "Plateforme",
+        "url": "Adresse de la page",
+        "urlAide": "Adresse complète, commençant par https://",
+        "ordre": "Ordre d’affichage",
+        "actif": "Afficher sur le site",
+        "enregistrer": "Enregistrer",
+        "enregistre": "Réseau enregistré.",
+        "supprimer": "Supprimer",
+        "confirmerSuppression": "Supprimer le réseau « {nom} » ?",
+        "ajouterTitre": "Ajouter un réseau",
+        "ajouter": "Ajouter le réseau",
+        "ajoute": "Réseau ajouté.",
+        "aucun": "Aucun réseau."
+      },
+      "journalTitre": "Journal de l’administration"
     }
   }
 }

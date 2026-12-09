@@ -127,3 +127,45 @@ const date = z.union([z.literal(""), z.iso.date()]).default("");
 export const schemaDates = z
   .object({ date_debut: date, date_fin: date })
   .refine((v) => !v.date_debut || !v.date_fin || v.date_fin >= v.date_debut, { path: ["date_fin"] });
+
+export const schemaCoordonnees = z.object({
+  email_contact: z.union([z.literal(""), email]).default(""),
+  telephone: texteOptionnel(40),
+  adresse: texteOptionnel(500),
+});
+
+const adresseHttps = z
+  .string()
+  .trim()
+  .max(300)
+  .default("")
+  .refine((v) => v === "" || /^https:\/\/[^\s]+\.[^\s]+$/.test(v));
+
+export const schemaReseau = z.object({
+  plateforme: z.string().trim().min(1).max(60),
+  url: adresseHttps,
+  ordre: z.coerce.number().int().min(0).max(999).default(0),
+  actif: z.preprocess((v) => v === "on" || v === true, z.boolean()),
+});
+
+const montant = z.preprocess(
+  (v) => (typeof v === "string" ? v.replace(/[\s  ]/g, "") : v),
+  z.union([z.literal(""), z.coerce.number().int().min(0).max(1_000_000_000)]),
+);
+
+export const schemaTarif = z
+  .object({
+    montant_min: montant.default(""),
+    montant_max: montant.default(""),
+    unite: z.enum(["forfait", "jour", "session", "mois"]),
+    note: texteOptionnel(200),
+    prestation: z.string().trim().max(200).optional(),
+  })
+  .refine((v) => v.montant_min === "" || v.montant_max === "" || v.montant_min <= v.montant_max, { path: ["montant_max"] });
+
+export const schemaPrestation = z.object({
+  prestation: z.string().trim().min(1).max(200),
+  montant_min: montant.default(""),
+  montant_max: montant.default(""),
+  unite: z.enum(["forfait", "jour", "session", "mois"]),
+});
