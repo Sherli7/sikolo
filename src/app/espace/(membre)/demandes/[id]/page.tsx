@@ -5,7 +5,7 @@ import { Journal } from "@/components/espace/journal";
 import { Notes } from "@/components/espace/notes";
 import { LOCALE } from "@/i18n/request";
 import { estAPurger, transitionsPermises, type StatutDemande } from "@/lib/espace/demandes";
-import { estUuid, formaterDate, formaterDateHeure } from "@/lib/espace/format";
+import { estUuid, lienMailto, formaterDate, formaterDateHeure } from "@/lib/espace/format";
 import { membresAssignables, nomsDesProfils } from "@/lib/espace/profils";
 import { exigerMembre } from "@/lib/espace/session";
 import { clientServeur } from "@/lib/supabase/serveur";
@@ -76,9 +76,13 @@ export default async function FicheDemande({ params }: { params: Promise<{ id: s
               {ligne(t("demandes.fiche.fonction"), d.fonction)}
               {ligne(
                 t("demandes.fiche.email"),
-                <a href={`mailto:${d.email}`} className="text-bleu-fonce underline">
-                  {d.email}
-                </a>,
+                lienMailto(d.email) ? (
+                  <a href={lienMailto(d.email)!} className="text-bleu-fonce underline">
+                    {d.email}
+                  </a>
+                ) : (
+                  d.email
+                ),
               )}
               {ligne(
                 t("demandes.fiche.telephone"),

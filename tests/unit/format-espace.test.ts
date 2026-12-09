@@ -77,3 +77,47 @@ describe("paramètres", () => {
     expect(validerFormulaire(schemaTarif, { montant_min: "", montant_max: "", unite: "forfait", note: "Sur devis" }).succes).toBe(true);
   });
 });
+
+describe("corrections de la relecture finale", () => {
+  it("un lien mailto n'est proposé que pour une adresse simple", async () => {
+    const { lienMailto } = await import("@/lib/espace/format");
+    expect(lienMailto("contact@univ.cm")).toBe("mailto:contact@univ.cm");
+    expect(lienMailto("contact@univ.cm?bcc=x%40evil.org")).toBeNull();
+    expect(lienMailto("a@b.cm&cc=c@d.cm")).toBeNull();
+    expect(lienMailto("")).toBeNull();
+  });
+
+  it("le résumé d'erreurs ne s'affiche pas vide", async () => {
+    const { contenuDuResume } = await import("@/lib/espace/etat");
+    expect(contenuDuResume({ statut: "erreur", message: "mission_close" }, [], undefined)).toBe("rien");
+    expect(contenuDuResume({ statut: "erreur", message: "serveur" }, [], "L’opération n’a pas abouti.")).toBe("message");
+    expect(contenuDuResume({ statut: "erreur", erreurs: { titre: "titre" } }, ["titre"], undefined)).toBe("champs");
+    expect(contenuDuResume({ statut: "succes" }, [], "x")).toBe("rien");
+  });
+
+  it("un tarif accepte un ordre d'affichage", async () => {
+    const { schemaTarif } = await import("@/lib/validation/espace");
+    expect(validerFormulaire(schemaTarif, { montant_min: "", montant_max: "", unite: "forfait", ordre: "3", note: "Sur devis" })).toMatchObject({
+      succes: true,
+      donnees: { ordre: 3 },
+    });
+  });
+
+  it("un blocage Auth qui échoue n'est jamais annoncé comme réussi : le profil est remis comme avant", async () => {
+    const { changerActivation } = await import("@/lib/espace/comptes");
+    const appels: string[] = [];
+    const profils = { modifier: async (actif: boolean) => { appels.push(`profil:${actif}`); return { ok: true as const }; } };
+    const auth = { bloquer: async (bloque: boolean) => { appels.push(`auth:${bloque}`); return { ok: false as const }; } };
+    expect(await changerActivation({ actif: false, profils, auth })).toEqual({ ok: false, erreur: "serveur" });
+    expect(appels).toEqual(["profil:false", "auth:true", "profil:true"]);
+  });
+
+  it("un refus de la base (soi-même, dernier admin) arrête tout avant le blocage Auth", async () => {
+    const { changerActivation } = await import("@/lib/espace/comptes");
+    const appels: string[] = [];
+    const profils = { modifier: async () => { appels.push("profil"); return { ok: false as const, erreur: "soi_meme" as const }; } };
+    const auth = { bloquer: async () => { appels.push("auth"); return { ok: true as const }; } };
+    expect(await changerActivation({ actif: false, profils, auth })).toEqual({ ok: false, erreur: "soi_meme" });
+    expect(appels).toEqual(["profil"]);
+  });
+});

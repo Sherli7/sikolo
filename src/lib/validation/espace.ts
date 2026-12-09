@@ -160,6 +160,7 @@ export const schemaTarif = z
     unite: z.enum(["forfait", "jour", "session", "mois"]),
     note: texteOptionnel(200),
     prestation: z.string().trim().max(200).optional(),
+    ordre: z.coerce.number().int().min(0).max(999).optional(),
   })
   .refine((v) => v.montant_min === "" || v.montant_max === "" || v.montant_min <= v.montant_max, { path: ["montant_max"] });
 

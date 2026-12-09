@@ -197,3 +197,45 @@ describe("institutions, missions et conversion", () => {
     expect(siteHttp.error).not.toBeNull();
   });
 });
+
+describe("corrections de la relecture finale", () => {
+  let admin: MembreDeTest;
+  let a: MembreDeTest;
+
+  beforeAll(async () => {
+    admin = await creerMembre({ role: "admin" });
+    a = await creerMembre({ role: "consultant", nom: "Consultant A" });
+  });
+
+  afterAll(async () => {
+    await supprimerDonneesDeTest();
+    await supprimerMembresDeTest();
+  });
+
+  async function missionDeA(): Promise<string> {
+    const institution = (await admin.client.from("institutions").insert({ nom: nomInstitution() }).select("id").single()).data!.id;
+    const r = await admin.client.from("missions").insert({ institution_id: institution, titre: "Mission close", consultant_id: a.id }).select("id").single();
+    return r.data!.id;
+  }
+
+  it("le motif d'abandon reste sur la mission, jamais dans le journal immuable", async () => {
+    const mission = await missionDeA();
+    const motif = "M. Personne Test, recteur, ne répond plus.";
+    expect((await a.client.from("missions").update({ etat: "abandonnee", motif_cloture: motif }).eq("id", mission)).error).toBeNull();
+    const { data } = await admin.client.from("journal_activite").select("details").eq("portee_id", mission).eq("action", "cloture");
+    expect(data).toHaveLength(1);
+    expect(JSON.stringify(data)).not.toContain("Personne Test");
+    expect(data![0].details).toEqual({ etat: "abandonnee", motif_renseigne: true });
+  });
+
+  it("un consultant ne modifie plus une mission close (titre, dates, motif) ; l'administration rouvre d'abord", async () => {
+    const mission = await missionDeA();
+    await a.client.from("missions").update({ etat: "terminee" }).eq("id", mission);
+    for (const modification of [{ titre: "Nouveau titre" }, { date_debut: "2027-01-10" }, { motif_cloture: "Ajouté après coup" }]) {
+      const r = await a.client.from("missions").update(modification).eq("id", mission);
+      expect(r.error?.message ?? "", JSON.stringify(modification)).toContain("mission_close");
+    }
+    const enCours = await missionDeA();
+    expect((await a.client.from("missions").update({ date_debut: "2027-01-10", titre: "Titre ajusté" }).eq("id", enCours)).error).toBeNull();
+  });
+});

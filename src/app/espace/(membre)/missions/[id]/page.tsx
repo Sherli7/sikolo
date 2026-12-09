@@ -28,7 +28,13 @@ type Mission = {
   institutions: { nom: string } | null;
 };
 
-export default async function FicheMission({ params }: { params: Promise<{ id: string }> }) {
+export default async function FicheMission({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const membre = await exigerMembre();
   const { id } = await params;
   if (!estUuid(id)) return <Introuvable />;
@@ -65,6 +71,11 @@ export default async function FicheMission({ params }: { params: Promise<{ id: s
         </Link>
       </p>
       <h1 className="mt-4 font-titre text-3xl font-semibold break-words">{m.titre}</h1>
+      {(await searchParams).deja_convertie === "1" && (
+        <p role="alert" className="mt-4 rounded-lg border-2 border-destructive bg-white p-4">
+          {t("refus.deja_convertie")} {t("conversion.dejaConvertieSuite")}
+        </p>
+      )}
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_24rem]">
         <div className="flex flex-col gap-8">
@@ -130,7 +141,20 @@ export default async function FicheMission({ params }: { params: Promise<{ id: s
           )}
           <div className="border-t border-border pt-4">
             <h3 className="mb-2 text-lg font-semibold">{t("missions.fiche.dates")}</h3>
-            <DatesMission id={m.id} debut={m.date_debut ?? ""} fin={m.date_fin ?? ""} />
+            {enCours || estAdmin ? (
+              <DatesMission id={m.id} debut={m.date_debut ?? ""} fin={m.date_fin ?? ""} />
+            ) : (
+              <dl className="flex flex-col gap-1 text-sm">
+                <div className="flex gap-2">
+                  <dt className="font-medium">{t("missions.fiche.dateDebut")}</dt>
+                  <dd>{m.date_debut ? formaterDate(m.date_debut) : t("journal.actions.dateVide")}</dd>
+                </div>
+                <div className="flex gap-2">
+                  <dt className="font-medium">{t("missions.fiche.dateFin")}</dt>
+                  <dd>{m.date_fin ? formaterDate(m.date_fin) : t("journal.actions.dateVide")}</dd>
+                </div>
+              </dl>
+            )}
           </div>
           <div className="border-t border-border pt-4">
             <h3 className="mb-2 text-lg font-semibold">{enCours ? t("missions.fiche.clore") : majuscule(t(`etatsMission.${m.etat}`))}</h3>

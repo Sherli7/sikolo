@@ -91,7 +91,7 @@ export function FormulaireAffichage({ afficher }: { afficher: boolean }) {
   );
 }
 
-type Tarif = { id: string; montant_min: number | null; montant_max: number | null; unite: string; note: string | null; prestation: string | null };
+type Tarif = { id: string; montant_min: number | null; montant_max: number | null; unite: string; note: string | null; prestation: string | null; ordre: number };
 
 export function FormulaireTarif({ tarif, nom }: { tarif: Tarif; nom: string }) {
   const t = useTranslations("espace.parametres");
@@ -103,20 +103,24 @@ export function FormulaireTarif({ tarif, nom }: { tarif: Tarif; nom: string }) {
     unite: tarif.unite,
     note: tarif.note ?? "",
     prestation: tarif.prestation ?? "",
+    ordre: String(tarif.ordre),
   };
   return (
     <form action={envoyer} noValidate className="space-y-3">
       <input type="hidden" name="id" value={tarif.id} />
       <fieldset className="space-y-3">
         <legend className="font-semibold">{nom}</legend>
-        <ResumeErreurs etat={etat} formulaire="tarif" prefixe={p} ordre={["prestation", "montant_min", "montant_max", "note"]} />
+        <ResumeErreurs etat={etat} formulaire="tarif" prefixe={p} ordre={["prestation", "montant_min", "montant_max", "note", "ordre"]} />
         {tarif.prestation !== null && <ChampTexte prefixe={p} nom="prestation" libelle={t("prestations.libelle")} etat={etat} formulaire="tarif" defaultValue={v.prestation} />}
         <div className="grid gap-3 sm:grid-cols-3">
           <ChampTexte prefixe={p} nom="montant_min" inputMode="numeric" libelle={t("tarifs.montant_min")} etat={etat} formulaire="tarif" defaultValue={v.montant_min} />
           <ChampTexte prefixe={p} nom="montant_max" inputMode="numeric" libelle={t("tarifs.montant_max")} etat={etat} formulaire="tarif" defaultValue={v.montant_max} />
           <ChampUnite prefixe={p} defaut={v.unite} />
         </div>
-        {tarif.prestation === null && <ChampTexte prefixe={p} nom="note" libelle={t("tarifs.note")} etat={etat} formulaire="tarif" defaultValue={v.note} />}
+        <ChampTexte prefixe={p} nom="note" libelle={t("tarifs.note")} etat={etat} formulaire="tarif" defaultValue={v.note} />
+        {tarif.prestation !== null && (
+          <ChampTexte prefixe={p} nom="ordre" inputMode="numeric" libelle={t("tarifs.ordre")} etat={etat} formulaire="tarif" defaultValue={v.ordre} />
+        )}
       </fieldset>
       <Button type="submit" variant="outline" size="sm" disabled={enCours} aria-label={`${t("tarifs.enregistrer")} : ${nom}`}>
         {t("tarifs.enregistrer")}

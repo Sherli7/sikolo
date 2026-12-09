@@ -92,3 +92,23 @@ test("l'administration crée une mission sans demande : elle démarre à la pros
   await expect(page.getByTestId("etape-mission")).toHaveText("Prospection");
   await expect(page.getByRole("button", { name: /Étape précédente/ })).toHaveCount(0);
 });
+
+test("une seconde conversion par un autre administrateur reçoit un message clair", async ({ page }) => {
+  const admin = await creerMembre({ role: "admin", nom: "Admin Second" });
+  const demande = await creerDemande({ institution: `Test Institut ${randomUUID().slice(0, 6)}` });
+  await seConnecter(page, admin);
+  await page.goto(`/espace/demandes/${demande}/convertir`);
+  await page.getByLabel("Titre de la mission").fill("Titre du second administrateur");
+
+  // Pendant ce temps, un autre administrateur convertit la même demande.
+  const premier = await admin.client.rpc("convertir_demande", {
+    p_demande: demande,
+    p_nouvelle_institution: { nom: `Test Institut ${randomUUID().slice(0, 6)}` },
+    p_titre: "Titre du premier administrateur",
+  });
+  expect(premier.error).toBeNull();
+
+  await page.getByRole("button", { name: "Convertir" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Titre du premier administrateur");
+  await expect(page.getByRole("alert").filter({ hasText: "Cette demande a déjà été convertie en mission" })).toBeVisible();
+});

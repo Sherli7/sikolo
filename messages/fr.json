@@ -484,7 +484,8 @@
         "montant_max": "Le maximum doit être supérieur ou égal au minimum.",
         "unite": "Choisissez une unité.",
         "note": "La note ne doit pas dépasser 200 caractères.",
-        "prestation": "Saisissez le nom de la prestation."
+        "prestation": "Saisissez le nom de la prestation.",
+        "ordre": "Saisissez un nombre entre 0 et 999."
       }
     },
     "roles": {
@@ -914,7 +915,8 @@
       "contactTitre": "Contact",
       "ajouterContact": "Ajouter {nom} ({fonction}) comme contact de l’institution",
       "missionTitre": "Mission",
-      "convertir": "Convertir"
+      "convertir": "Convertir",
+      "dejaConvertieSuite": "Vos choix n’ont pas été appliqués : voici la mission créée."
     },
     "parametres": {
       "titre": "Paramètres",
@@ -944,7 +946,8 @@
         "unite": "Unité",
         "note": "Note",
         "enregistrer": "Enregistrer",
-        "enregistre": "Tarif enregistré."
+        "enregistre": "Tarif enregistré.",
+        "ordre": "Ordre d’affichage"
       },
       "unites": {
         "forfait": "Forfait",

@@ -39,10 +39,10 @@ export async function convertir(_etat: EtatAction, formData: FormData): Promise<
 
   if (error) {
     const code = codeDeRefus(error.message);
-    // Double envoi : la première conversion a abouti, on rejoint sa mission.
+    // Déjà convertie (double envoi, ou un autre administrateur) : on rejoint la mission existante, avec un message.
     if (code === "deja_convertie") {
       const { data: d } = await supabase.from("demandes").select("mission_id").eq("id", demande).maybeSingle();
-      if (d?.mission_id) redirect(`/espace/missions/${d.mission_id}`);
+      if (d?.mission_id) redirect(`/espace/missions/${d.mission_id}?deja_convertie=1`);
     }
     return { statut: "erreur", message: code, valeurs };
   }

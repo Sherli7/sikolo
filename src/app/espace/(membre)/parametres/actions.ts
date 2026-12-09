@@ -44,7 +44,7 @@ export async function enregistrerAffichage(_etat: EtatAction, formData: FormData
 export async function enregistrerTarif(_etat: EtatAction, formData: FormData): Promise<EtatAction> {
   await exigerAdmin();
   const entree = versObjet(formData);
-  const valeurs = saisie(entree, ["montant_min", "montant_max", "unite", "note", "prestation"]);
+  const valeurs = saisie(entree, ["montant_min", "montant_max", "unite", "note", "prestation", "ordre"]);
   if (!estUuid(entree.id ?? "")) return { statut: "erreur", message: "serveur", valeurs };
   const r = validerFormulaire(schemaTarif, entree);
   if (!r.succes) return { statut: "erreur", erreurs: r.erreurs, valeurs };
@@ -55,6 +55,7 @@ export async function enregistrerTarif(_etat: EtatAction, formData: FormData): P
     note: r.donnees.note || null,
   };
   if (r.donnees.prestation) modification.prestation = r.donnees.prestation;
+  if (r.donnees.ordre !== undefined) modification.ordre = r.donnees.ordre;
   const supabase = await clientServeur();
   const { data, error } = await supabase.from("tarifs").update(modification).eq("id", entree.id).select("id");
   if (error || !data?.length) return { statut: "erreur", message: codeDeRefus(error?.message), valeurs };

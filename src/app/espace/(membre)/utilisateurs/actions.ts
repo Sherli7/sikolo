@@ -1,7 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { inviterMembre, lienDeConfirmation } from "@/lib/espace/comptes";
+import { changerActivation, inviterMembre, lienDeConfirmation } from "@/lib/espace/comptes";
 import { codeDeRefus } from "@/lib/espace/erreurs";
 import type { EtatAction } from "@/lib/espace/etat";
 import { exigerAdmin } from "@/lib/espace/session";
@@ -41,21 +41,32 @@ export async function agirSurCompte(_etat: EtatAction, formData: FormData): Prom
     return { statut: "succes", message: "renvoyer" };
   }
 
-  const modification =
-    operation === "desactiver"
-      ? { actif: false }
-      : operation === "reactiver"
-        ? { actif: true }
-        : { role: operation === "role_admin" ? "admin" : "consultant" };
-
-  const { data, error } = await supabase.from("profils").update(modification).eq("id", id).select("id");
-  if (error || !data?.length) return { statut: "erreur", message: codeDeRefus(error?.message) };
-
   if (operation === "desactiver" || operation === "reactiver") {
-    const { error: erreurBlocage } = await clientAdmin().auth.admin.updateUserById(id, {
-      ban_duration: operation === "desactiver" ? BLOCAGE : "none",
+    const actif = operation === "reactiver";
+    const resultat = await changerActivation({
+      actif,
+      profils: {
+        modifier: async (valeur) => {
+          const { data, error } = await supabase.from("profils").update({ actif: valeur }).eq("id", id).select("id");
+          return error || !data?.length ? { ok: false, erreur: codeDeRefus(error?.message) } : { ok: true };
+        },
+      },
+      auth: {
+        bloquer: async (bloque) => {
+          const { error } = await clientAdmin().auth.admin.updateUserById(id, { ban_duration: bloque ? BLOCAGE : "none" });
+          if (error) console.error("Blocage du compte :", error.code ?? error.status);
+          return error ? { ok: false } : { ok: true };
+        },
+      },
     });
-    if (erreurBlocage) console.error("Blocage du compte :", erreurBlocage.code ?? erreurBlocage.status);
+    if (!resultat.ok) return { statut: "erreur", message: resultat.erreur };
+  } else {
+    const { data, error } = await supabase
+      .from("profils")
+      .update({ role: operation === "role_admin" ? "admin" : "consultant" })
+      .eq("id", id)
+      .select("id");
+    if (error || !data?.length) return { statut: "erreur", message: codeDeRefus(error?.message) };
   }
   refresh();
   return { statut: "succes", message: operation.startsWith("role_") ? "role" : operation };

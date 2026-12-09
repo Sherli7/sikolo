@@ -47,3 +47,28 @@ export async function inviterMembre(
   }
   return { ok: true };
 }
+
+type Resultat<E extends string = string> = { ok: true } | { ok: false; erreur?: E };
+
+/**
+ * Désactive ou réactive un compte : le profil d'abord (la base vérifie soi-même et dernier administrateur),
+ * puis le blocage Auth. Si le blocage échoue, le profil est remis comme avant et l'échec est signalé.
+ */
+export async function changerActivation({
+  actif,
+  profils,
+  auth,
+}: {
+  actif: boolean;
+  profils: { modifier: (actif: boolean) => Promise<Resultat> };
+  auth: { bloquer: (bloque: boolean) => Promise<Resultat> };
+}): Promise<{ ok: true } | { ok: false; erreur: string }> {
+  const profil = await profils.modifier(actif);
+  if (!profil.ok) return { ok: false, erreur: profil.erreur ?? "serveur" };
+  const blocage = await auth.bloquer(!actif);
+  if (!blocage.ok) {
+    await profils.modifier(!actif);
+    return { ok: false, erreur: "serveur" };
+  }
+  return { ok: true };
+}

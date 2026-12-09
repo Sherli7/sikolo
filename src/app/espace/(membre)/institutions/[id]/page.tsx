@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Journal } from "@/components/espace/journal";
 import { Notes } from "@/components/espace/notes";
 import { LOCALE } from "@/i18n/request";
-import { estUuid } from "@/lib/espace/format";
+import { estUuid, lienMailto } from "@/lib/espace/format";
 import { exigerMembre } from "@/lib/espace/session";
 import { clientServeur } from "@/lib/supabase/serveur";
 import { FormulaireContact, FormulaireInstitution, SuppressionContact, type ValeursInstitution } from "../formulaires";
@@ -93,9 +93,13 @@ export default async function FicheInstitution({ params }: { params: Promise<{ i
                 {c.fonction && <p>{c.fonction}</p>}
                 {c.email && (
                   <p className="break-all">
-                    <a href={`mailto:${c.email}`} className="text-bleu-fonce underline">
-                      {c.email}
-                    </a>
+                    {lienMailto(c.email) ? (
+                      <a href={lienMailto(c.email)!} className="text-bleu-fonce underline">
+                        {c.email}
+                      </a>
+                    ) : (
+                      c.email
+                    )}
                   </p>
                 )}
                 {c.telephone && (

@@ -18,3 +18,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function estUuid(valeur: string): boolean {
   return UUID.test(valeur);
 }
+
+const EMAIL_SIMPLE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
+
+/** Lien mailto seulement pour une adresse simple : une adresse avec « ? » ou « & » pourrait ajouter des destinataires. */
+export function lienMailto(email: string): string | null {
+  return EMAIL_SIMPLE.test(email) && !email.includes("%") ? `mailto:${email}` : null;
+}

@@ -4,7 +4,7 @@ import { useEffect, useRef, type ComponentProps } from "react";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import type { EtatAction } from "@/lib/espace/etat";
+import { contenuDuResume, type EtatAction } from "@/lib/espace/etat";
 
 /** Résumé des erreurs : annoncé (role="alert"), reçoit le focus, chaque erreur mène à son champ. */
 export function ResumeErreurs({
@@ -29,10 +29,11 @@ export function ResumeErreurs({
     if (etat.statut === "erreur") ref.current?.focus();
   }, [etat]);
 
-  if (etat.statut !== "erreur") return null;
+  const contenu = contenuDuResume(etat, champs, messageGlobal);
+  if (contenu === "rien") return null;
   return (
     <div ref={ref} tabIndex={-1} role="alert" className="rounded-lg border-2 border-destructive bg-white p-4 outline-none">
-      {champs.length > 0 ? (
+      {contenu === "champs" ? (
         <>
           <p className="font-semibold">{t("formulaire.erreurTitre")}</p>
           <ul className="mt-2 list-disc space-y-1 pl-5">

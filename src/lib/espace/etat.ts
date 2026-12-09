@@ -10,3 +10,10 @@ export type EtatAction = {
 };
 
 export const ETAT_REPOS: EtatAction = { statut: "repos" };
+
+/** Ce que montre le résumé d'erreurs : la liste des champs, un message global, ou rien (jamais un cadre vide). */
+export function contenuDuResume(etat: EtatAction, champs: string[], messageGlobal: string | undefined): "champs" | "message" | "rien" {
+  if (etat.statut !== "erreur") return "rien";
+  if (champs.length > 0) return "champs";
+  return messageGlobal ? "message" : "rien";
+}

@@ -20,6 +20,7 @@ test.afterAll(async () => {
   await avecPostgresLocal(async (pg) => {
     await pg.query("update public.parametres_site set email_contact = '', afficher_tarifs = false where id = 1");
     await pg.query("delete from public.reseaux_sociaux where plateforme like 'Test réseau%'");
+    await pg.query("delete from public.tarifs where prestation like 'Test prestation%'");
   });
 });
 
@@ -69,4 +70,17 @@ test("les réglages de l'administration s'appliquent tout de suite au site publi
   await visiteur.goto("/formules");
   await expect(visiteur.locator("main")).not.toContainText("FCFA");
   await verifierAccessibilite(page);
+
+  // Prestations : l'ordre d'affichage et la note se modifient.
+  const ajout = page.getByRole("form", { name: "Ajouter une prestation" });
+  await ajout.getByLabel("Prestation").fill("Test prestation e2e");
+  await ajout.getByLabel("Montant minimum").fill("100 000");
+  await ajout.getByRole("button", { name: "Ajouter la prestation" }).click();
+  const fiche = page.getByRole("group", { name: "Test prestation e2e" });
+  await fiche.getByLabel("Ordre d’affichage").fill("42");
+  await fiche.getByLabel("Note").fill("Tarif dégressif au-delà de trois sessions");
+  await page.getByRole("button", { name: "Enregistrer : Test prestation e2e" }).click();
+  await page.reload();
+  await expect(page.getByRole("group", { name: "Test prestation e2e" }).getByLabel("Ordre d’affichage")).toHaveValue("42");
+  await expect(page.getByRole("group", { name: "Test prestation e2e" }).getByLabel("Note")).toHaveValue("Tarif dégressif au-delà de trois sessions");
 });
