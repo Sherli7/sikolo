@@ -17,3 +17,19 @@ describe("format de l'espace", () => {
     expect(validerFormulaire(schemaNote, { contenu: "Rappeler lundi." }).succes).toBe(true);
   });
 });
+
+describe("institutions et contacts", () => {
+  it("refuse un site web en http et accepte https ou vide", async () => {
+    const { schemaInstitution } = await import("@/lib/validation/espace");
+    const base = { nom: "Université Test", type: "universite", pays: "Cameroun" };
+    expect(validerFormulaire(schemaInstitution, { ...base, site_web: "http://exemple.org" })).toEqual({ succes: false, erreurs: { site_web: "site_web" } });
+    expect(validerFormulaire(schemaInstitution, { ...base, site_web: "https://exemple.org" }).succes).toBe(true);
+    expect(validerFormulaire(schemaInstitution, { ...base, site_web: "" }).succes).toBe(true);
+  });
+  it("un contact sans e-mail est permis ; la case décideur devient un booléen", async () => {
+    const { schemaContact } = await import("@/lib/validation/espace");
+    const r = validerFormulaire(schemaContact, { nom: "Recteur Test", email: "", est_decideur: "on" });
+    expect(r).toMatchObject({ succes: true, donnees: { est_decideur: true, email: "" } });
+    expect(validerFormulaire(schemaContact, { nom: "Recteur Test", email: "pas-un-email" }).succes).toBe(false);
+  });
+});

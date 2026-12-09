@@ -62,3 +62,27 @@ export type CibleNote = (typeof CIBLES_NOTE)[number];
 export const schemaNote = z.object({
   contenu: z.string().trim().min(1).max(5000),
 });
+
+const texteOptionnel = (max: number) => z.string().trim().max(max).default("");
+
+export const schemaInstitution = z.object({
+  nom,
+  sigle: texteOptionnel(30),
+  type: z.enum(["universite", "institut", "grande_ecole", "centre_recherche", "autre"]),
+  ville: texteOptionnel(100),
+  pays: z.string().trim().min(2).max(100),
+  site_web: z
+    .string()
+    .trim()
+    .max(300)
+    .default("")
+    .refine((v) => v === "" || /^https:\/\/[^\s]+\.[^\s]+$/.test(v)),
+});
+
+export const schemaContact = z.object({
+  nom,
+  fonction: texteOptionnel(200),
+  email: z.union([z.literal(""), email]).default(""),
+  telephone: texteOptionnel(40),
+  est_decideur: z.preprocess((v) => v === "on" || v === "true" || v === true, z.boolean()),
+});

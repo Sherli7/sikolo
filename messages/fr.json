@@ -425,6 +425,20 @@
       },
       "note": {
         "contenu": "Saisissez une note (5 000 caractères au plus)."
+      },
+      "institution": {
+        "nom": "Saisissez le nom de l’institution (2 caractères au moins).",
+        "sigle": "Le sigle ne doit pas dépasser 30 caractères.",
+        "type": "Choisissez un type.",
+        "ville": "La ville ne doit pas dépasser 100 caractères.",
+        "pays": "Saisissez le pays.",
+        "site_web": "L’adresse du site doit commencer par https://"
+      },
+      "contact": {
+        "nom": "Saisissez le nom du contact (2 caractères au moins).",
+        "fonction": "La fonction ne doit pas dépasser 200 caractères.",
+        "email": "Saisissez une adresse e-mail valide, ou laissez le champ vide.",
+        "telephone": "Le téléphone ne doit pas dépasser 40 caractères."
       }
     },
     "roles": {
@@ -606,7 +620,26 @@
         "changement_role": "Rôle : {avant} → {apres}",
         "desactivation": "Compte désactivé",
         "reactivation": "Compte réactivé",
-        "inconnue": "Action : {action}"
+        "inconnue": "Action : {action}",
+        "modification": "Modification : {champs}",
+        "creation_institution": "Institution créée",
+        "creation_contact": "Contact ajouté",
+        "modification_contact": "Contact modifié : {champs}",
+        "suppression_contact": "Contact supprimé"
+      },
+      "champs": {
+        "nom": "nom",
+        "sigle": "sigle",
+        "type": "type",
+        "ville": "ville",
+        "pays": "pays",
+        "site_web": "site web",
+        "fonction": "fonction",
+        "email": "adresse e-mail",
+        "telephone": "téléphone",
+        "est_decideur": "décideur",
+        "titre": "titre",
+        "formule": "formule"
       }
     },
     "parcours": {
@@ -628,6 +661,69 @@
         "engagement": "engagement",
         "realisation": "réalisation",
         "bilan_fidelisation": "bilan et fidélisation"
+      }
+    },
+    "typesInstitution": {
+      "universite": "Université",
+      "institut": "Institut",
+      "grande_ecole": "Grande école",
+      "centre_recherche": "Centre de recherche",
+      "autre": "Autre"
+    },
+    "institutions": {
+      "titre": "Institutions",
+      "introAdmin": "Les institutions clientes et leurs contacts.",
+      "introConsultant": "Les institutions où vous menez une mission.",
+      "nouvelle": "Nouvelle institution",
+      "aucune": "Aucune institution pour l’instant.",
+      "nombre": "{n, plural, =0 {Aucune institution} one {# institution} other {# institutions}}",
+      "colonnes": {
+        "nom": "Institution",
+        "type": "Type",
+        "ville": "Ville",
+        "pays": "Pays"
+      },
+      "retour": "Retour aux institutions",
+      "creationTitre": "Nouvelle institution",
+      "creationIntro": "Les champs marqués d’un astérisque sont obligatoires.",
+      "champs": {
+        "nom": "Nom de l’institution *",
+        "sigle": "Sigle",
+        "type": "Type *",
+        "ville": "Ville",
+        "pays": "Pays *",
+        "site_web": "Site web",
+        "siteWebAide": "Adresse complète, commençant par https://"
+      },
+      "creer": "Créer l’institution",
+      "enregistrer": "Enregistrer l’institution",
+      "enregistree": "Institution enregistrée.",
+      "informations": "Informations",
+      "modifierTitre": "Modifier l’institution",
+      "aucunSite": "Non renseigné",
+      "contacts": {
+        "titre": "Contacts",
+        "liste": "Contacts",
+        "aucun": "Aucun contact pour l’instant.",
+        "decideur": "Décideur",
+        "ajouterTitre": "Ajouter un contact",
+        "nom": "Nom et prénom *",
+        "fonction": "Fonction",
+        "email": "Adresse e-mail",
+        "telephone": "Téléphone",
+        "estDecideur": "Décideur (signe ou valide les engagements)",
+        "ajouter": "Ajouter le contact",
+        "ajoute": "Contact ajouté.",
+        "modifier": "Modifier",
+        "modifierTitre": "Modifier le contact {nom}",
+        "enregistrer": "Enregistrer le contact",
+        "enregistre": "Contact enregistré.",
+        "supprimer": "Supprimer",
+        "confirmerSuppression": "Supprimer le contact {nom} ?"
+      },
+      "missions": {
+        "titre": "Missions",
+        "aucune": "Aucune mission visible pour cette institution."
       }
     }
   }

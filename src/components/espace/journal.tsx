@@ -36,6 +36,9 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
     return s;
   };
 
+  const champs = (liste: unknown): string =>
+    (Array.isArray(liste) ? liste : []).map((c: string) => (t.has(`journal.champs.${c}`) ? t(`journal.champs.${c}`) : c)).join(", ");
+
   const phrase = (l: Ligne): string => {
     const a = (cle: string, valeurs?: Record<string, string>) => t(`journal.actions.${cle}`, valeurs);
     switch (l.action) {
@@ -45,8 +48,12 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
       case "assignation":
         return l.details.apres ? a("assignation", { apres: noms.get(l.details.apres as string) ?? "—" }) : a("desassignation");
       case "creation":
-      case "conversion":
+        return l.entite === "institution" ? a("creation_institution") : l.entite === "contact" ? a("creation_contact") : a("creation");
+      case "modification":
+        return a(l.entite === "contact" ? "modification_contact" : "modification", { champs: champs(l.details.champs) });
       case "suppression":
+        return a(l.entite === "contact" ? "suppression_contact" : "suppression");
+      case "conversion":
       case "creation_note":
       case "modification_note":
       case "invitation":
