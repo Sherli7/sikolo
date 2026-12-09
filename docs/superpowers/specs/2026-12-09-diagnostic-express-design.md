@@ -14,7 +14,9 @@ Décidé avec l'utilisatrice :
 ## Objectifs
 
 - Un formulaire d'une seule question (« Adresse du site ») et un résultat en moins de 15 s.
-- Des constats tirés de la grille d'analyse du site web institutionnel (tableau 1 du chapitre 2) : pour chaque aspect, le **constat**, sa **nature** (appui, limite ou non vérifié) et le **critère de référence**.
+- Des constats tirés de la grille d'analyse du site web institutionnel (tableau 1 du chapitre 2) : pour chaque aspect, le **constat**, son **appréciation** et le **critère de référence**.
+- Quatre appréciations : **Appui** ; **Limite** ; **À noter** (vu, sans jugement : redirection vers un autre domaine, aucun lien vers un réseau social, aucune image, une seule langue…) ; **Non vérifié** (nous n'avons pas pu voir : délai, refus, contenu chargé par JavaScript), toujours avec la raison.
+- Le mot « nature » n'est pas employé : sur la page « Notre méthode », il désigne déjà le fait observé, la déclaration, la prescription ou la perception. La page précise que tous les constats du diagnostic express sont des **faits observés** par la machine.
 - Une liste claire de ce que le diagnostic automatique **ne couvre pas** (ce qui demande un regard humain).
 - Un appel « Demander un diagnostic » qui ouvre le formulaire de contact avec le pôle audit présélectionné et l'adresse analysée déjà écrite dans le besoin.
 
@@ -60,8 +62,8 @@ L'utilisatrice a choisi A. C pourra compléter A plus tard (notes de vitesse).
   → pendant l'analyse : « Analyse en cours… » (bouton désactivé, annonce aux lecteurs d'écran)
 
   Résultat pour www.exemple.cm  (analysé le 9 décembre 2026 à 14 h 05)
-  Appuis (n) · Limites (n) · Non vérifiés (n)      ← simple décompte, pas une note
-  ┌ Aspect                 Constat                                 Nature   Critère
+  Appuis (n) · Limites (n) · À noter (n) · Non vérifiés (n)   ← simple décompte, pas une note
+  ┌ Aspect                 Constat                                 Appréciation Critère
   │ Sécurité de la connexion  Le site s'ouvre en https              Appui    Cohérence et standards
   │ Réseaux sociaux        2 icônes ne mènent nulle part (lien « # ») Limite   Cohérence / gestion des erreurs
   │ …
@@ -79,15 +81,16 @@ Toutes portent sur la **page d'accueil** atteinte après redirections. Les crit�
 | Aspect | Ce qui est vérifié | Appui | Limite | Critère |
 |---|---|---|---|---|
 | Sécurité de la connexion | Adresse finale en `https` ; une adresse `http` redirige vers `https` | https | http seul | Cohérence et standards |
-| Nom de domaine | L'adresse saisie et l'adresse finale ont le même domaine (sinon : redirection vers un autre domaine, à expliquer) | même domaine | — (constat neutre « redirige vers … », nature non vérifié) | Cohérence |
+| Nom de domaine | L'adresse saisie et l'adresse finale ont le même domaine | même domaine | — (« redirige vers … » : à noter) | Cohérence |
 | Ce qu'affichent les moteurs de recherche | `<title>` présent et non générique ; `meta description` présente | les deux | absent ou vide | Qualité du contenu |
-| Langue déclarée | Attribut `lang` sur `<html>` ; mention des versions linguistiques (`hreflang` ou liens « English/Français ») | `lang` présent | absent | Cohérence et standards |
+| Langue déclarée | Attribut `lang` sur `<html>` ; versions linguistiques (`hreflang` ou liens « English/Français ») | `lang` présent | absent | Cohérence et standards (une seule version linguistique : à noter) |
 | Lecture sur téléphone | Balise `viewport` adaptée | présente | absente | Lisibilité |
-| Images | Part des images sans texte alternatif (`alt` absent ; `alt=""` accepté comme décoratif) | 0 % | > 0 %, avec le nombre | Lisibilité / exploitabilité des contenus |
+| Images | Part des images sans texte alternatif (`alt` absent ; `alt=""` accepté comme décoratif) | 0 % | > 0 %, avec le nombre | Lisibilité / exploitabilité des contenus (aucune image : à noter) |
 | Coordonnées | Lien `mailto:`, lien `tel:` ou lien vers une page dont le texte ou l'adresse évoque « contact » | au moins un | aucun | Guidage |
-| Réseaux sociaux | Liens vers Facebook, Instagram, LinkedIn, X/Twitter, YouTube, TikTok, WhatsApp ; liens vides (`#`, `javascript:`) ; liens cassés (DNS, 404, 410) | plateformes trouvées et liens valides | lien vide ou cassé, avec la plateforme | Cohérence / gestion des erreurs |
-| Liens internes | Échantillon de 10 liens internes de la page (menu d'abord) : réponse 4xx/5xx ou délai | aucun cassé | n cassés, avec leur adresse | Gestion des erreurs |
-| Poids et rapidité | Taille du HTML et temps de réponse du serveur (pas le rendu complet) | < 1 s et < 500 Ko (mon choix) | au-delà | Fonctionnement technique (mon choix) |
+| Réseaux sociaux | Liens vers Facebook, Instagram, LinkedIn, X/Twitter, YouTube, TikTok, WhatsApp ; liens vides (`#`, `javascript:`) ; liens cassés (DNS, 404, 410) | plateformes trouvées et liens valides | lien vide ou cassé, avec la plateforme | Cohérence / gestion des erreurs (aucun lien : à noter) |
+| Liens internes | Échantillon de 10 liens internes de la page (menu d'abord) : réponse 4xx/5xx (un délai dépassé : non vérifié) | aucun cassé | n cassés, avec leur adresse | Gestion des erreurs (aucun lien interne : à noter) |
+| Poids de la page | Taille du HTML (pas le rendu complet) | < 500 Ko (mon choix) | au-delà | Fonctionnement technique (mon choix) |
+| Temps de réponse | Temps jusqu'au premier octet, mesuré depuis nos serveurs (Europe) | — | — | Toujours « à noter », avec la mention « mesuré depuis l'Europe » : depuis le Cameroun, l'expérience peut être différente |
 | Contenu lisible sans JavaScript | Moins de 200 caractères de texte visible dans le HTML | — | — | « non vérifié » pour les aspects qui dépendent du contenu, avec la raison |
 
 Un réseau social qui répond par un refus (403, 429, 999, page de connexion) est « non vérifié », jamais « cassé » : ces plateformes bloquent souvent les robots.
@@ -125,6 +128,8 @@ Un réseau social qui répond par un refus (403, 429, 999, page de connexion) es
 ## Mes choix (à vérifier en lisant)
 
 - Nom « Diagnostic express », pour ne pas le confondre avec le diagnostic initial.
+- Quatre appréciations (appui, limite, à noter, non vérifié) et le mot « appréciation » au lieu de « nature », déjà pris par la méthode.
+- Le temps de réponse est une information (« à noter »), jamais une limite : mesuré depuis l'Europe, il dirait surtout la distance.
 - Pas de score global ; un décompte appuis / limites / non vérifiés.
 - Liste des vérifications ci-dessus et seuils de poids et de rapidité.
 - 5 analyses par heure et par visiteur, 200 au total ; empreinte d'IP conservée 24 h.
