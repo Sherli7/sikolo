@@ -33,3 +33,27 @@ describe("institutions et contacts", () => {
     expect(validerFormulaire(schemaContact, { nom: "Recteur Test", email: "pas-un-email" }).succes).toBe(false);
   });
 });
+
+describe("missions", () => {
+  it("un abandon exige un motif ; une mission terminée non", async () => {
+    const { schemaCloture } = await import("@/lib/validation/espace");
+    expect(validerFormulaire(schemaCloture, { etat: "abandonnee", motif: "  " })).toEqual({ succes: false, erreurs: { motif: "motif" } });
+    expect(validerFormulaire(schemaCloture, { etat: "abandonnee", motif: "Budget gelé." }).succes).toBe(true);
+    expect(validerFormulaire(schemaCloture, { etat: "terminee" }).succes).toBe(true);
+  });
+  it("la fin d'une mission ne précède pas son début", async () => {
+    const { schemaDates } = await import("@/lib/validation/espace");
+    expect(validerFormulaire(schemaDates, { date_debut: "2027-02-01", date_fin: "2027-01-31" })).toEqual({ succes: false, erreurs: { date_fin: "date_fin" } });
+    expect(validerFormulaire(schemaDates, { date_debut: "2027-02-01", date_fin: "" }).succes).toBe(true);
+  });
+  it("conversion : nouvelle institution sans nom refusée, institution existante exigée si choisie", async () => {
+    const { schemaConversion } = await import("@/lib/validation/espace");
+    const base = { titre: "Audit", nouvelle_type: "universite" };
+    expect(validerFormulaire(schemaConversion, { ...base, institution_mode: "nouvelle", nouvelle_nom: "" })).toEqual({ succes: false, erreurs: { nouvelle_nom: "nouvelle_nom" } });
+    expect(validerFormulaire(schemaConversion, { ...base, institution_mode: "existante" })).toEqual({ succes: false, erreurs: { institution_id: "institution_id" } });
+    expect(validerFormulaire(schemaConversion, { ...base, institution_mode: "nouvelle", nouvelle_nom: "Université Test", ajouter_contact: "on" })).toMatchObject({
+      succes: true,
+      donnees: { ajouter_contact: true, formule: "" },
+    });
+  });
+});

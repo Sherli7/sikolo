@@ -7,6 +7,7 @@ export const LIENS_ESPACE: LienEspace[] = [
   { href: "/espace", cle: "tableauDeBord", roles: ["admin", "consultant"] },
   { href: "/espace/demandes", cle: "demandes", roles: ["admin", "consultant"] },
   { href: "/espace/institutions", cle: "institutions", roles: ["admin", "consultant"] },
+  { href: "/espace/missions", cle: "missions", roles: ["admin", "consultant"] },
   { href: "/espace/utilisateurs", cle: "utilisateurs", roles: ["admin"] },
   { href: "/espace/mon-compte", cle: "monCompte", roles: ["admin", "consultant"] },
 ];

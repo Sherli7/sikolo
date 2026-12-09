@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { LOCALE } from "@/i18n/request";
-import { formaterDateHeure } from "@/lib/espace/format";
+import { formaterDate, formaterDateHeure } from "@/lib/espace/format";
 import { nomsDesProfils } from "@/lib/espace/profils";
 import { clientServeur } from "@/lib/supabase/serveur";
 
@@ -26,7 +26,9 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
   const { data } = await requete;
   const lignes = (data ?? []) as Ligne[];
 
-  const idsCites = lignes.flatMap((l) => (l.action === "assignation" ? [l.details.apres as string | null] : []));
+  const idsCites = lignes.flatMap((l) =>
+    l.action === "assignation" || l.action === "changement_consultant" ? [l.details.apres as string | null] : [],
+  );
   const noms = await nomsDesProfils(supabase, [...lignes.map((l) => l.acteur_id), ...idsCites]);
 
   const valeur = (v: unknown): string => {
@@ -39,6 +41,9 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
   const champs = (liste: unknown): string =>
     (Array.isArray(liste) ? liste : []).map((c: string) => (t.has(`journal.champs.${c}`) ? t(`journal.champs.${c}`) : c)).join(", ");
 
+  const etape = (n: unknown): string => (t.has(`parcours.etapes.${String(n)}`) ? t(`parcours.etapes.${String(n)}`) : String(n));
+  const jour = (d: unknown): string => (typeof d === "string" && d ? formaterDate(d) : t("journal.actions.dateVide"));
+
   const phrase = (l: Ligne): string => {
     const a = (cle: string, valeurs?: Record<string, string>) => t(`journal.actions.${cle}`, valeurs);
     switch (l.action) {
@@ -48,9 +53,24 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
       case "assignation":
         return l.details.apres ? a("assignation", { apres: noms.get(l.details.apres as string) ?? "—" }) : a("desassignation");
       case "creation":
+        if (l.entite === "mission") return a("creation_mission", { etape: etape(l.details.etape) });
         return l.entite === "institution" ? a("creation_institution") : l.entite === "contact" ? a("creation_contact") : a("creation");
-      case "modification":
-        return a(l.entite === "contact" ? "modification_contact" : "modification", { champs: champs(l.details.champs) });
+      case "modification": {
+        const cle = l.entite === "contact" ? "modification_contact" : l.entite === "mission" ? "modification_mission" : "modification";
+        return a(cle, { champs: champs(l.details.champs) });
+      }
+      case "changement_etape":
+        return a("changement_etape", { avant: etape(l.details.avant), apres: etape(l.details.apres) });
+      case "changement_consultant":
+        return l.details.apres ? a("changement_consultant", { apres: noms.get(l.details.apres as string) ?? "—" }) : a("retrait_consultant");
+      case "changement_dates":
+        return a("changement_dates", { debut: jour(l.details.date_debut), fin: jour(l.details.date_fin) });
+      case "cloture": {
+        const etat = t(`etatsMission.${l.details.etat === "abandonnee" ? "abandonnee" : "terminee"}`).toLowerCase();
+        return l.details.motif ? a("cloture_motif", { etat, motif: String(l.details.motif) }) : a("cloture", { etat });
+      }
+      case "reouverture":
+        return a("reouverture");
       case "suppression":
         return a(l.entite === "contact" ? "suppression_contact" : "suppression");
       case "conversion":

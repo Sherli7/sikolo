@@ -86,3 +86,44 @@ export const schemaContact = z.object({
   telephone: texteOptionnel(40),
   est_decideur: z.preprocess((v) => v === "on" || v === "true" || v === true, z.boolean()),
 });
+
+const uuid = z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+const uuidOuVide = z.union([z.literal(""), uuid]).default("");
+const formule = z.enum(["", "diagnostic", "structuration", "accompagnement", "ia-responsable", "transformation"]).default("");
+
+export const schemaMission = z.object({
+  institution_id: uuid,
+  titre: nom,
+  formule,
+  consultant_id: uuidOuVide,
+});
+
+export const schemaConversion = z
+  .object({
+    institution_mode: z.enum(["existante", "nouvelle"]),
+    institution_id: uuidOuVide,
+    nouvelle_nom: z.string().trim().max(200).default(""),
+    nouvelle_type: z.enum(["universite", "institut", "grande_ecole", "centre_recherche", "autre"]).default("autre"),
+    nouvelle_ville: texteOptionnel(100),
+    ajouter_contact: z.preprocess((v) => v === "on", z.boolean()),
+    titre: nom,
+    formule,
+    consultant_id: uuidOuVide,
+  })
+  .superRefine((v, ctx) => {
+    if (v.institution_mode === "existante" && !v.institution_id) ctx.addIssue({ code: "custom", path: ["institution_id"], message: "institution_id" });
+    if (v.institution_mode === "nouvelle" && v.nouvelle_nom.length < 2) ctx.addIssue({ code: "custom", path: ["nouvelle_nom"], message: "nouvelle_nom" });
+  });
+
+export const schemaCloture = z
+  .object({
+    etat: z.enum(["terminee", "abandonnee"]),
+    motif: z.string().trim().max(2000).default(""),
+  })
+  .refine((v) => v.etat !== "abandonnee" || v.motif.length > 0, { path: ["motif"] });
+
+const date = z.union([z.literal(""), z.iso.date()]).default("");
+
+export const schemaDates = z
+  .object({ date_debut: date, date_fin: date })
+  .refine((v) => !v.date_debut || !v.date_fin || v.date_fin >= v.date_debut, { path: ["date_fin"] });

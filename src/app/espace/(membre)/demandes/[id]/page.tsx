@@ -24,6 +24,7 @@ type Demande = {
   statut: StatutDemande;
   statut_le: string;
   assignee_a: string | null;
+  mission_id: string | null;
   created_at: string;
 };
 
@@ -35,7 +36,7 @@ export default async function FicheDemande({ params }: { params: Promise<{ id: s
   const supabase = await clientServeur();
   const { data } = await supabase
     .from("demandes")
-    .select("id, institution, nom, fonction, email, telephone, besoin, pole, consentement_le, statut, statut_le, assignee_a, created_at")
+    .select("id, institution, nom, fonction, email, telephone, besoin, pole, consentement_le, statut, statut_le, assignee_a, mission_id, created_at")
     .eq("id", id)
     .maybeSingle();
   if (!data) notFound();
@@ -112,6 +113,20 @@ export default async function FicheDemande({ params }: { params: Promise<{ id: s
               <span className="text-sm text-muted-foreground">{t("demandes.fiche.depuis", { date: formaterDate(d.statut_le) })}</span>
             </p>
           </div>
+          {estAdmin && (d.statut === "nouvelle" || d.statut === "en_qualification") && (
+            <p>
+              <Link href={`/espace/demandes/${d.id}/convertir`} className="inline-block rounded-lg bg-bleu-fonce px-4 py-2 font-semibold text-white">
+                {t("conversion.lien")}
+              </Link>
+            </p>
+          )}
+          {d.mission_id && (
+            <p>
+              <Link href={`/espace/missions/${d.mission_id}`} className="font-semibold text-bleu-fonce underline">
+                {t("conversion.voirMission")}
+              </Link>
+            </p>
+          )}
           <TransitionsDemande id={d.id} statut={d.statut} transitions={transitionsPermises(d.statut)} />
           {estAdmin ? (
             <AssignationDemande id={d.id} assignee={d.assignee_a} membres={membres} personne={t("demandes.nonAssignee")} />

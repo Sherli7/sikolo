@@ -397,7 +397,13 @@
       "dernieresAdmin": "Dernières demandes nouvelles",
       "dernieresConsultant": "Vos dernières demandes",
       "aucune": "Aucune demande pour l’instant.",
-      "toutes": "Voir toutes les demandes"
+      "toutes": "Voir toutes les demandes",
+      "missionsTitre": "Missions en cours",
+      "missionsIntro": "Par phase du parcours client, puis par étape.",
+      "phaseTotal": "{n, plural, =0 {aucune mission} one {# mission} other {# missions}}",
+      "terminees": "Terminées",
+      "abandonnees": "Abandonnées",
+      "toutesMissions": "Voir toutes les missions"
     },
     "formulaire": {
       "erreurTitre": "Le formulaire contient des erreurs",
@@ -439,6 +445,29 @@
         "fonction": "La fonction ne doit pas dépasser 200 caractères.",
         "email": "Saisissez une adresse e-mail valide, ou laissez le champ vide.",
         "telephone": "Le téléphone ne doit pas dépasser 40 caractères."
+      },
+      "mission": {
+        "institution_id": "Choisissez une institution.",
+        "titre": "Saisissez un titre (2 caractères au moins).",
+        "formule": "Choisissez une formule de la liste.",
+        "consultant_id": "Choisissez un membre de la liste."
+      },
+      "conversion": {
+        "institution_id": "Choisissez l’institution.",
+        "nouvelle_nom": "Saisissez le nom de l’institution (2 caractères au moins).",
+        "nouvelle_type": "Choisissez un type.",
+        "nouvelle_ville": "La ville ne doit pas dépasser 100 caractères.",
+        "titre": "Saisissez un titre (2 caractères au moins).",
+        "formule": "Choisissez une formule de la liste.",
+        "consultant_id": "Choisissez un membre de la liste."
+      },
+      "cloture": {
+        "etat": "Choisissez l’issue de la mission.",
+        "motif": "Indiquez le motif de l’abandon."
+      },
+      "dates": {
+        "date_debut": "Saisissez une date valide.",
+        "date_fin": "La fin ne peut pas précéder le début."
       }
     },
     "roles": {
@@ -625,7 +654,17 @@
         "creation_institution": "Institution créée",
         "creation_contact": "Contact ajouté",
         "modification_contact": "Contact modifié : {champs}",
-        "suppression_contact": "Contact supprimé"
+        "suppression_contact": "Contact supprimé",
+        "creation_mission": "Mission créée à l’étape « {etape} »",
+        "changement_etape": "Étape : {avant} → {apres}",
+        "changement_consultant": "Confiée à {apres}",
+        "retrait_consultant": "Mission sans consultant",
+        "changement_dates": "Dates : {debut} – {fin}",
+        "cloture": "Mission close : {etat}",
+        "cloture_motif": "Mission close : {etat} ({motif})",
+        "reouverture": "Mission rouverte",
+        "modification_mission": "Mission modifiée : {champs}",
+        "dateVide": "non fixée"
       },
       "champs": {
         "nom": "nom",
@@ -725,6 +764,113 @@
         "titre": "Missions",
         "aucune": "Aucune mission visible pour cette institution."
       }
+    },
+    "etatsMission": {
+      "en_cours": "En cours",
+      "terminee": "Terminée",
+      "abandonnee": "Abandonnée"
+    },
+    "missions": {
+      "titre": "Missions",
+      "introAdmin": "Toutes les missions, de la prospection à la fidélisation.",
+      "introConsultant": "Les missions dont vous avez la charge.",
+      "nouvelle": "Nouvelle mission",
+      "aucune": "Aucune mission ne correspond.",
+      "nombre": "{n, plural, =0 {Aucune mission} one {# mission} other {# missions}}",
+      "filtres": {
+        "titre": "Filtrer",
+        "etat": "État",
+        "enCours": "En cours",
+        "terminees": "Terminées",
+        "abandonnees": "Abandonnées",
+        "toutes": "Toutes",
+        "phase": "Phase",
+        "etape": "Étape",
+        "toutesPhases": "Toutes",
+        "toutesEtapes": "Toutes",
+        "consultant": "Consultant",
+        "tous": "Tous",
+        "personne": "Personne",
+        "appliquer": "Filtrer",
+        "effacer": "Effacer les filtres"
+      },
+      "colonnes": {
+        "titre": "Mission",
+        "institution": "Institution",
+        "etape": "Étape",
+        "consultant": "Consultant",
+        "etat": "État"
+      },
+      "nonAttribuee": "Personne",
+      "retour": "Retour aux missions",
+      "creationTitre": "Nouvelle mission",
+      "creationIntro": "Une mission créée sans demande démarre à l’étape « Prospection ».",
+      "champs": {
+        "institution": "Institution *",
+        "titre": "Titre de la mission *",
+        "formule": "Formule",
+        "aucuneFormule": "Pas encore choisie",
+        "consultant": "Consultant",
+        "personne": "Personne pour l’instant"
+      },
+      "aucuneInstitution": "Créez d’abord une institution.",
+      "creer": "Créer la mission",
+      "fiche": {
+        "institution": "Institution",
+        "demande": "Demande d’origine",
+        "voirDemande": "Voir la demande",
+        "formule": "Formule",
+        "suivi": "Suivi",
+        "etape": "Étape",
+        "phase": "Phase : {phase}",
+        "etat": "État",
+        "closeLe": "close le {date}",
+        "motif": "Motif : {motif}",
+        "consultant": "Consultant",
+        "assigner": "Confier la mission à",
+        "assignerBouton": "Confier",
+        "consultantEnregistre": "Consultant enregistré.",
+        "dates": "Dates",
+        "dateDebut": "Début",
+        "dateFin": "Fin",
+        "enregistrerDates": "Enregistrer les dates",
+        "datesEnregistrees": "Dates enregistrées.",
+        "clore": "Clore la mission",
+        "cloreLegende": "Issue de la mission",
+        "terminee": "Terminée",
+        "abandonnee": "Abandonnée",
+        "motifLibelle": "Motif",
+        "motifAide": "Obligatoire en cas d’abandon.",
+        "rouvrir": "Rouvrir la mission",
+        "rouverte": "Mission rouverte.",
+        "close": "Cette mission est close. Seule l’administration peut la rouvrir."
+      },
+      "selecteur": {
+        "titre": "Changer d’étape",
+        "precedente": "Étape précédente : {etape}",
+        "suivante": "Étape suivante : {etape}",
+        "aller": "Aller à l’étape",
+        "changer": "Changer d’étape",
+        "enregistree": "Étape enregistrée : {etape}.",
+        "option": "{n}. {etape}"
+      }
+    },
+    "conversion": {
+      "titre": "Convertir en mission",
+      "intro": "La conversion crée la mission à l’étape « Prise de contact » et classe la demande « Convertie ». Elle ne se fait qu’une fois.",
+      "lien": "Convertir en mission",
+      "voirMission": "Voir la mission",
+      "impossible": "Cette demande ne peut plus être convertie.",
+      "institutionTitre": "Institution",
+      "existante": "Rattacher à l’institution existante « {nom} »",
+      "nouvelle": "Créer une nouvelle institution",
+      "nouvelleNom": "Nom de la nouvelle institution",
+      "nouvelleType": "Type",
+      "nouvelleVille": "Ville",
+      "contactTitre": "Contact",
+      "ajouterContact": "Ajouter {nom} ({fonction}) comme contact de l’institution",
+      "missionTitre": "Mission",
+      "convertir": "Convertir"
     }
   }
 }
