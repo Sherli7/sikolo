@@ -1,0 +1,85 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
+import type { Lecture, OptionsLecture } from "@/lib/diagnostic/lecture";
+
+vi.mock("server-only", () => ({}));
+const { diagnostiquer } = await import("@/lib/diagnostic/diagnostiquer");
+const { empreinteDe } = await import("@/lib/diagnostic/limite");
+
+const complet = readFileSync(new URL("./exemples-diagnostic/complet.html", import.meta.url), "utf-8");
+const page = (statut: number, typeContenu = "text/html; charset=utf-8", corps = complet): Lecture => ({
+  ok: true, urlFinale: new URL("https://exemple.cm/"), statut, typeContenu, corps, octets: corps.length, dureeMs: 300, redirections: [],
+});
+
+function dependances(accueil: Lecture, permis: boolean | null = true) {
+  const appels = { permis: [] as string[], lectures: [] as string[] };
+  return {
+    appels,
+    dep: {
+      ip: "41.202.219.1",
+      sel: "sel-de-test",
+      hotesAutorises: [],
+      permis: async (e: string) => {
+        appels.permis.push(e);
+        return permis;
+      },
+      lire: async (url: URL, options: OptionsLecture) => {
+        appels.lectures.push(`${options.methode ?? "GET"} ${url.href}`);
+        return url.href === "https://exemple.cm/" ? accueil : page(200, "text/html", "");
+      },
+      maintenant: () => new Date("2026-12-09T13:05:00Z"),
+    },
+  };
+}
+
+describe("diagnostiquer", () => {
+  it("une adresse invalide est refusée avant de compter un essai", async () => {
+    const { dep, appels } = dependances(page(200));
+    expect(await diagnostiquer("ftp://x.cm", dep)).toEqual({ statut: "erreur", message: "adresse_invalide", champ: "adresse", detail: "protocole" });
+    expect(appels.permis).toEqual([]);
+  });
+
+  it("au-delà de la limite, rien n'est lu", async () => {
+    const { dep, appels } = dependances(page(200), false);
+    expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "trop_essais" });
+    expect(appels.lectures).toEqual([]);
+  });
+
+  it("base injoignable : refus", async () => {
+    const { dep } = dependances(page(200), null);
+    expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "serveur" });
+  });
+
+  it("un site qui refuse notre robot est « inaccessible », sans constat", async () => {
+    const { dep } = dependances(page(403));
+    expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "inaccessible" });
+    const { dep: dep2 } = dependances({ ok: false, raison: "delai" });
+    expect(await diagnostiquer("exemple.cm", dep2)).toEqual({ statut: "erreur", message: "inaccessible" });
+  });
+
+  it("une adresse qui n'est pas une page web est signalée", async () => {
+    const { dep } = dependances(page(200, "image/png"));
+    expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "pas_html" });
+  });
+
+  it("cas nominal : constats, liens vérifiés, empreinte transmise", async () => {
+    const { dep, appels } = dependances(page(200));
+    const r = await diagnostiquer("exemple.cm", dep);
+    expect(r).toMatchObject({ statut: "ok", adresse: "https://exemple.cm/", analyseLe: "2026-12-09T13:05:00.000Z" });
+    if (r.statut === "ok") expect(r.constats.find((c) => c.cle === "temps.mesure")).toBeDefined();
+    expect(appels.permis).toEqual([empreinteDe("41.202.219.1", "sel-de-test")]);
+    expect(appels.lectures[0]).toBe("GET https://exemple.cm/");
+    expect(appels.lectures).toContain("HEAD https://www.facebook.com/exemple");
+    expect(appels.lectures).toContain("HEAD https://exemple.cm/formations");
+  });
+});
+
+describe("empreinteDe", () => {
+  it("est stable, fait 64 caractères et ne contient pas l'IP", () => {
+    const e = empreinteDe("1.2.3.4", "sel");
+    expect(e).toBe(empreinteDe("1.2.3.4", "sel"));
+    expect(e).toMatch(/^[0-9a-f]{64}$/);
+    expect(e).not.toContain("1.2.3.4");
+    expect(empreinteDe("1.2.3.4", "autre")).not.toBe(e);
+  });
+});
