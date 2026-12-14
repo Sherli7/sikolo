@@ -616,7 +616,9 @@
       "trop_de_captures": "Dix captures au plus par observation.",
       "date_future": "La date ne peut pas être dans le futur.",
       "taille": "La capture dépasse 4 Mo.",
-      "format": "Seules les images PNG ou JPEG sont acceptées."
+      "format": "Seules les images PNG ou JPEG sont acceptées.",
+      "mission_differente": "Cette observation appartient à une autre mission.",
+      "observation_introuvable": "Une des observations cochées a été supprimée entre-temps. Rechargez la page."
     },
     "introuvable": {
       "titre": "Introuvable",

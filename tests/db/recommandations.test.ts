@@ -121,6 +121,15 @@ describe("audit : recommandations", () => {
     expect(await liens(a, id)).toEqual([o]);
   });
 
+  it("observation supprimée entre-temps : refus observation_introuvable, rien n'est modifié", async () => {
+    const o = await observer(m1, 2);
+    const id = (await enregistrer(a, { p_observations: [o2] })).data as string;
+    await a.client.from("observations").delete().eq("id", o);
+    const r = await enregistrer(a, { p_id: id, p_intitule: "Avec une observation disparue", p_observations: [o2, o] });
+    expect(r.error?.message).toContain("observation_introuvable");
+    expect(await liens(a, id)).toEqual([o2]);
+  });
+
   it("supprimer o1 retire le lien, la recommandation reste", async () => {
     const o = await observer(m1, 1);
     const id = (await enregistrer(a, { p_observations: [o, o2] })).data as string;

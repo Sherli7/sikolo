@@ -70,11 +70,11 @@ test("recommandations : classement, liens, modification, suppression, mission cl
   await expect(plan.getByRole("list", { name: "Constats liés" })).toContainText("Dernière actualité le 10 août.");
   await verifierAccessibilite(page);
 
-  // Ex aequo après modification : la plus ancienne reste devant.
+  // Ex aequo après modification (fort, faible) : la plus ancienne, « Rédiger un plan », passe devant.
   await plan.getByRole("button", { name: "Modifier" }).click();
   await remplir(plan, { effort: "Faible" });
-  await expect(seul.getByRole("heading", { level: 3 })).toHaveText(["Publier l’agenda des examens", "Rédiger un plan de publication"]);
   await expect(seul.getByRole("article").filter({ hasText: "Rédiger un plan de publication" })).toContainText("Effort demandé : faible");
+  await expect(seul.getByRole("heading", { level: 3 })).toHaveText(["Rédiger un plan de publication", "Publier l’agenda des examens"]);
 
   const agenda = seul.getByRole("article").filter({ hasText: "Publier l’agenda des examens" });
   await agenda.getByRole("button", { name: "Supprimer la recommandation" }).click();

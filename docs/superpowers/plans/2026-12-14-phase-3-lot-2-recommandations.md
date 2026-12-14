@@ -158,7 +158,7 @@
   3. Créer R2 : « Récupérer les accès du compte Facebook », effet fort, effort faible, case direction cochée, liée à l'observation de niveau 1.
   4. Créer R3 : « Publier l'agenda des examens », effet fort, effort faible, sans case direction.
   5. Vérifier l'ordre des `h3` dans le groupe « service seul » : R3 puis R1. R2 est dans le groupe « direction ». La carte de R1 affiche « Dernière actualité le 10 août. » sous « Constats liés ».
-  6. Modifier R1 en effort faible : R1 reste après R3 (ex aequo, R3 plus ancienne).
+  6. Modifier R1 en effort faible : R1 passe devant R3 (ex aequo, R1 plus ancienne).
   7. Supprimer R3 avec confirmation : elle disparaît.
   8. Le journal de l'onglet Suivi contient « Recommandation ajoutée ».
   9. L'admin clôt la mission : en lecture seule, plus aucun bouton « Ajouter une recommandation ».
