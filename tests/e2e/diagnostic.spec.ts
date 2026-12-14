@@ -33,6 +33,9 @@ test("une analyse affiche les constats et mène à une demande de diagnostic pr�
   await expect(tableau).toContainText("Un lien mène à une page introuvable : /absente.");
   await expect(tableau).toContainText("mesuré depuis l’Europe");
   await expect(tableau.getByRole("row").filter({ hasText: "Sécurité de la connexion" })).toContainText("Limite");
+  const miseAJour = tableau.getByRole("row").filter({ hasText: "Mise à jour des contenus" });
+  await expect(miseAJour).toContainText("Dernière publication du flux d’actualités le 10/08/2026");
+  await expect(miseAJour).toContainText("Limite");
   await expect(page.getByRole("heading", { name: "Ce que ce diagnostic ne regarde pas" })).toBeVisible();
 
   const plan = page.getByRole("region", { name: "Comment un site institutionnel devrait se présenter" });

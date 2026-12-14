@@ -81,6 +81,31 @@ describe("diagnostiquer", () => {
     expect(appels.lectures).toContain("HEAD https://www.facebook.com/exemple");
     expect(appels.lectures).toContain("HEAD https://exemple.cm/formations");
   });
+
+  it("mesure la fréquence de mise à jour par le flux et le plan du site, sans bloquer si ce dernier manque", async () => {
+    const { dep, appels } = dependances(page(200));
+    const flux = '<rss><channel><item><pubDate>Mon, 30 Nov 2026 09:00:00 +0100</pubDate></item></channel></rss>';
+    const lire = async (url: URL, options: OptionsLecture): Promise<Lecture> => {
+      if (url.href === "https://exemple.cm/sitemap.xml") return { ok: false, raison: "delai" };
+      if (url.href === "https://exemple.cm/feed/") return page(200, "application/rss+xml", flux);
+      return dep.lire(url, options);
+    };
+    const r = await diagnostiquer("exemple.cm", { ...dep, lire: async (url: URL, options: OptionsLecture) => (appels.lectures.push(`${options.methode ?? "GET"} ${url.href}`), lire(url, options)) });
+    expect(appels.lectures).toEqual(expect.arrayContaining(["GET https://exemple.cm/feed/", "GET https://exemple.cm/sitemap.xml"]));
+    if (r.statut !== "ok") throw new Error(r.statut);
+    expect(r.constats.find((c) => c.aspect === "actualisation")).toMatchObject({ cle: "actualisation.publications_recentes", valeurs: { date: "30/11/2026", n: 1 } });
+  });
+
+  it("un flux en erreur 404 n'est pas lu comme un flux", async () => {
+    const { dep } = dependances(page(200));
+    const r = await diagnostiquer("exemple.cm", {
+      ...dep,
+      lire: async (url: URL, options: OptionsLecture) =>
+        url.pathname === "/feed/" ? { ...page(404, "text/html", "<item><pubDate>Mon, 30 Nov 2026 09:00:00 +0100</pubDate></item>"), urlFinale: url } : dep.lire(url, options),
+    });
+    if (r.statut !== "ok") throw new Error(r.statut);
+    expect(r.constats.find((c) => c.aspect === "actualisation")?.cle).toBe("actualisation.non_relevee");
+  });
 });
 
 describe("empreinteDe", () => {

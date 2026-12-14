@@ -9,7 +9,7 @@ import type { ResultatDiagnostic } from "@/lib/diagnostic/diagnostiquer";
 import { PlanCible } from "./plan-cible";
 
 const APPRECIATIONS: Appreciation[] = ["appui", "limite", "a_noter", "non_verifie"];
-const HORS_CHAMP = ["editorial", "identite", "actualisation", "autresPages", "organisation"] as const;
+const HORS_CHAMP = ["editorial", "identite", "autresPages", "organisation"] as const;
 const STYLE: Record<Appreciation, string> = {
   appui: "border-bleu-fonce text-bleu-fonce",
   limite: "border-destructive text-destructive",

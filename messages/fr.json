@@ -1031,6 +1031,7 @@
       "coordonnees": "Coordonnées",
       "reseaux": "Réseaux sociaux",
       "liens": "Liens internes",
+      "actualisation": "Mise à jour des contenus",
       "poids": "Poids de la page",
       "temps": "Temps de réponse"
     },
@@ -1113,7 +1114,14 @@
       "temps": {
         "mesure": "Le serveur a répondu en {ms} ms, mesuré depuis l’Europe : depuis le Cameroun, le temps peut être différent."
       },
-      "contenu_javascript": "La page affiche son contenu par JavaScript : nous n’avons pas pu le lire. Ce point se vérifie à la main."
+      "contenu_javascript": "La page affiche son contenu par JavaScript : nous n’avons pas pu le lire. Ce point se vérifie à la main.",
+      "actualisation": {
+        "publications_recentes": "Dernière publication du flux d’actualités le {date} ; {n, plural, one {# publication} other {# publications}} dans le flux ces trois derniers mois.",
+        "publications_anciennes": "Dernière publication du flux d’actualités le {date}, il y a plus de trois mois : le site paraît peu renouvelé.",
+        "modification_recente": "Dernière modification déclarée par le plan du site le {date}, il y a moins de trois mois.",
+        "modification_ancienne": "Dernière modification déclarée par le plan du site le {date}, il y a plus de trois mois : le site paraît peu renouvelé.",
+        "non_relevee": "Ni flux d’actualités ni plan du site daté : la fréquence de mise à jour n’a pas pu être mesurée."
+      }
     },
     "page": {
       "meta": {
@@ -1163,7 +1171,6 @@
         "liste": {
           "editorial": "La qualité éditoriale des textes et des actualités.",
           "identite": "La cohérence de l’identité visuelle et de la manière de nommer l’institution.",
-          "actualisation": "La fréquence de mise à jour des contenus.",
           "autresPages": "Les autres pages du site et les comptes de réseaux sociaux eux-mêmes.",
           "organisation": "L’organisation de la communication : qui décide, avec quels moyens."
         }

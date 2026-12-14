@@ -3,7 +3,8 @@ import type { Lecture } from "./lecture";
 import type { LienVerifie } from "./verification";
 
 export type Appreciation = "appui" | "limite" | "a_noter" | "non_verifie";
-export type Aspect = "connexion" | "domaine" | "moteurs" | "langue" | "telephone" | "images" | "coordonnees" | "reseaux" | "liens" | "poids" | "temps";
+export type Aspect =
+  | "connexion" | "domaine" | "moteurs" | "langue" | "telephone" | "images" | "coordonnees" | "reseaux" | "liens" | "actualisation" | "poids" | "temps";
 export type Critere =
   | "coherence_standards" | "coherence" | "qualite_contenu" | "lisibilite" | "lisibilite_exploitabilite"
   | "guidage" | "coherence_erreurs" | "gestion_erreurs" | "fonctionnement_technique" | "aucun";
@@ -33,6 +34,7 @@ const CRITERES: Record<Aspect, Critere> = {
   coordonnees: "guidage",
   reseaux: "coherence_erreurs",
   liens: "gestion_erreurs",
+  actualisation: "qualite_contenu",
   poids: "fonctionnement_technique",
   temps: "aucun",
 };

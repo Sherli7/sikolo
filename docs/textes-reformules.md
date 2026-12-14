@@ -78,6 +78,7 @@ Tous les textes de la page `/diagnostic-express` et des constats (`diagnostic.*`
 | `diagnostic.page.horsChamp.*` | § 2.4, niveau 1 (qui décide, avec quels moyens) ; tableau 1 (qualité éditoriale, cohérence, actualités) |
 | `accueil.diagnosticExpress`, `methode.diagnosticExpress`, `pied.diagnosticExpress`, `contact.siteAnalyse` | Liens et préremplissage (interface) |
 | `legal.confidentialite.diagnostic*` | Empreinte d’adresse IP conservée 24 heures (limite des essais) |
+| `diagnostic.aspects.actualisation`, `diagnostic.constats.actualisation.*` | Tableau 1 et § 1.1 : « actualités non renouvelées » ; seuil de trois mois (90 jours), à valider. `diagnostic.page.horsChamp.liste.actualisation` retiré : la fréquence est désormais mesurée. |
 | `diagnostic.projection.zones.*` | § 1.1 du chapitre de résultats : les quatre questions de Hardy et Palermo (2010, p. 56) ; « Ouverture et services » reprend les strates 2 et 3 de la grille de Kosmos |
 | `diagnostic.projection.elements.*` | Annexe A4, tableau A4.1 (grille de Kosmos), réduit à ce qu’une page d’accueil laisse repérer ; « Actualité de moins de trois mois » : seuil choisi (90 jours), à valider |
 | `diagnostic.projection.regle` | § 1.1 : une fonction que les captures ne montrent pas est dite « non relevée », non « absente » |
