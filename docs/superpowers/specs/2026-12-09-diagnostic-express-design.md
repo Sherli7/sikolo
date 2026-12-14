@@ -192,3 +192,26 @@ Repérage par mots-clés dans la page d'accueil déjà lue : aucune requête de 
 - Seuil de fraîcheur des actualités : 90 jours (mon choix).
 - Liste des mots-clés ci-dessus (mon choix, ajustable).
 - Sur mobile, les zones s'empilent ; sur ordinateur, elles reprennent la disposition d'une page (en-tête, deux colonnes, bandeau, pied).
+
+## Fréquence de mise à jour (ajout du 14 décembre 2026)
+
+Approuvé par l'utilisatrice : le diagnostic express mesure la fréquence de mise à jour (retirée de « Ce que ce diagnostic ne regarde pas »). Les autres points hors champ vont à l'audit (phase 3), à l'humain ou à l'IA (phase 5).
+
+**Sources** (au plus 2 lectures de plus, 3 s chacune, dans le budget de 15 s, en parallèle avec la vérification des liens, par la même lecture sûre) :
+
+1. le **flux d'actualités** déclaré dans l'accueil (`<link rel="alternate" type="application/rss+xml|atom+xml">`), sinon `/feed/` (WordPress) ;
+2. le **plan du site** `/sitemap.xml`.
+
+**Dates lues** : `pubDate`, `published`, `updated`, `dc:date` (publications, flux) ; `lastmod` (modifications, plan du site). Ignorées : dates illisibles ou à plus d'un jour dans le futur ; un plan du site dont toutes les dates `lastmod` sont identiques (date de génération, pas de modification).
+
+**Constat** (aspect « Mise à jour des contenus », critère « Qualité du contenu », seuil 90 jours comme le plan cible) — le flux prime sur le plan du site :
+
+| Cas | Clé | Appréciation |
+|---|---|---|
+| Flux daté, dernière publication ≤ 90 jours | `actualisation.publications_recentes` `{date, n}` (n = publications des 90 derniers jours) | appui |
+| Flux daté, dernière publication > 90 jours | `actualisation.publications_anciennes` `{date}` | limite |
+| Pas de flux daté, plan du site daté ≤ 90 jours | `actualisation.modification_recente` `{date}` | appui |
+| Pas de flux daté, plan du site daté > 90 jours | `actualisation.modification_ancienne` `{date}` | limite |
+| Ni l'un ni l'autre | `actualisation.non_relevee` | non vérifié |
+
+Date affichée au format JJ/MM/AAAA. Mon choix : `n` compte seulement les entrées du flux (qui n'en montre souvent que les 10 dernières : le texte dit « dans le flux »).

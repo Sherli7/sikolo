@@ -3,6 +3,7 @@ import { normaliserAdresse, type ErreurAdresse } from "./adresse";
 import { etablirConstats, type Constat } from "./constats";
 import { extraire } from "./extraction";
 import type { Lecture, OptionsLecture } from "./lecture";
+import { constatActualisation, sourcesActualisation } from "./actualisation";
 import { empreinteDe } from "./limite";
 import { projeter, type ElementCible } from "./projection";
 import { verifierLiens } from "./verification";
@@ -57,15 +58,20 @@ async function analyser(saisie: string, dep: Dependances): Promise<ResultatDiagn
   const extraits = extraire(accueil.corps, accueil.urlFinale);
   const reseaux = extraits.reseaux.filter((r) => !r.vide).map((r) => r.href);
   const internes = extraits.liensInternes.map((u) => u.href);
-  const verifies = await verifierLiens(
-    [...reseaux, ...internes],
-    (url, methode) => {
-      const restant = fin - Date.now();
-      if (restant <= 0) return Promise.resolve<Lecture>({ ok: false, raison: "delai" });
-      return dep.lire(url, { delaiMs: Math.min(DELAI_LIEN_MS, restant), tailleMax: TAILLE_MAX, methode, hotesAutorises: dep.hotesAutorises });
-    },
-    { max: LIENS_MAX },
-  );
+  const lireDansLeBudget = (url: URL, methode: "GET" | "HEAD") => {
+    const restant = fin - Date.now();
+    if (restant <= 0) return Promise.resolve<Lecture>({ ok: false, raison: "delai" });
+    return dep.lire(url, { delaiMs: Math.min(DELAI_LIEN_MS, restant), tailleMax: TAILLE_MAX, methode, hotesAutorises: dep.hotesAutorises });
+  };
+  // Flux d'actualités et plan du site lus pendant la vérification des liens ; une page d'erreur n'est pas une source.
+  const lireSource = async (url: URL) => {
+    const lecture = await lireDansLeBudget(url, "GET");
+    return lecture.ok && lecture.statut < 400 ? lecture.corps : null;
+  };
+  const [verifies, [flux, plan]] = await Promise.all([
+    verifierLiens([...reseaux, ...internes], lireDansLeBudget, { max: LIENS_MAX }),
+    Promise.all(sourcesActualisation(accueil.corps, accueil.urlFinale).map(lireSource)),
+  ]);
   const etatDe = (url: string) => verifies.find((v) => v.url === url) ?? { url, etat: "delai" as const };
   const maintenant = dep.maintenant?.() ?? new Date();
   const constats = etablirConstats({
@@ -75,6 +81,9 @@ async function analyser(saisie: string, dep: Dependances): Promise<ResultatDiagn
     reseaux: reseaux.map(etatDe),
     internes: internes.map(etatDe),
   });
+  // Rangé avant le poids et le temps de réponse, avec les constats sur le contenu.
+  const rang = constats.findIndex((c) => c.aspect === "poids" || c.aspect === "temps");
+  constats.splice(rang === -1 ? constats.length : rang, 0, constatActualisation({ flux, plan, maintenant }));
 
   return {
     statut: "ok",
