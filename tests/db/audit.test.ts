@@ -134,3 +134,77 @@ describe("audit : grille et observations", () => {
     }
   });
 });
+
+describe("audit : stockage des captures", () => {
+  const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
+  let admin: MembreDeTest;
+  let a: MembreDeTest;
+  let b: MembreDeTest;
+  let mission: string;
+  const chemin = (m: string, nom = `${crypto.randomUUID()}.png`) => `missions/${m}/observations/${crypto.randomUUID()}/${nom}`;
+  const deposer = (qui: MembreDeTest, c: string, type = "image/png") => qui.client.storage.from("audit").upload(c, PNG, { contentType: type });
+
+  beforeAll(async () => {
+    await supprimerDonneesDeTest();
+    await supprimerMembresDeTest();
+    admin = await creerMembre({ role: "admin" });
+    a = await creerMembre({ role: "consultant", nom: "Consultant A" });
+    b = await creerMembre({ role: "consultant", nom: "Consultant B" });
+    mission = (await creerMissionDeTest({ consultant: a.id })).mission;
+  });
+
+  afterAll(async () => {
+    await supprimerDonneesDeTest();
+    await supprimerMembresDeTest();
+  });
+
+  it("A dépose puis lit une capture sous sa mission ; createSignedUrl réussit", async () => {
+    const c = chemin(mission);
+    expect((await deposer(a, c)).error).toBeNull();
+    const url = await a.client.storage.from("audit").createSignedUrl(c, 600);
+    expect(url.error).toBeNull();
+    expect(url.data?.signedUrl).toContain("token=");
+    expect((await admin.client.storage.from("audit").createSignedUrl(c, 600)).error).toBeNull();
+  });
+
+  it("B ne lit ni n'écrit chez A", async () => {
+    const c = chemin(mission);
+    await deposer(a, c);
+    expect((await deposer(b, chemin(mission))).error).not.toBeNull();
+    expect((await b.client.storage.from("audit").createSignedUrl(c, 600)).error).not.toBeNull();
+    const dossier = c.split("/").slice(0, 4).join("/");
+    expect((await b.client.storage.from("audit").list(dossier)).data ?? []).toHaveLength(0);
+    expect((await b.client.storage.from("audit").remove([c])).data ?? []).toHaveLength(0);
+    expect((await a.client.storage.from("audit").createSignedUrl(c, 600)).error).toBeNull();
+  });
+
+  it("anonyme : rien", async () => {
+    const c = chemin(mission);
+    await deposer(a, c);
+    const anonyme = clientAnonyme();
+    expect((await anonyme.storage.from("audit").createSignedUrl(c, 600)).error).not.toBeNull();
+    expect((await anonyme.storage.from("audit").upload(chemin(mission), PNG, { contentType: "image/png" })).error).not.toBeNull();
+  });
+
+  it("chemin non uuid ou hors observations/ : refus sans erreur de conversion", async () => {
+    for (const c of ["missions/pas-un-uuid/observations/x/y.png", `missions/${mission}/autre/x.png`, `ailleurs/${mission}/observations/x/y.png`]) {
+      const r = await deposer(a, c);
+      expect(r.error).not.toBeNull();
+      expect(r.error?.message ?? "").not.toMatch(/invalid input syntax/i);
+    }
+  });
+
+  it("mission close : dépôt et suppression refusés, lecture permise", async () => {
+    const { mission: m } = await creerMissionDeTest({ consultant: a.id });
+    const c = chemin(m);
+    expect((await deposer(a, c)).error).toBeNull();
+    await admin.client.from("missions").update({ etat: "terminee" }).eq("id", m);
+    expect((await deposer(a, chemin(m))).error).not.toBeNull();
+    expect((await a.client.storage.from("audit").remove([c])).data ?? []).toHaveLength(0);
+    expect((await a.client.storage.from("audit").createSignedUrl(c, 600)).error).toBeNull();
+  });
+
+  it("fichier image/gif refusé par le bucket", async () => {
+    expect((await deposer(a, chemin(mission, "x.gif"), "image/gif")).error).not.toBeNull();
+  });
+});
