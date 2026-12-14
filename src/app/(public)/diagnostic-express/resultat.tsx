@@ -33,6 +33,9 @@ export function Resultat({ resultat, refTitre }: Props) {
       valeurs.plateformes = liste.format(valeurs.plateformes.split(",").map((code) => t(`plateformes.${code}`)));
     }
     if (typeof valeurs.moyens === "string") valeurs.moyens = liste.format(valeurs.moyens.split(",").map((code) => t(`moyens.${code}`)));
+    if (typeof valeurs.sources === "string") valeurs.sources = liste.format(valeurs.sources.split(",").map((code) => t(`sources.${code}`)));
+    if (typeof valeurs.source === "string") valeurs.source = t(`sources.${valeurs.source}`);
+    if (typeof valeurs.noms === "string") valeurs.noms = liste.format(valeurs.noms.split("|").map((nom) => `« ${nom} »`));
     return t(`constats.${c.cle}`, valeurs);
   };
   const badge = (a: Appreciation) => (

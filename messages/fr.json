@@ -1024,6 +1024,7 @@
     "aspects": {
       "connexion": "Sécurité de la connexion",
       "domaine": "Nom de domaine",
+      "nom": "Nom de l’institution",
       "moteurs": "Ce qu’affichent les moteurs de recherche",
       "langue": "Langue déclarée",
       "telephone": "Lecture sur téléphone",
@@ -1121,6 +1122,14 @@
         "modification_recente": "Dernière modification déclarée par le plan du site le {date}, il y a moins de trois mois.",
         "modification_ancienne": "Dernière modification déclarée par le plan du site le {date}, il y a plus de trois mois : le site paraît peu renouvelé.",
         "non_relevee": "Ni flux d’actualités ni plan du site daté : la fréquence de mise à jour n’a pas pu être mesurée."
+      },
+      "nom": {
+        "coherent": "Le nom « {nom} » s’écrit de la même façon dans {sources}.",
+        "une_source": "Le nom « {nom} » n’apparaît qu’à un endroit lisible par une machine : {source}. Le titre, le nom du site et le texte du logo le rendent visible aux moteurs de recherche et aux lecteurs d’écran.",
+        "variantes": "L’institution est nommée de plusieurs façons : {noms}.",
+        "sigle_seul": "L’institution n’est désignée que par son sigle, « {sigle} » : un sigle reste opaque pour qui ne le connaît pas, le nom complet le rend lisible.",
+        "sigles_differents": "Le sigle s’écrit de plusieurs façons : {noms}.",
+        "non_releve": "Le nom de l’institution n’a été repéré ni dans le titre, ni dans le nom du site, ni dans le texte du logo, ni dans le pied de page."
       }
     },
     "page": {
@@ -1170,7 +1179,7 @@
         "titre": "Ce que ce diagnostic ne regarde pas",
         "liste": {
           "editorial": "La qualité éditoriale des textes et des actualités.",
-          "identite": "La cohérence de l’identité visuelle et de la manière de nommer l’institution.",
+          "identite": "La cohérence de l’identité visuelle (logo, couleurs, polices) d’une page à l’autre.",
           "autresPages": "Les autres pages du site et les comptes de réseaux sociaux eux-mêmes.",
           "organisation": "L’organisation de la communication : qui décide, avec quels moyens."
         }
@@ -1227,6 +1236,12 @@
         "a_ameliorer": "{n, plural, one {# élément à améliorer} other {# éléments à améliorer}}",
         "non_releve": "{n, plural, one {# élément non relevé} other {# éléments non relevés}}"
       }
+    },
+    "sources": {
+      "titre": "le titre de la page",
+      "site": "le nom du site déclaré aux moteurs et aux réseaux",
+      "logo": "le texte du logo",
+      "pied": "le pied de page"
     }
   }
 }

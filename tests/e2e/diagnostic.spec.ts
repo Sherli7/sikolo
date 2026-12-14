@@ -33,6 +33,9 @@ test("une analyse affiche les constats et mène à une demande de diagnostic pr�
   await expect(tableau).toContainText("Un lien mène à une page introuvable : /absente.");
   await expect(tableau).toContainText("mesuré depuis l’Europe");
   await expect(tableau.getByRole("row").filter({ hasText: "Sécurité de la connexion" })).toContainText("Limite");
+  await expect(tableau.getByRole("row").filter({ hasText: "Nom de l’institution" })).toContainText(
+    "Le nom « Université d’exemple » n’apparaît qu’à un endroit lisible par une machine : le pied de page.",
+  );
   const miseAJour = tableau.getByRole("row").filter({ hasText: "Mise à jour des contenus" });
   await expect(miseAJour).toContainText("Dernière publication du flux d’actualités le 10/08/2026");
   await expect(miseAJour).toContainText("Limite");

@@ -11,6 +11,7 @@ const ACCUEIL = `<!doctype html>
   les concours d'entrée et la vie du campus. Le site est mis à jour par le service de la communication.</p>
   <img src="/organigramme.png">
   <a href="#" class="icone-facebook" title="Facebook"></a>
+  <footer>© 2026 Université d’exemple</footer>
 </body>
 </html>`;
 
