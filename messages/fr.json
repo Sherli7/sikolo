@@ -514,6 +514,19 @@
         "note": "La note ne doit pas dépasser 200 caractères.",
         "prestation": "Saisissez le nom de la prestation.",
         "ordre": "Saisissez un nombre entre 0 et 999."
+      },
+      "observation": {
+        "niveau": "Le niveau de l’observation est inconnu.",
+        "critere_id": "Le critère de l’observation est inconnu.",
+        "observe_le": "Indiquez une date qui n’est pas dans le futur.",
+        "nature": "Choisissez la nature de l’observation.",
+        "support": "Indiquez le support (100 caractères au plus).",
+        "constat": "Décrivez le constat (4 000 caractères au plus)."
+      },
+      "capture": {
+        "fichier": "Choisissez une image PNG ou JPEG.",
+        "legende": "La légende fait 300 caractères au plus.",
+        "capture_le": "Indiquez une date qui n’est pas dans le futur."
       }
     },
     "roles": {
@@ -591,7 +604,12 @@
       "mission_close": "Cette mission est close : rouvrez-la d’abord.",
       "motif_obligatoire": "Indiquez le motif.",
       "formule_protegee": "Cette formule ne peut pas être supprimée.",
-      "serveur": "L’opération n’a pas abouti. Réessayez dans un instant."
+      "serveur": "L’opération n’a pas abouti. Réessayez dans un instant.",
+      "critere_niveau": "Ce critère n’appartient pas à ce niveau.",
+      "trop_de_captures": "Dix captures au plus par observation.",
+      "date_future": "La date ne peut pas être dans le futur.",
+      "taille": "La capture dépasse 4 Mo.",
+      "format": "Seules les images PNG ou JPEG sont acceptées."
     },
     "introuvable": {
       "titre": "Introuvable",
@@ -719,7 +737,12 @@
         "suppression_prestation": "Prestation retirée : {cible}",
         "ajout_reseau": "Réseau ajouté : {cible}",
         "modification_reseau": "Réseau modifié : {cible}",
-        "suppression_reseau": "Réseau supprimé : {cible}"
+        "suppression_reseau": "Réseau supprimé : {cible}",
+        "creation_observation": "Observation ajoutée (niveau {niveau})",
+        "modification_observation": "Observation modifiée (niveau {niveau})",
+        "suppression_observation": "Observation supprimée (niveau {niveau})",
+        "ajout_capture": "Capture jointe (niveau {niveau})",
+        "suppression_capture": "Capture retirée (niveau {niveau})"
       },
       "champs": {
         "nom": "nom",
@@ -926,6 +949,11 @@
         "changer": "Changer d’étape",
         "enregistree": "Étape enregistrée : {etape}.",
         "option": "{n}. {etape}"
+      },
+      "onglets": {
+        "navigation": "Sections de la mission",
+        "suivi": "Suivi",
+        "audit": "Audit"
       }
     },
     "conversion": {
@@ -1012,6 +1040,72 @@
         "aucun": "Aucun réseau."
       },
       "journalTitre": "Journal de l’administration"
+    },
+    "audit": {
+      "intro": "Les observations de la mission, par niveau et par critère. Chaque observation est datée et précise sa nature.",
+      "lectureSeule": "Lecture seule : mission close.",
+      "niveaux": {
+        "1": {
+          "titre": "Niveau 1 : conditions de production",
+          "question": "Qui décide, avec quels moyens, sur la base de quels documents ?"
+        },
+        "2": {
+          "titre": "Niveau 2 : communication émise",
+          "question": "Que montrent réellement le site et les réseaux, à quel rythme, avec quelle cohérence d’identité ?"
+        },
+        "3": {
+          "titre": "Niveau 3 : communication reçue",
+          "question": "Que savent, utilisent et attendent les publics, et que pensent-ils des réponses obtenues ?"
+        }
+      },
+      "horsGrille": "Hors grille",
+      "horsGrilleAide": "Les observations qui ne relèvent d’aucun critère de la grille.",
+      "critereRetire": "Critère retiré de la grille",
+      "aide": "Question à se poser",
+      "nombre": "{n, plural, =0 {Aucune observation} one {# observation} other {# observations}}",
+      "ajouter": "Ajouter une observation",
+      "annuler": "Annuler",
+      "modifier": "Modifier",
+      "natures": {
+        "fait_observe": "Fait observé",
+        "declaration": "Déclaration",
+        "prescription": "Prescription",
+        "perception": "Perception"
+      },
+      "natureLegende": "Nature",
+      "natureAide": "Fait observé : vu sur un support. Déclaration : dit par une personne. Prescription : écrit dans un texte. Perception : opinion des publics.",
+      "champs": {
+        "observe_le": "Date de l’observation",
+        "support": "Support",
+        "supportAide": "Choisissez dans la liste ou saisissez un autre support.",
+        "constat": "Constat"
+      },
+      "enregistrer": "Enregistrer l’observation",
+      "observeeLe": "Observée le {date}",
+      "supprimer": "Supprimer l’observation",
+      "confirmer": "Confirmer la suppression",
+      "avertissement": "L’observation et ses captures seront supprimées définitivement.",
+      "messages": {
+        "ajoutee": "Observation ajoutée.",
+        "enregistree": "Observation enregistrée.",
+        "supprimee": "Observation supprimée.",
+        "capture_ajoutee": "Capture jointe.",
+        "capture_supprimee": "Capture retirée."
+      },
+      "captures": {
+        "titre": "Captures",
+        "fichier": "Fichier (PNG ou JPEG)",
+        "fichierAide": "L’image est réduite avant l’envoi (1 600 pixels de large au plus).",
+        "legende": "Légende",
+        "capture_le": "Date de la capture",
+        "joindre": "Joindre la capture",
+        "envoi": "Envoi en cours…",
+        "sansLegende": "Capture du {date}",
+        "agrandir": "Ouvrir la capture en grand (nouvel onglet)",
+        "retirer": "Retirer la capture",
+        "confirmerRetrait": "Confirmer le retrait",
+        "maximum": "Dix captures au plus par observation : retirez-en une pour en joindre une autre."
+      }
     }
   },
   "diagnostic": {

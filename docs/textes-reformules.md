@@ -84,3 +84,15 @@ Tous les textes de la page `/diagnostic-express` et des constats (`diagnostic.*`
 | `diagnostic.projection.elements.*` | Annexe A4, tableau A4.1 (grille de Kosmos), réduit à ce qu’une page d’accueil laisse repérer ; « Actualité de moins de trois mois » : seuil choisi (90 jours), à valider |
 | `diagnostic.projection.regle` | § 1.1 : une fonction que les captures ne montrent pas est dite « non relevée », non « absente » |
 | `diagnostic.projection.intro`, `javascript`, `decompte`, `compte.*`, `marquages.*` | Ajouts (interface) |
+
+## Outil d'audit (phase 3)
+
+Les textes de `espace.audit.*` sont des **textes d'interface rédigés par nous [A]**. La grille de départ (table `criteres_audit`, migration `20261214000001_phase3_observations.sql`) est une **reformulation [R], à valider** :
+
+| Clé ou donnée | Appui dans le mémoire |
+|---|---|
+| `espace.audit.niveaux.*.question` | § 2.4 : la question de chaque niveau, resserrée en une phrase |
+| Critères `n1_*` (8) | § 2.4, niveau 1 (qui décide, moyens techniques, humains et organisationnels, documents) et leçons de l'enquête : l'inventaire des propriétaires et des accès devient la première question ; module sur l'intelligence artificielle ajouté |
+| Critères `n2_*` (8) | § 2.4, niveau 2 (observation datée, relevé des publications, prisme d'identité) ; tableau 1 pour la fraîcheur, les langues, le mobile |
+| Critères `n3_*` (6) | § 2.4, niveau 3 (ce que savent, utilisent et attendent les publics ; commentaires) ; « Canaux parallèles » ajouté, à valider |
+| `espace.audit.natures.*`, `espace.audit.natureAide` | § 2.4 : la règle qui sépare le fait observé, la déclaration, la prescription et la perception |
