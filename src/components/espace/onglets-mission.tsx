@@ -2,12 +2,13 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { LOCALE } from "@/i18n/request";
 
-export type OngletMission = "suivi" | "audit" | "recommandations";
+export type OngletMission = "suivi" | "audit" | "recommandations" | "planAction";
 
 const ONGLETS: { cle: OngletMission; chemin: string }[] = [
   { cle: "suivi", chemin: "" },
   { cle: "audit", chemin: "/audit" },
   { cle: "recommandations", chemin: "/recommandations" },
+  { cle: "planAction", chemin: "/plan-action" },
 ];
 
 /** Sections de la fiche mission : de vrais liens (une URL par section), l'onglet courant marqué aria-current. */

@@ -98,3 +98,5 @@ Les textes de `espace.audit.*` sont des **textes d'interface rédigés par nous 
 | `espace.audit.natures.*`, `espace.audit.natureAide` | § 2.4 : la règle qui sépare le fait observé, la déclaration, la prescription et la perception |
 | `espace.recommandations.groupes.*`, `espace.recommandations.champs.depend_direction` | § 2.4, la restitution : « les actions peu coûteuses que le service conduit seul passent avant celles qui supposent un arbitrage de la direction ». Libellés à valider |
 | `espace.recommandations.champs.effet_attendu`, `effort`, `intensites.*` | § 2.4 : classement « selon l'effet attendu, l'effort demandé et la part qui dépend d'une décision de l'organisation » ; trois degrés (faible, moyen, fort) ajoutés |
+| `espace.planAction.champs.*`, `espace.planAction.colonnes.*` | § 2.4 : chaque action indique un responsable, une échéance et un indicateur. Aides « Une personne ou une fonction de l'institution » et « Ce qui permettra de constater que l'action est réalisée » ajoutées |
+| `espace.planAction.statuts.*`, `espace.planAction.enRetard` | Statuts et mention de retard ajoutés (absents du mémoire). Libellés à valider |
