@@ -60,6 +60,11 @@ export async function PiedDePage({ parametres, reseaux = [] }: Props) {
             <h2 className="font-texte text-base font-semibold">{t("legal")}</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
+                <Link href="/diagnostic-express" className="text-bleu-fonce underline">
+                  {t("diagnosticExpress")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/mentions-legales" className="text-bleu-fonce underline">
                   {t("mentionsLegales")}
                 </Link>

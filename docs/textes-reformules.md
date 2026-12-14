@@ -62,3 +62,19 @@ Légende : **R** = reformulation d'un passage du mémoire · **A** = ajout (abse
 ## Espace agence (phase 2)
 
 Tous les textes de `espace.*` (connexion, mot de passe, utilisateurs, mon compte, et ceux des lots suivants) sont des **textes d'interface rédigés par nous [A]** : le mémoire ne décrit pas l'outil interne. Seuls les libellés des onze étapes du parcours client et de leurs quatre phases sont repris **mot pour mot** (figure 19), ainsi que les noms des cinq formules (§ 4.2, déjà utilisés par le site). Les textes de l’espace respectent la même garde que le site : ni « mémoire », ni « hypothèse », ni « à confirmer ». Les e-mails d'invitation et de réinitialisation (`supabase/templates/`) sont également rédigés par nous.
+
+## Diagnostic express
+
+Tous les textes de la page `/diagnostic-express` et des constats (`diagnostic.*`) sont des **ajouts** (type A), **à valider** : le mémoire ne prévoit pas d’outil automatique. Ils s’appuient sur :
+
+| Clé | Appui dans le mémoire |
+|---|---|
+| `diagnostic.aspects.*`, `diagnostic.criteres.*` | Tableau 1, « Tableau récapitulatif de l’analyse du site web institutionnel » : aspects analysés et critères de référence (cohérence, guidage, lisibilité, qualité du contenu, gestion des erreurs, cohérence et standards). « Poids de la page » et « Temps de réponse » (critère « Fonctionnement technique », « Information ») sont ajoutés. |
+| `diagnostic.appreciations.*` | Tableau 1, colonne « Nature » (appui ou limite) ; « À noter » et « Non vérifié » sont ajoutés. Le mot « nature » n’est pas repris : la page « Notre méthode » l’emploie déjà pour le fait observé, la déclaration, la prescription et la perception. |
+| `diagnostic.constats.reseaux.vides` | Tableau 1, « icônes de pied de page non fonctionnelles » |
+| `diagnostic.constats.images.*` | Tableau 1, « Organigrammes proposés sous forme d’images » (exploitabilité des contenus) |
+| `diagnostic.constats.telephone.*` | Tableau 1, « peu confortables sur mobile » (lisibilité) |
+| `diagnostic.page.intro`, `diagnostic.page.appel.texte` | § 4.1, le diagnostic initial « vérifie le premier niveau et un échantillon du deuxième pour décider si une mission complète est utile et sur quel périmètre » |
+| `diagnostic.page.horsChamp.*` | § 2.4, niveau 1 (qui décide, avec quels moyens) ; tableau 1 (qualité éditoriale, cohérence, actualités) |
+| `accueil.diagnosticExpress`, `methode.diagnosticExpress`, `pied.diagnosticExpress`, `contact.siteAnalyse` | Liens et préremplissage (interface) |
+| `legal.confidentialite.diagnostic*` | Empreinte d’adresse IP conservée 24 heures (limite des essais) |

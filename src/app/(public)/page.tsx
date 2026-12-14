@@ -5,6 +5,7 @@ import { AppelDiagnostic } from "@/components/site/appel-diagnostic";
 import { ApportHumain } from "@/components/site/apport-humain";
 import { CerclesNiveaux } from "@/components/site/cercles-niveaux";
 import { QuatreVerbes } from "@/components/site/quatre-verbes";
+import { Button } from "@/components/ui/button";
 import { LOCALE } from "@/i18n/request";
 import { SLUGS_POLES } from "@/lib/types-publics";
 
@@ -24,8 +25,11 @@ export default async function Accueil() {
             </h1>
             <p className="mt-8 max-w-[52ch] text-xl leading-relaxed font-medium text-bleu-fonce">{t("accroche")}</p>
             <p className="mt-4 max-w-[58ch] text-lg leading-relaxed">{t("intro")}</p>
-            <div className="mt-10">
+            <div className="mt-10 flex flex-wrap gap-4">
               <AppelDiagnostic />
+              <Button asChild size="lg" variant="outline" className="h-auto min-h-11 bg-white px-5 py-2 text-base whitespace-normal">
+                <Link href="/diagnostic-express">{t("diagnosticExpress")}</Link>
+              </Button>
             </div>
           </div>
           <Image

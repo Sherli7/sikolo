@@ -30,7 +30,8 @@
     "legal": "Informations légales",
     "mentionsLegales": "Mentions légales",
     "confidentialite": "Politique de confidentialité",
-    "nouvelOnglet": "(nouvel onglet)"
+    "nouvelOnglet": "(nouvel onglet)",
+    "diagnosticExpress": "Diagnostic express"
   },
   "verbes": {
     "titre": "La promesse se dit en quatre verbes",
@@ -114,7 +115,8 @@
     "methodeTexte": "Les conditions, ce qui est émis, ce qui est reçu : la mise en regard des trois niveaux dit où se situe la cause de chaque difficulté.",
     "methodeLien": "Découvrir la méthode",
     "appelTitre": "Commencer par un diagnostic",
-    "appelTexte": "Court, le diagnostic initial vérifie l’existant pour décider si une mission complète est utile et sur quel périmètre."
+    "appelTexte": "Court, le diagnostic initial vérifie l’existant pour décider si une mission complète est utile et sur quel périmètre.",
+    "diagnosticExpress": "Faire un diagnostic express"
   },
   "agence": {
     "meta": {
@@ -230,7 +232,8 @@
         "titre": "Plan d’action",
         "texte": "Le plan d’action désigne pour chaque action une personne responsable, une échéance et un indicateur."
       }
-    }
+    },
+    "diagnosticExpress": "Essayer le diagnostic express sur votre site"
   },
   "formules": {
     "meta": {
@@ -312,7 +315,8 @@
       "pole": "Choisissez un pôle dans la liste.",
       "consentement": "Votre accord est nécessaire pour traiter la demande."
     },
-    "autresMoyens": "Nous joindre autrement"
+    "autresMoyens": "Nous joindre autrement",
+    "siteAnalyse": "Site analysé : {adresse}"
   },
   "legal": {
     "aCompleter": "À compléter",
@@ -342,6 +346,8 @@
       "responsable": "Identité et coordonnées du responsable du traitement.",
       "donneesTitre": "Données recueillies",
       "donnees": "Le formulaire « Demander un diagnostic » recueille : le nom de l’institution, vos nom et prénom, votre fonction, votre adresse e-mail, votre numéro de téléphone, la description de votre besoin et, si vous l’indiquez, le pôle concerné.",
+      "diagnosticTitre": "Diagnostic express",
+      "diagnostic": "Le diagnostic express n’enregistre ni l’adresse analysée ni le résultat. Pour limiter les abus, une empreinte chiffrée de votre adresse IP, jamais l’adresse elle-même, est conservée 24 heures puis effacée.",
       "finaliteTitre": "Finalité",
       "finalite": "Ces informations servent uniquement à étudier votre demande et à vous recontacter. Elles ne sont ni vendues ni cédées, et ne sont pas utilisées à des fins de prospection sans votre accord.",
       "conservationTitre": "Durée de conservation",
@@ -1108,6 +1114,65 @@
         "mesure": "Le serveur a répondu en {ms} ms, mesuré depuis l’Europe : depuis le Cameroun, le temps peut être différent."
       },
       "contenu_javascript": "La page affiche son contenu par JavaScript : nous n’avons pas pu le lire. Ce point se vérifie à la main."
+    },
+    "page": {
+      "meta": {
+        "titre": "Diagnostic express de votre site",
+        "description": "Collez l’adresse du site de votre institution : l’outil relève en quelques secondes ce qu’une machine peut constater sur sa page d’accueil."
+      },
+      "titre": "Diagnostic express de votre site",
+      "intro": "Collez l’adresse du site de votre institution : en quelques secondes, l’outil relève ce qu’une machine peut constater sur la page d’accueil. Gratuit et automatique, il ne remplace pas le diagnostic initial conduit par l’agence.",
+      "champ": "Adresse du site",
+      "aide": "Par exemple : www.mon-universite.cm",
+      "bouton": "Analyser le site",
+      "enCours": "Analyse en cours…",
+      "erreurTitre": "L’analyse n’a pas abouti",
+      "erreurs": {
+        "vide": "Saisissez l’adresse du site.",
+        "invalide": "Cette adresse n’est pas valide. Exemple : www.mon-universite.cm",
+        "protocole": "L’adresse doit commencer par http:// ou https://.",
+        "port": "Seules les adresses web habituelles sont acceptées, sans numéro de port.",
+        "identifiants": "L’adresse ne doit contenir ni identifiant ni mot de passe.",
+        "adresse_invalide": "Cette adresse n’est pas valide.",
+        "inaccessible": "Le site n’a pas pu être lu : il n’a pas répondu à temps ou refuse les visites automatiques. Vérifiez l’adresse, ou réessayez plus tard.",
+        "pas_html": "Cette adresse ne mène pas à une page web.",
+        "trop_essais": "Vous avez fait plusieurs analyses en peu de temps. Réessayez dans une heure.",
+        "serveur": "L’analyse n’a pas pu être lancée. Réessayez dans quelques minutes."
+      },
+      "resultat": {
+        "titre": "Résultat pour {site}",
+        "date": "Analysé le {date}",
+        "faitsObserves": "Tous les constats ci-dessous sont des faits observés par la machine sur la page d’accueil. Ni l’adresse analysée ni le résultat ne sont enregistrés.",
+        "decompte": "Décompte des constats",
+        "compte": {
+          "appui": "{n, plural, =0 {Aucun appui} one {# appui} other {# appuis}}",
+          "limite": "{n, plural, =0 {Aucune limite} one {# limite} other {# limites}}",
+          "a_noter": "{n, plural, =0 {Rien à noter} one {# point à noter} other {# points à noter}}",
+          "non_verifie": "{n, plural, =0 {Tout a pu être vérifié} one {# point non vérifié} other {# points non vérifiés}}"
+        },
+        "legende": "Constats sur la page d’accueil",
+        "colonnes": {
+          "aspect": "Aspect",
+          "constat": "Constat",
+          "appreciation": "Appréciation",
+          "critere": "Critère de référence"
+        }
+      },
+      "horsChamp": {
+        "titre": "Ce que ce diagnostic ne regarde pas",
+        "liste": {
+          "editorial": "La qualité éditoriale des textes et des actualités.",
+          "identite": "La cohérence de l’identité visuelle et de la manière de nommer l’institution.",
+          "actualisation": "La fréquence de mise à jour des contenus.",
+          "autresPages": "Les autres pages du site et les comptes de réseaux sociaux eux-mêmes.",
+          "organisation": "L’organisation de la communication : qui décide, avec quels moyens."
+        }
+      },
+      "appel": {
+        "titre": "Aller plus loin",
+        "texte": "Le diagnostic initial de l’agence regarde aussi ce qu’une machine ne voit pas, pour décider si une mission complète est utile et sur quel périmètre.",
+        "bouton": "Demander un diagnostic"
+      }
     }
   }
 }

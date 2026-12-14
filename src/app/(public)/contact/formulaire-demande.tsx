@@ -37,6 +37,7 @@ export function FormulaireDemande() {
   const resume = useRef<HTMLDivElement>(null);
   const accuse = useRef<HTMLDivElement>(null);
   const selectPole = useRef<HTMLSelectElement>(null);
+  const champBesoin = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     debut.current = performance.now();
@@ -45,7 +46,12 @@ export function FormulaireDemande() {
     if (selectPole.current && selectPole.current.value === "" && SLUGS_POLES.includes(pole as SlugPole)) {
       selectPole.current.value = pole as string;
     }
-  }, []);
+    // Venue du diagnostic express (?site=) : l'adresse analysée amorce le besoin, sans écraser une saisie.
+    const site = new URLSearchParams(window.location.search).get("site");
+    if (site && site.length <= 300 && /^https?:\/\/[^\s]+$/i.test(site) && champBesoin.current && champBesoin.current.value === "") {
+      champBesoin.current.value = t("siteAnalyse", { adresse: site });
+    }
+  }, [t]);
 
   useEffect(() => {
     if (etat.statut === "succes") accuse.current?.focus();
@@ -173,6 +179,7 @@ export function FormulaireDemande() {
           {t("champs.besoinAide")}
         </p>
         <Textarea
+          ref={champBesoin}
           id="champ-besoin"
           name="besoin"
           required
