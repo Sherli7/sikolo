@@ -75,7 +75,13 @@ test("plan d'action : ajout depuis une recommandation, retard, tri, erreurs, sta
 
   // Statut « Faite » : plus de retard.
   await a1.getByRole("button", { name: "Modifier" }).click();
-  const edition = tableau.getByRole("group", { name: /Modifier l’action/ });
+  const edition = page.getByRole("group", { name: /Modifier l’action/ });
+  // À 360 px, le formulaire de modification tient dans l'écran (il n'est pas pris dans la largeur du tableau).
+  await page.setViewportSize({ width: 360, height: 800 });
+  const boite = await edition.getByLabel("Indicateur").boundingBox();
+  expect(boite!.x + boite!.width).toBeLessThanOrEqual(360);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+  await page.setViewportSize({ width: 1280, height: 800 });
   await edition.getByLabel("Statut").selectOption({ label: "Faite" });
   await edition.getByRole("button", { name: "Enregistrer l’action" }).click();
   await expect(a1).toContainText("Faite");

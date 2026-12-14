@@ -10,7 +10,7 @@ import { estUuid } from "@/lib/espace/format";
 import { exigerMembre } from "@/lib/espace/session";
 import { clientServeur } from "@/lib/supabase/serveur";
 import { FormulaireAction } from "./formulaire-action";
-import { LigneAction } from "./ligne-action";
+import { TableauPlan } from "./tableau-plan";
 
 type Reco = Pick<RecommandationListee, "id" | "intitule" | "effet_attendu" | "effort" | "depend_direction" | "created_at">;
 
@@ -66,27 +66,11 @@ export default async function PlanActionMission({ params, searchParams }: { para
           {lignes.length === 0 ? (
             <p className="mt-8">{t("planAction.aucune")}</p>
           ) : (
-            <div role="region" aria-labelledby="titre-plan" tabIndex={0} className="mt-8 max-w-full overflow-x-auto rounded-lg border border-border bg-white">
-              <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
-                <caption id="titre-plan" className="px-3 py-3 text-left font-titre text-2xl font-semibold">
-                  {t("planAction.tableau")}
-                </caption>
-                <thead>
-                  <tr>
-                    {colonnes.map((c) => (
-                      <th key={c} scope="col" className="px-3 py-2 font-semibold">
-                        {t(`planAction.colonnes.${c}`)}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {lignes.map(({ recommandation: r, action: a }) => (
-                    <LigneAction key={a.id} action={a} recommandation={r.intitule} enRetard={estEnRetard(a, aujourdhui)} ouvert={ouvert} />
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <TableauPlan
+              lignes={lignes.map(({ recommandation: r, action: a }) => ({ action: a, recommandation: r.intitule, enRetard: estEnRetard(a, aujourdhui) }))}
+              ouvert={ouvert}
+              colonnes={colonnes}
+            />
           )}
         </>
       )}
