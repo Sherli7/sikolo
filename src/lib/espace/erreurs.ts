@@ -12,6 +12,7 @@ export const CODES_REFUS = [
   "critere_niveau",
   "trop_de_captures",
   "date_future",
+  "mission_differente",
 ] as const;
 
 export type CodeRefus = (typeof CODES_REFUS)[number];
