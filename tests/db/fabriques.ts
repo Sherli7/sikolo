@@ -49,3 +49,17 @@ export async function supprimerDonneesDeTest(): Promise<void> {
     await pg.query("delete from public.demandes where email like $1", [motifDemande]);
   });
 }
+
+/** Crée une institution de test et une mission attribuée à un consultant (connexion d'administration de la base). */
+export async function creerMissionDeTest(opts: { consultant: string; etat?: "en_cours" | "terminee" }): Promise<{ mission: string; institution: string }> {
+  return avecPostgresLocal(async (pg) => {
+    const nom = `${PREFIXE_INSTITUTION} ${Math.random().toString(36).slice(2, 8)}`;
+    const inst = await pg.query("insert into public.institutions (nom) values ($1) returning id", [nom]);
+    const institution = inst.rows[0].id as string;
+    const m = await pg.query(
+      "insert into public.missions (institution_id, titre, consultant_id, etat, cloturee_le) values ($1, $2, $3, $4, $5) returning id",
+      [institution, "Mission d'audit de test", opts.consultant, opts.etat ?? "en_cours", opts.etat === "terminee" ? new Date().toISOString() : null],
+    );
+    return { mission: m.rows[0].id as string, institution };
+  });
+}
