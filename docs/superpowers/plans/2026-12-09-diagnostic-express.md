@@ -209,3 +209,51 @@ tests/e2e/faux-site/serveur.mjs, tests/e2e/diagnostic.spec.ts
 - [ ] **Step 3 :** implémenter ; ajouter les textes ; consigner dans `docs/textes-reformules.md` (section « Diagnostic express », lignes « à valider ») ; README : section courte (ce que fait la page, `DIAGNOSTIC_SEL`, limites).
 - [ ] **Step 4 :** même commande → PASS ; puis `npm run lint`, `npm test`, `npm run test:db`, `npx playwright test` → tout vert.
 - [ ] **Step 5 :** commit « Ajoute la page Diagnostic express au site public ».
+
+---
+
+## Ajout du 14 décembre 2026 : plan cible annoté
+
+Spec : section « Projection : le plan cible annoté » de la conception.
+
+### Task 8 : repérage des éléments du plan cible
+
+**Files :** Create `src/lib/diagnostic/projection.ts`, `tests/unit/exemples-diagnostic/institution.html` · Modify `src/lib/diagnostic/diagnostiquer.ts` (le résultat porte `projection`) · Test `tests/unit/diagnostic-projection.test.ts`, `tests/unit/diagnostic-orchestration.test.ts`
+
+**Interfaces :**
+- Consumes : `Constat`, `extraire` (la projection relit le HTML pour les mots-clés et les dates).
+- Produces :
+  ```ts
+  type Zone = "ou_suis_je" | "offre" | "nouveautes" | "chemins" | "ouverture";
+  type Marquage = "present" | "a_ameliorer" | "non_releve";
+  type ElementCible = { zone: Zone; cle: string; marquage: Marquage; valeurs?: Record<string, string | number> };
+  projeter(e: { html: string; base: URL; constats: Constat[]; maintenant: Date }): ElementCible[];
+  ```
+  `ResultatDiagnostic` (statut `ok`) gagne `projection: ElementCible[]`.
+- Clés (`cle`) dans l'ordre de la table de la spec : `nom`, `logo`, `langues`, `presentation`, `composantes`, `formations`, `actualites`, `date_recente`, `menu`, `recherche`, `plan_du_site`, `contact_acces`, `international`, `debouches`, `vie_etudiante`, `inscription`, `bibliotheque`, `reseaux`. `date_recente` porte `{ date: "JJ/MM/AAAA" }` quand une date est trouvée.
+
+- [ ] **Step 1 : tests qui échouent**
+  - `institution.html` (nouvel exemple : nom dans le titre, logo dans l'en-tête, `lang` + English, liens Présentation, Facultés, Formations, Actualités avec une entrée datée « 2 décembre 2026 », recherche, plan du site, contact + carte OpenStreetMap, International, Orientation, Vie étudiante, Préinscription, Bibliothèque, Facebook) analysé le 14/12/2026 ⇒ les 18 éléments `present`.
+  - Même page analysée le 1/06/2027 ⇒ `date_recente` = `a_ameliorer` avec `{ date: "02/12/2026" }`.
+  - `lacunaire.html` ⇒ `nom` `a_ameliorer` (titre « Accueil »), `formations`, `actualites`, `recherche`, `plan_du_site`, `inscription` `non_releve` ; `reseaux` `a_ameliorer` (lien vide) ; aucun élément « absent ».
+  - `javascript.html` ⇒ tous les éléments sauf `nom` et `langues` sont `non_releve`.
+  - Mots-clés sans accents ni casse : un lien « ACTUALITES » et un lien `href="/vie-etudiante"` sont repérés.
+  - Dates : `10/08/2026`, `10 août 2026`, `<time datetime="2026-08-10">` reconnues ; une date future de plus de 30 jours est ignorée.
+- [ ] **Step 2 :** `npx vitest run tests/unit/diagnostic-projection.test.ts` → FAIL.
+- [ ] **Step 3 :** implémenter ; brancher `projeter` dans `diagnostiquer` (cas nominal : `projection` présent, 18 éléments).
+- [ ] **Step 4 :** `npm test` → PASS.
+- [ ] **Step 5 :** commit « Repère les éléments du plan cible d'un site institutionnel ».
+
+### Task 9 : affichage du plan cible annoté
+
+**Files :** Create `src/app/(public)/diagnostic-express/plan-cible.tsx` · Modify `resultat.tsx`, `messages/fr.json` (`diagnostic.projection.*`), `docs/textes-reformules.md`, `tests/e2e/diagnostic.spec.ts`, `tests/e2e/faux-site/serveur.mjs` (si besoin)
+
+**Interfaces :** Consumes `ElementCible`, `Zone`, `Marquage`.
+
+- Section `aria-labelledby` titrée « Comment un site institutionnel devrait se présenter », avec une phrase sur l'origine du modèle et la règle « non relevé ≠ absent ». Cinq zones, chacune un `h3` (la question) et une liste ; chaque élément : son libellé, son marquage en toutes lettres (« Présent », « À améliorer », « Non relevé ») et, si besoin, sa précision (date). Disposition : ordinateur = en-tête pleine largeur, « offre » et « nouveautés » côte à côte, « chemins » en bandeau, « ouverture » en pied ; mobile = empilé. Pas de défilement horizontal à 360 px.
+
+- [ ] **Step 1 : test e2e qui échoue** (dans le test d'analyse existant, sans nouvelle analyse) : la région « Comment un site institutionnel devrait se présenter » contient les cinq titres de zone ; l'élément « Formations » est marqué « Non relevé » et « Réseaux sociaux » « À améliorer » (faux site) ; axe sans violation.
+- [ ] **Step 2 :** `npx playwright test tests/e2e/diagnostic.spec.ts --project=chromium` → FAIL.
+- [ ] **Step 3 :** implémenter ; textes dans `fr.json` ; lignes « à valider » dans `docs/textes-reformules.md`.
+- [ ] **Step 4 :** même commande → PASS ; puis `npm run lint`, `npm test`, `npm run test:db`, `npx playwright test` → tout vert.
+- [ ] **Step 5 :** commit « Affiche le plan cible annoté dans le diagnostic express ».

@@ -141,3 +141,54 @@ Un réseau social qui répond par un refus (403, 429, 999, page de connexion) es
 - Découpage en modules : validation d'adresse, lecture sûre, analyse (fonction pure testable sur des fichiers HTML d'exemple), présentation.
 - Mise en œuvre du contournement réservé aux tests.
 - Formulation exacte des constats, dans le registre du site.
+
+## Projection : le plan cible annoté (ajout du 14 décembre 2026)
+
+Demande de l'utilisatrice : le diagnostic doit aussi montrer **comment un site institutionnel devrait se présenter**. Forme choisie avec elle : un **plan cible annoté** (et non une maquette personnalisée), approuvé tel quel.
+
+### Ce que voit le visiteur
+
+Sous les constats, une section « Comment un site institutionnel devrait se présenter » : le schéma d'une page d'accueil type en cinq zones. Chaque élément attendu porte un marquage écrit en toutes lettres (pas seulement une couleur) :
+
+- **Présent** : repéré sur la page d'accueil ;
+- **À améliorer** : repéré, avec une limite déjà relevée par les constats ou par la fraîcheur des actualités ;
+- **Non relevé** : pas repéré sur la page d'accueil — jamais « absent » (règle de Kosmos : un contenu non vu lors d'une lecture partielle est « non relevé »).
+
+| Zone | Éléments | Repérage (page d'accueil seulement) | À améliorer si |
+|---|---|---|---|
+| Où suis-je ? | Nom de l'institution dans le titre | `moteurs.complet` (titre non générique) | titre absent ou générique ⇒ non relevé / à améliorer (générique) |
+| | Logo ou emblème | `<img>` dont `alt`, `src` ou `class` contient « logo », « emblème », « armoiries », ou image dans `header` | — |
+| | Langue et version anglaise | `lang` déclaré et ≥ 2 versions linguistiques | `lang` présent mais une seule version |
+| Que peut m'offrir ce site ? | Présentation de l'institution | liens « présentation », « à propos », « about », « mot du recteur / directeur », « historique », « qui sommes-nous » | — |
+| | Composantes | « facultés », « écoles », « instituts », « départements », « établissements », « composantes », « faculties », « schools » | — |
+| | Formations | « formations », « filières », « programmes », « cycles », « licence », « master », « diplômes », « programs », « courses » | — |
+| Qu'y a-t-il de neuf ? | Actualités | lien ou titre de section « actualités », « actus », « news », « agenda », « événements », « communiqués » | — |
+| | Date récente | date la plus récente visible sur la page (formats `JJ/MM/AAAA`, « 10 août 2026 », `<time datetime>`) | plus de 90 jours avant l'analyse ; aucune date ⇒ non relevé |
+| Quels chemins puis-je emprunter ? | Menu | `<nav>` ou en-tête avec au moins 3 liens internes | — |
+| | Recherche dans le site | `input[type=search]`, `role="search"`, formulaire ou lien « rechercher », « search » | — |
+| | Plan du site | lien « plan du site », « sitemap » | — |
+| | Contact et plan d'accès | `coordonnees.trouvees` ; plan d'accès : « plan d'accès », « localisation », « nous trouver », carte (`iframe` Google Maps / OpenStreetMap) | coordonnées trouvées mais aucun plan d'accès ⇒ à améliorer |
+| Ouverture et services | Accueil international | « international », « coopération », « partenariats », « English », « international students » | — |
+| | Débouchés et orientation | « orientation », « débouchés », « insertion », « carrières », « emploi », « stages », « alumni », « careers » | — |
+| | Vie étudiante | « vie étudiante », « vie de campus », « campus », « associations », « logement », « restauration », « student life » | — |
+| | Inscription en ligne | « inscription », « préinscription », « candidature », « admission », « concours », « apply », « admissions » | — |
+| | Bibliothèque en ligne | « bibliothèque », « catalogue », « médiathèque », « library » | — |
+| | Réseaux sociaux | `reseaux` non vide | un lien vide ou cassé ⇒ à améliorer |
+
+Les mots-clés sont cherchés, sans tenir compte des accents ni de la casse, dans le texte, le `title`, l'`aria-label` et l'adresse des liens, et dans les titres (`h1`–`h3`) de la page.
+
+Si le contenu est chargé par JavaScript (moins de 200 caractères de texte visible), tous les éléments qui dépendent du contenu sont « non relevé », et la section l'explique.
+
+### Origine du modèle
+
+Les quatre premières zones sont les quatre questions de Hardy et Palermo (2010, p. 56), que le mémoire applique à la page d'accueil étudiée. Leurs éléments et la cinquième zone viennent des strates « plaquette », « ouverture » et « service » de la grille de Kosmos (2000, annexe A4), réduites à ce qu'une page d'accueil laisse repérer. Textes marqués « à valider » dans `docs/textes-reformules.md`.
+
+### Approche
+
+Repérage par mots-clés dans la page d'accueil déjà lue : aucune requête de plus, pas d'IA. Écartés : parcourir plusieurs pages (requêtes en plus chez un tiers, budget de 15 s dépassé) ; classement par IA (exclu avant la phase 5).
+
+### Mes choix
+
+- Seuil de fraîcheur des actualités : 90 jours (mon choix).
+- Liste des mots-clés ci-dessus (mon choix, ajustable).
+- Sur mobile, les zones s'empilent ; sur ordinateur, elles reprennent la disposition d'une page (en-tête, deux colonnes, bandeau, pied).
