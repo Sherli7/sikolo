@@ -5,6 +5,7 @@ import { extraire } from "./extraction";
 import type { Lecture, OptionsLecture } from "./lecture";
 import { constatActualisation, sourcesActualisation } from "./actualisation";
 import { empreinteDe } from "./limite";
+import { constatNom, releverNoms } from "./nom";
 import { projeter, type ElementCible } from "./projection";
 import { verifierLiens } from "./verification";
 
@@ -81,6 +82,9 @@ async function analyser(saisie: string, dep: Dependances): Promise<ResultatDiagn
     reseaux: reseaux.map(etatDe),
     internes: internes.map(etatDe),
   });
+  // Le nom de l'institution suit le nom de domaine : deux faits d'identité.
+  const apresDomaine = constats.findLastIndex((c) => c.aspect === "domaine") + 1;
+  constats.splice(apresDomaine, 0, constatNom(releverNoms(accueil.corps)));
   // Rangé avant le poids et le temps de réponse, avec les constats sur le contenu.
   const rang = constats.findIndex((c) => c.aspect === "poids" || c.aspect === "temps");
   constats.splice(rang === -1 ? constats.length : rang, 0, constatActualisation({ flux, plan, maintenant }));

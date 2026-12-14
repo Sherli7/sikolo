@@ -4,7 +4,7 @@ import type { LienVerifie } from "./verification";
 
 export type Appreciation = "appui" | "limite" | "a_noter" | "non_verifie";
 export type Aspect =
-  | "connexion" | "domaine" | "moteurs" | "langue" | "telephone" | "images" | "coordonnees" | "reseaux" | "liens" | "actualisation" | "poids" | "temps";
+  | "connexion" | "domaine" | "nom" | "moteurs" | "langue" | "telephone" | "images" | "coordonnees" | "reseaux" | "liens" | "actualisation" | "poids" | "temps";
 export type Critere =
   | "coherence_standards" | "coherence" | "qualite_contenu" | "lisibilite" | "lisibilite_exploitabilite"
   | "guidage" | "coherence_erreurs" | "gestion_erreurs" | "fonctionnement_technique" | "aucun";
@@ -27,6 +27,7 @@ const TITRES_GENERIQUES = /^(accueil|home|homepage|page d['’]accueil|bienvenue
 const CRITERES: Record<Aspect, Critere> = {
   connexion: "coherence_standards",
   domaine: "coherence",
+  nom: "coherence",
   moteurs: "qualite_contenu",
   langue: "coherence_standards",
   telephone: "lisibilite",

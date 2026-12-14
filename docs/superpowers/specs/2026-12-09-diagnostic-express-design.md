@@ -215,3 +215,26 @@ Approuvé par l'utilisatrice : le diagnostic express mesure la fréquence de mis
 | Ni l'un ni l'autre | `actualisation.non_relevee` | non vérifié |
 
 Date affichée au format JJ/MM/AAAA. Mon choix : `n` compte seulement les entrées du flux (qui n'en montre souvent que les 10 dernières : le texte dit « dans le flux »).
+
+## Nom de l'institution (ajout du 14 décembre 2026)
+
+Demandé par l'utilisatrice. Appui : « le nom est l'un des supports principaux de la personnalité » et le sigle est le plus souvent « totalement opaque », corrigé par le nom complet qui l'accompagne (Kapferer, 1988, pp. 79-80, repris au § 3.2-3.3 du chapitre de résultats) ; le mémoire relève des dénominations qui varient d'un support à l'autre, « sans l'interpréter ». Aucune requête de plus : tout est lu sur la page d'accueil.
+
+**Sources relevées** (codes) : `titre` (parties du `<title>` séparées par « | », « – », « - », « · », « : »…), `site` (`og:site_name`, `application-name`), `logo` (texte alternatif d'une image d'en-tête ou dont l'adresse, la classe ou le texte contient « logo », « emblème »…, sans « Logo de »), `pied` (texte qui suit « © » ou « Copyright » dans le pied de page, sans l'année ni « Tous droits réservés »).
+
+**Un relevé compte comme nom** s'il est un **sigle** (un seul mot de 2 à 10 caractères, au moins deux majuscules, majuscules au moins pour moitié des lettres : « ENSET », « U.B.E ») ou un **nom complet** contenant un mot d'institution (université, école, institut, faculté, ministère, lycée, centre, agence, mairie, hôpital, fondation…, en français ou en anglais). Un sigle entre parenthèses dans un nom complet est relevé à part. Le reste (slogans, « Accueil ») est ignoré.
+
+**Comparaison** : sans accents ni casse ni ponctuation, sans « officiel », « site officiel », « bienvenue à/sur ». Deux noms complets dont l'un contient l'autre sont la même façon de nommer. Deux sigles qui ont les mêmes lettres mais une écriture différente (« UBe », « U.B.E ») sont deux écritures.
+
+**Constat** (aspect « Nom de l'institution », critère « Cohérence ») — un seul, dans cet ordre :
+
+| Cas | Clé | Appréciation |
+|---|---|---|
+| Plusieurs noms complets différents | `nom.variantes` `{noms}` | à noter |
+| Aucun nom complet, seulement un sigle | `nom.sigle_seul` `{sigle}` | limite |
+| Un nom complet, sigle écrit de plusieurs façons | `nom.sigles_differents` `{noms}` | à noter |
+| Un nom complet relevé à 2 sources ou plus | `nom.coherent` `{nom, sources}` | appui |
+| Un nom complet relevé à une seule source | `nom.une_source` `{nom, source}` | à noter |
+| Rien | `nom.non_releve` | non vérifié |
+
+`noms` : écritures relevées séparées par « | », mises entre guillemets et en liste à l'affichage ; `sources` : codes séparés par des virgules, mis en mots depuis `diagnostic.sources`.

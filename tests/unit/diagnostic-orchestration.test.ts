@@ -74,6 +74,8 @@ describe("diagnostiquer", () => {
     if (r.statut === "ok") {
       expect(r.constats.find((c) => c.cle === "temps.mesure")).toBeDefined();
       expect(r.projection).toHaveLength(18);
+      const aspects = r.constats.map((c) => c.aspect);
+      expect(aspects.indexOf("nom")).toBe(aspects.lastIndexOf("domaine") + 1);
       expect(r.projection.find((e) => e.cle === "formations")?.marquage).toBe("present");
     }
     expect(appels.permis).toEqual([empreinteDe("41.202.219.1", "sel-de-test")]);
