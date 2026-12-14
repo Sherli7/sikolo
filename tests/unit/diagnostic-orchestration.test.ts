@@ -66,7 +66,11 @@ describe("diagnostiquer", () => {
     const { dep, appels } = dependances(page(200));
     const r = await diagnostiquer("exemple.cm", dep);
     expect(r).toMatchObject({ statut: "ok", adresse: "https://exemple.cm/", analyseLe: "2026-12-09T13:05:00.000Z" });
-    if (r.statut === "ok") expect(r.constats.find((c) => c.cle === "temps.mesure")).toBeDefined();
+    if (r.statut === "ok") {
+      expect(r.constats.find((c) => c.cle === "temps.mesure")).toBeDefined();
+      expect(r.projection).toHaveLength(18);
+      expect(r.projection.find((e) => e.cle === "formations")?.marquage).toBe("present");
+    }
     expect(appels.permis).toEqual([empreinteDe("41.202.219.1", "sel-de-test")]);
     expect(appels.lectures[0]).toBe("GET https://exemple.cm/");
     expect(appels.lectures).toContain("HEAD https://www.facebook.com/exemple");

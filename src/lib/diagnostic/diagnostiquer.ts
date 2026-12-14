@@ -4,10 +4,11 @@ import { etablirConstats, type Constat } from "./constats";
 import { extraire } from "./extraction";
 import type { Lecture, OptionsLecture } from "./lecture";
 import { empreinteDe } from "./limite";
+import { projeter, type ElementCible } from "./projection";
 import { verifierLiens } from "./verification";
 
 export type ResultatDiagnostic =
-  | { statut: "ok"; adresse: string; analyseLe: string; constats: Constat[] }
+  | { statut: "ok"; adresse: string; analyseLe: string; constats: Constat[]; projection: ElementCible[] }
   | {
       statut: "erreur";
       message: "adresse_invalide" | "inaccessible" | "pas_html" | "trop_essais" | "serveur";
@@ -57,17 +58,20 @@ export async function diagnostiquer(saisie: string, dep: Dependances): Promise<R
     { max: LIENS_MAX },
   );
   const etatDe = (url: string) => verifies.find((v) => v.url === url) ?? { url, etat: "delai" as const };
+  const maintenant = dep.maintenant?.() ?? new Date();
+  const constats = etablirConstats({
+    urlSaisie: adresse.url,
+    lecture: accueil,
+    extraits,
+    reseaux: reseaux.map(etatDe),
+    internes: internes.map(etatDe),
+  });
 
   return {
     statut: "ok",
     adresse: adresse.url.href,
-    analyseLe: (dep.maintenant?.() ?? new Date()).toISOString(),
-    constats: etablirConstats({
-      urlSaisie: adresse.url,
-      lecture: accueil,
-      extraits,
-      reseaux: reseaux.map(etatDe),
-      internes: internes.map(etatDe),
-    }),
+    analyseLe: maintenant.toISOString(),
+    constats,
+    projection: projeter({ html: accueil.corps, base: accueil.urlFinale, constats, maintenant }),
   };
 }
