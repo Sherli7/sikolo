@@ -15,14 +15,20 @@ const MOTS: Record<string, RegExp> = {
   presentation: /presentation|a propos|about|mot du (recteur|directeur|president)|historique|qui sommes[- ]nous/,
   composantes: /\bfacultes?\b|\becoles?\b|\binstituts?\b|departements?|etablissements|composantes|faculties|schools/,
   formations: /\bformations?\b|filieres?|\bprogrammes?\b|\bcycles?\b|\blicences?\b|\bmasters?\b|diplomes?|\bprograms?\b|\bcourses\b/,
-  actualites: /actualites?|\bactus?\b|\bnews\b|agenda|evenements?|communiques?/,
+  actualites: /actualites?|\bactus?\b|\bnews\b|agenda|evenements?|\bcommuniques?\b/,
   plan_du_site: /plan[- ]du[- ]site|sitemap/,
   acces: /plan d.acces|localisation|nous trouver|acces au campus|itineraire|how to find/,
   international: /international|cooperation|partenariats?|\benglish\b/,
-  debouches: /orientation|debouches?|insertion|carrieres?|\bemplois?\b|\bstages?\b|alumni|careers?/,
-  vie_etudiante: /vie[- ]etudiante|vie[- ]de[- ]campus|\bcampus\b|associations?|logement|restauration|student life/,
+  debouches: /orientation|debouches?|insertion|carrieres?|\bemplois?\b(?!\s+du\s+temps)|\bstages?\b|alumni|careers?/,
+  vie_etudiante: /vie[- ]etudiante|vie[- ](de|sur le)[- ]campus|associations? (etudiantes?|des etudiants)|logement|restauration|student life/,
   inscription: /inscriptions?|candidatures?|admissions?|concours|\bapply\b/,
   bibliotheque: /bibliotheque|catalogue|mediatheque|library/,
+};
+
+/** Faux amis : « Inscription à la newsletter » n'est pas une inscription en ligne, un catalogue de formations n'est pas une bibliothèque. */
+const EXCLUS: Record<string, RegExp> = {
+  inscription: /newsletter|lettre d.information|infolettre/,
+  bibliotheque: /catalogue des (formations|programmes|cours)/,
 };
 
 const sansAccents = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -32,6 +38,12 @@ function dateValide(annee: number, mois: number, jour: number): Date | null {
   if (annee < 2000 || mois < 1 || mois > 12 || jour < 1 || jour > 31) return null;
   const d = new Date(Date.UTC(annee, mois - 1, jour));
   return d.getUTCMonth() === mois - 1 ? d : null;
+}
+
+/** Jour calendaire à Douala (UTC+1, sans heure d'été), en minuit UTC pour comparer aux dates lues. */
+function jourADouala(maintenant: Date): number {
+  const decale = new Date(maintenant.getTime() + 3_600_000);
+  return Date.UTC(decale.getUTCFullYear(), decale.getUTCMonth(), decale.getUTCDate());
 }
 
 /** Date la plus récente visible sur la page, en ignorant les dates trop lointaines dans le futur (événements annoncés). */
@@ -46,8 +58,13 @@ function dateLaPlusRecente(texte: string, horodatages: string[], maintenant: Dat
     if (m) dates.push(dateValide(+m[1], +m[2], +m[3]));
   }
   const limite = maintenant.getTime() + AVANCE_MAX_JOURS * JOUR_MS;
-  const retenues = dates.filter((d): d is Date => d !== null && d.getTime() <= limite);
-  return retenues.length ? new Date(Math.max(...retenues.map((d) => d.getTime()))) : null;
+  // Une date du jour hors <time> est le plus souvent celle qu'affiche le gabarit (« Lundi 14 décembre »), pas une actualité.
+  const aujourdhui = jourADouala(maintenant);
+  const horsGabarit = dates.slice(0, dates.length - horodatages.length).map((d) => (d && d.getTime() === aujourdhui ? null : d));
+  const retenues = [...horsGabarit, ...dates.slice(dates.length - horodatages.length)].filter(
+    (d): d is Date => d !== null && d.getTime() <= limite,
+  );
+  return retenues.reduce<Date | null>((plus, d) => (!plus || d > plus ? d : plus), null);
 }
 
 /**
@@ -60,19 +77,36 @@ export function projeter({ html, base, constats, maintenant }: { html: string; b
   const dependDuJavascript = a("contenu_javascript");
 
   const liens = doc.querySelectorAll("a");
-  const cibles = [
-    ...liens.map((l) => sansAccents(`${l.text} ${l.getAttribute("title") ?? ""} ${l.getAttribute("aria-label") ?? ""} ${l.getAttribute("href") ?? ""}`)),
-    ...doc.querySelectorAll("h1, h2, h3").map((h) => sansAccents(h.text)),
-  ];
-  const trouve = (cle: string) => cibles.some((t) => MOTS[cle].test(t));
-
-  const interne = (href: string | undefined) => {
+  const memeSite = (u: URL) => u.hostname.replace(/^www\./, "") === base.hostname.replace(/^www\./, "");
+  // Pour un lien interne, seul le chemin compte (jamais le nom de domaine, « ecole-… », « campus-… ») ;
+  // pour un lien externe, seul son texte : les actualités d'un ministère ne sont pas celles du site.
+  const interne = (href: string | undefined): URL | null => {
+    if (!href || href.startsWith("#")) return null;
     try {
-      return !!href && !href.startsWith("#") && new URL(href, base).hostname.replace(/^www\./, "") === base.hostname.replace(/^www\./, "");
+      const u = new URL(href, base);
+      return /^https?:$/.test(u.protocol) && memeSite(u) ? u : null;
     } catch {
-      return false;
+      return null;
     }
   };
+  const chemin = (href: string | undefined) => {
+    const u = interne(href);
+    if (!u) return "";
+    try {
+      return decodeURIComponent(u.pathname + u.search).replace(/[-_/.?=&+]+/g, " ");
+    } catch {
+      return (u.pathname + u.search).replace(/[-_/.?=&+]+/g, " ");
+    }
+  };
+  const cibles = [
+    ...liens.map((l) => sansAccents(`${l.text} ${l.getAttribute("title") ?? ""} ${l.getAttribute("aria-label") ?? ""} ${chemin(l.getAttribute("href"))}`)),
+    ...doc.querySelectorAll("h1, h2, h3").map((h) => sansAccents(h.text)),
+  ];
+  const trouve = (cle: string) => cibles.some((t) => MOTS[cle].test(t) && !EXCLUS[cle]?.test(t));
+  const anglais =
+    doc.querySelectorAll("link[hreflang]").some((l) => /^en\b/i.test(l.getAttribute("hreflang") ?? "")) ||
+    liens.some((l) => /^(en|eng|english|anglais|version anglaise)$/i.test(l.text.trim()) || /^\/en(\/|$)/.test(interne(l.getAttribute("href"))?.pathname ?? ""));
+
   const menu = doc.querySelectorAll("nav, header").some((zone) => zone.querySelectorAll("a").filter((l) => interne(l.getAttribute("href"))).length >= 3);
   const logo =
     doc.querySelectorAll("header img").length > 0 ||
@@ -94,7 +128,7 @@ export function projeter({ html, base, constats, maintenant }: { html: string; b
   const elements: [Zone, string, Marquage, Record<string, string | number>?][] = [
     ["ou_suis_je", "nom", a("moteurs.sans_titre") ? "non_releve" : a("moteurs.titre_generique") ? "a_ameliorer" : "present"],
     ["ou_suis_je", "logo", p(logo)],
-    ["ou_suis_je", "langues", a("langue.absente") ? "non_releve" : a("langue.une_seule") ? "a_ameliorer" : "present"],
+    ["ou_suis_je", "langues", !a("langue.absente") && anglais ? "present" : !a("langue.absente") || anglais ? "a_ameliorer" : "non_releve"],
     ["offre", "presentation", p(trouve("presentation"))],
     ["offre", "composantes", p(trouve("composantes"))],
     ["offre", "formations", p(trouve("formations"))],

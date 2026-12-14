@@ -66,21 +66,32 @@ function unSaut(url: URL, methode: "GET" | "HEAD", autorise: boolean, restantMs:
     const nom = url.hostname.replace(/^\[|\]$/g, "");
     if (!autorise && isIP(nom) && estIpInterdite(nom)) return rompre(new Echec("interdite"));
 
+    let fini = false;
+    const regler = (action: () => void) => {
+      if (fini) return;
+      fini = true;
+      clearTimeout(minuterie);
+      action();
+    };
     const debut = performance.now();
     const requete = (url.protocol === "https:" ? requeteHttps : requeteHttp)(url, {
       method: methode,
       headers: { "User-Agent": agentUtilisateur(), Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5" },
       ...(autorise ? {} : { lookup: resolutionVerifiee }),
     });
-    const minuterie = setTimeout(() => requete.destroy(new Echec("delai")), restantMs);
+    const minuterie = setTimeout(() => {
+      requete.destroy();
+      regler(() => rompre(new Echec("delai")));
+    }, restantMs);
 
-    requete.on("error", (e: NodeJS.ErrnoException) => {
-      clearTimeout(minuterie);
-      if (e instanceof Echec) return rompre(e);
-      if (e.code === "SIKOLO_INTERDITE") return rompre(new Echec("interdite"));
-      if (e.code === "ENOTFOUND" || e.code === "EAI_AGAIN") return rompre(new Echec("dns"));
-      rompre(new Echec("connexion"));
-    });
+    requete.on("error", (e: NodeJS.ErrnoException) =>
+      regler(() => {
+        if (e instanceof Echec) return rompre(e);
+        if (e.code === "SIKOLO_INTERDITE") return rompre(new Echec("interdite"));
+        if (e.code === "ENOTFOUND" || e.code === "EAI_AGAIN") return rompre(new Echec("dns"));
+        rompre(new Echec("connexion"));
+      }),
+    );
 
     requete.on("response", (reponse) => {
       const dureeMs = Math.round(performance.now() - debut);
@@ -88,14 +99,18 @@ function unSaut(url: URL, methode: "GET" | "HEAD", autorise: boolean, restantMs:
       let taille = 0;
       reponse.on("data", (morceau: Buffer) => {
         taille += morceau.length;
-        if (taille > tailleMax) return requete.destroy(new Echec("trop_lourd"));
+        if (taille > tailleMax) {
+          requete.destroy();
+          return regler(() => rompre(new Echec("trop_lourd")));
+        }
         morceaux.push(morceau);
       });
-      reponse.on("end", () => {
-        clearTimeout(minuterie);
-        tenir({ reponse, corps: Buffer.concat(morceaux), dureeMs });
+      reponse.on("end", () => regler(() => tenir({ reponse, corps: Buffer.concat(morceaux), dureeMs })));
+      // Connexion coupée après les en-têtes : la requête n'émet pas d'erreur, la réponse se ferme incomplète.
+      reponse.on("error", () => regler(() => rompre(new Echec("connexion"))));
+      reponse.on("close", () => {
+        if (!reponse.complete) regler(() => rompre(new Echec("connexion")));
       });
-      reponse.on("error", () => undefined);
     });
     requete.end();
   });

@@ -61,6 +61,31 @@ describe("projeter", () => {
     expect(marquage(p, "vie_etudiante")).toBe("present");
   });
 
+  it("ne prend pas le domaine ni les mots voisins pour des éléments du plan", () => {
+    const html = `<html lang="fr"><head><title>École normale</title></head><body>${"Texte de présentation. ".repeat(12)}
+      <nav><a href="https://www.ecole-normale.cm/">Accueil</a>
+      <a href="https://www.ecole-normale.cm/emploi-du-temps">Emploi du temps</a>
+      <a href="/newsletter">Inscription à la newsletter</a>
+      <a href="/catalogue-des-formations">Catalogue des formations</a>
+      <a href="/nous-joindre">Communiquez avec nous</a>
+      <a href="https://www.campusfrance.org/fr/actualites">Campus France</a></nav></body></html>`;
+    const p = projeter({ html, base: new URL("https://www.ecole-normale.cm/"), constats: [], maintenant: new Date("2026-12-14T10:00:00Z") });
+    for (const cle of ["composantes", "vie_etudiante", "debouches", "inscription", "bibliotheque", "actualites"]) expect(marquage(p, cle), cle).toBe("non_releve");
+    expect(marquage(p, "formations")).toBe("present");
+  });
+
+  it("n'exige une version anglaise que pour marquer les langues présentes", () => {
+    const sansAnglais = `<html lang="fr"><head><title>Institut X</title><link rel="alternate" hreflang="fr" href="/"><link rel="alternate" hreflang="x-default" href="/"></head><body>${"Texte. ".repeat(40)}<a href="/fr/">FR</a></body></html>`;
+    expect(marquage(projection(sansAnglais), "langues")).toBe("a_ameliorer");
+    const avecAnglais = sansAnglais.replace('<a href="/fr/">FR</a>', '<a href="/en/">English</a>');
+    expect(marquage(projection(avecAnglais), "langues")).toBe("present");
+  });
+
+  it("ignore la date du jour affichée par le gabarit", () => {
+    const html = `<html><head><title>Institut X</title></head><body><header>Lundi 14 décembre 2026</header>${"Texte. ".repeat(40)}<h2>Actualités</h2><p>10/08/2026</p></body></html>`;
+    expect(projection(html).find((e) => e.cle === "date_recente")).toMatchObject({ marquage: "a_ameliorer", valeurs: { date: "10/08/2026" } });
+  });
+
   it("reconnaît trois formats de date et ignore une date trop lointaine dans le futur", () => {
     const page = (dates: string) => `<html><head><title>Institut X</title></head><body>${"Texte. ".repeat(40)}<h2>Actualités</h2>${dates}</body></html>`;
     expect(projection(page("<p>10/08/2026</p>")).find((e) => e.cle === "date_recente")?.valeurs).toEqual({ date: "10/08/2026" });

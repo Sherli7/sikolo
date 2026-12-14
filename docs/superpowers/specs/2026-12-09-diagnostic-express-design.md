@@ -175,7 +175,7 @@ Sous les constats, une section « Comment un site institutionnel devrait se pré
 | | Bibliothèque en ligne | « bibliothèque », « catalogue », « médiathèque », « library » | — |
 | | Réseaux sociaux | `reseaux` non vide | un lien vide ou cassé ⇒ à améliorer |
 
-Les mots-clés sont cherchés, sans tenir compte des accents ni de la casse, dans le texte, le `title`, l'`aria-label` et l'adresse des liens, et dans les titres (`h1`–`h3`) de la page.
+Les mots-clés sont cherchés, sans tenir compte des accents ni de la casse, dans le texte, le `title` et l'`aria-label` des liens, dans le chemin des seuls liens internes (jamais le nom de domaine, ni l'adresse d'un lien externe), et dans les titres (`h1`–`h3`) de la page. Faux amis écartés : « emploi du temps », « inscription à la newsletter », « catalogue des formations ». « Langue et version anglaise » n'est « Présent » qu'avec un `lang` déclaré et une version anglaise repérée (`hreflang="en…"`, lien « English », « EN », « Anglais » ou chemin `/en/`). Une date égale au jour de l'analyse, hors balise `<time>`, est ignorée (date affichée par le gabarit).
 
 Si le contenu est chargé par JavaScript (moins de 200 caractères de texte visible), tous les éléments qui dépendent du contenu sont « non relevé », et la section l'explique.
 

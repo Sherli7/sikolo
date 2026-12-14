@@ -33,6 +33,11 @@ function dependances(accueil: Lecture, permis: boolean | null = true) {
 }
 
 describe("diagnostiquer", () => {
+  it("une exception imprévue devient une erreur serveur, jamais une erreur brute", async () => {
+    const { dep } = dependances(page(200));
+    const r = await diagnostiquer("exemple.cm", { ...dep, lire: async () => { throw new Error("imprévu"); } });
+    expect(r).toEqual({ statut: "erreur", message: "serveur" });
+  });
   it("une adresse invalide est refusée avant de compter un essai", async () => {
     const { dep, appels } = dependances(page(200));
     expect(await diagnostiquer("ftp://x.cm", dep)).toEqual({ statut: "erreur", message: "adresse_invalide", champ: "adresse", detail: "protocole" });

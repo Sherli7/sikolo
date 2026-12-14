@@ -24,6 +24,9 @@ beforeAll(async () => {
       res.writeHead(200, { "Content-Type": "text/html" }).end("x".repeat(3_000_000));
     } else if (chemin === "/lente") {
       setTimeout(() => res.writeHead(200, { "Content-Type": "text/html" }).end("lente"), 2000);
+    } else if (chemin === "/coupee") {
+      res.writeHead(200, { "Content-Type": "text/html", "Content-Length": "5000" });
+      res.write("<title>Coup", () => res.socket?.destroy());
     } else if (chemin === "/latin1-entete") {
       res.writeHead(200, { "Content-Type": "text/html; charset=iso-8859-1" }).end(Buffer.from("<title>Université</title>", "latin1"));
     } else if (chemin === "/latin1-meta") {
@@ -39,6 +42,16 @@ beforeAll(async () => {
 afterAll(() => new Promise<void>((ok) => serveur.close(() => ok())));
 
 describe("lireSansDanger", () => {
+  it("échoue sans attendre quand la connexion est coupée pendant la lecture", async () => {
+    const debut = Date.now();
+    const lecture = await Promise.race([
+      lireSansDanger(url("/coupee"), { ...options(), delaiMs: 1000 }),
+      new Promise((ok) => setTimeout(() => ok("bloquée"), 3000)),
+    ]);
+    expect(lecture).toEqual({ ok: false, raison: "connexion" });
+    expect(Date.now() - debut).toBeLessThan(1500);
+  });
+
   it("refuse une adresse interne qui n'est pas un hôte de test", async () => {
     expect(await lireSansDanger(url("/page"), { delaiMs: 2000, tailleMax: 2_000_000 })).toEqual({ ok: false, raison: "interdite" });
   });

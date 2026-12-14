@@ -33,6 +33,15 @@ const LIENS_MAX = 20;
 
 /** Adresse → essai permis → lecture de l'accueil → extraction → liens vérifiés → constats. */
 export async function diagnostiquer(saisie: string, dep: Dependances): Promise<ResultatDiagnostic> {
+  try {
+    return await analyser(saisie, dep);
+  } catch {
+    // Une page inattendue ne doit jamais afficher une erreur brute au visiteur.
+    return { statut: "erreur", message: "serveur" };
+  }
+}
+
+async function analyser(saisie: string, dep: Dependances): Promise<ResultatDiagnostic> {
   const adresse = normaliserAdresse(saisie, dep.hotesAutorises);
   if (!adresse.ok) return { statut: "erreur", message: "adresse_invalide", champ: "adresse", detail: adresse.erreur };
 
