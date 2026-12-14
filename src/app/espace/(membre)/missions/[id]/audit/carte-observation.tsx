@@ -11,7 +11,20 @@ import { SuppressionConfirmee } from "./commun";
 import { FormulaireObservation } from "./formulaire-observation";
 
 /** Une observation : date, nature (en toutes lettres), support, constat, captures ; modification et suppression si la mission est ouverte. */
-export function CarteObservation({ missionId, observation, captures, ouvert }: { missionId: string; observation: ObservationListee; captures: CaptureAffichee[]; ouvert: boolean }) {
+export function CarteObservation({
+  missionId,
+  observation,
+  captures,
+  criteres,
+  ouvert,
+}: {
+  missionId: string;
+  observation: ObservationListee;
+  captures: CaptureAffichee[];
+  /** Critères du niveau proposés pour reclasser l'observation. */
+  criteres: { id: string; libelle: string }[];
+  ouvert: boolean;
+}) {
   const t = useTranslations("espace.audit");
   const [edition, setEdition] = useState(false);
   const [annonce, setAnnonce] = useState("");
@@ -39,6 +52,7 @@ export function CarteObservation({ missionId, observation, captures, ouvert }: {
             critereId={observation.critere_id}
             observation={observation}
             prefixe={`modif-${observation.id}-`}
+            criteres={criteres}
             onFini={fermer}
             onAnnuler={() => fermer()}
           />

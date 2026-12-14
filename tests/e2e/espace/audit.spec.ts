@@ -53,11 +53,26 @@ test("audit : observation, capture, modification, suppression, mission close", a
   await expect(carte.getByRole("alert")).toHaveText("Seules les images PNG ou JPEG sont acceptées.");
   await expect(carte.getByRole("img")).toHaveCount(1);
 
+  // Une capture trop lourde, même après réduction, est refusée avec un message clair (pas d'écran d'erreur).
+  await carte.getByLabel("Fichier (PNG ou JPEG)").setInputFiles({ name: "lourde.png", mimeType: "image/png", buffer: Buffer.alloc(5 * 1024 * 1024, 1) });
+  await carte.getByRole("button", { name: "Joindre la capture" }).click();
+  await expect(carte.getByRole("alert")).toHaveText("La capture dépasse 4 Mo.");
+  await expect(carte.getByRole("img")).toHaveCount(1);
+
   // Modification du constat.
   await carte.getByRole("button", { name: "Modifier" }).click();
   await carte.getByLabel("Constat").fill("Trois publications en novembre ; la dernière date du 28.");
   await carte.getByRole("button", { name: "Enregistrer l’observation" }).click();
   await expect(carte).toContainText("Trois publications en novembre ; la dernière date du 28.");
+
+  // Reclassement sous un autre critère du même niveau, captures comprises.
+  await carte.getByRole("button", { name: "Modifier" }).click();
+  await carte.getByLabel("Critère").selectOption({ label: "Fraîcheur" });
+  await carte.getByRole("button", { name: "Enregistrer l’observation" }).click();
+  const fraicheur = page.getByRole("region", { name: "Fraîcheur" });
+  await expect(fraicheur.getByRole("article")).toContainText("la dernière date du 28.");
+  await expect(fraicheur.getByRole("img", { name: "Page Facebook, 3 décembre" })).toBeVisible();
+  await expect(rythme.getByRole("article")).toHaveCount(0);
 
   // Le journal de la mission le dit, sans le contenu.
   await page.getByRole("navigation", { name: "Sections de la mission" }).getByRole("link", { name: "Suivi" }).click();

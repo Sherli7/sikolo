@@ -1,13 +1,13 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { ResumeErreurs } from "@/components/espace/formulaire";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ajouterCapture, supprimerCapture } from "@/lib/audit/actions";
-import { aujourdhuiADouala, CAPTURES_MAX } from "@/lib/audit/constantes";
+import { aujourdhuiADouala, CAPTURES_MAX, TAILLE_MAX_CAPTURE } from "@/lib/audit/constantes";
 import { reduireImage } from "@/lib/audit/reduire-image";
 import { ETAT_REPOS } from "@/lib/espace/etat";
 import { formaterDate } from "@/lib/espace/format";
@@ -19,6 +19,9 @@ export type CaptureAffichee = { id: string; url: string | null; legende: string;
 export function Captures({ observationId, observeLe, pieces, ouvert }: { observationId: string; observeLe: string; pieces: CaptureAffichee[]; ouvert: boolean }) {
   const t = useTranslations("espace.audit.captures");
   const erreurs = useTranslations("espace.erreurs.capture");
+  const refus = useTranslations("espace.refus");
+  // Refus décidé dans le navigateur : un fichier trop lourd n'est jamais envoyé (au-delà de 4,5 Mo, la requête échouerait).
+  const [refusLocal, setRefusLocal] = useState("");
   const messages = useTranslations("espace.audit.messages");
   const [etat, envoyer, enCours] = useActionState(ajouterCapture, ETAT_REPOS);
   const formulaire = useRef<HTMLFormElement>(null);
@@ -32,7 +35,15 @@ export function Captures({ observationId, observeLe, pieces, ouvert }: { observa
     evenement.preventDefault();
     const donnees = new FormData(evenement.currentTarget);
     const fichier = donnees.get("fichier");
-    if (fichier instanceof File && fichier.size > 0) donnees.set("fichier", await reduireImage(fichier));
+    setRefusLocal("");
+    if (fichier instanceof File && fichier.size > 0) {
+      const reduit = await reduireImage(fichier);
+      if (reduit.size > TAILLE_MAX_CAPTURE) {
+        setRefusLocal(refus("taille"));
+        return;
+      }
+      donnees.set("fichier", reduit);
+    }
     startTransition(() => envoyer(donnees));
   }
 
@@ -119,7 +130,13 @@ export function Captures({ observationId, observeLe, pieces, ouvert }: { observa
                 {enCours ? t("envoi") : t("joindre")}
               </Button>
             </div>
-            <Retour etat={etat} succes={messages("capture_ajoutee")} />
+            {refusLocal ? (
+              <p role="alert" className="text-sm text-destructive">
+                {refusLocal}
+              </p>
+            ) : (
+              <Retour etat={etat} succes={messages("capture_ajoutee")} />
+            )}
           </form>
         ))}
     </div>

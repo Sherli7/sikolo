@@ -50,11 +50,15 @@ export default async function AuditMission({ params }: { params: Promise<{ id: s
   const ouvert = mission.etat === "en_cours";
   const groupes = regrouperParNiveau((criteres ?? []) as Critere[], observations);
 
+  // Reclassement : les critères actifs du niveau, plus le critère actuel s'il a été retiré de la grille.
+  const criteresDe = (o: ObservationListee) =>
+    ((criteres ?? []) as Critere[]).filter((c) => c.niveau === o.niveau && (c.actif || c.id === o.critere_id)).map((c) => ({ id: c.id, libelle: c.libelle }));
+
   const cartes = (liste: ObservationListee[]) =>
     liste.length > 0 && (
       <div className="mt-3 flex flex-col gap-3">
         {liste.map((o) => (
-          <CarteObservation key={o.id} missionId={id} observation={o} captures={captures(o)} ouvert={ouvert} />
+          <CarteObservation key={o.id} missionId={id} observation={o} captures={captures(o)} criteres={criteresDe(o)} ouvert={ouvert} />
         ))}
       </div>
     );

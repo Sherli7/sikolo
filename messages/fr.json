@@ -1078,7 +1078,8 @@
         "observe_le": "Date de l’observation",
         "support": "Support",
         "supportAide": "Choisissez dans la liste ou saisissez un autre support.",
-        "constat": "Constat"
+        "constat": "Constat",
+        "critere": "Critère"
       },
       "enregistrer": "Enregistrer l’observation",
       "observeeLe": "Observée le {date}",

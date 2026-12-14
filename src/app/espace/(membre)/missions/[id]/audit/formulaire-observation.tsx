@@ -21,13 +21,15 @@ type Props = {
   /** Présente : modification de cette observation ; absente : création. */
   observation?: ObservationListee;
   prefixe: string;
+  /** En modification : les critères du niveau entre lesquels l'observation peut être reclassée. */
+  criteres?: { id: string; libelle: string }[];
   /** Appelée après un enregistrement réussi, avec la clé du message de succès. */
   onFini: (message: string) => void;
   onAnnuler: () => void;
 };
 
 /** Saisie d'une observation : date, nature, support, constat. Le niveau et le critère viennent de l'endroit de la grille. */
-export function FormulaireObservation({ missionId, niveau, critereId, observation, prefixe, onFini, onAnnuler }: Props) {
+export function FormulaireObservation({ missionId, niveau, critereId, observation, prefixe, criteres, onFini, onAnnuler }: Props) {
   const t = useTranslations("espace.audit");
   const erreurs = useTranslations("espace.erreurs.observation");
   const [etat, envoyer, enCours] = useActionState(observation ? modifierObservation : creerObservation, ETAT_REPOS);
@@ -55,7 +57,23 @@ export function FormulaireObservation({ missionId, niveau, critereId, observatio
     <form ref={formulaire} action={envoyer} noValidate className="flex flex-col gap-4 rounded-lg border border-border bg-creme p-4">
       {observation ? <input type="hidden" name="id" value={observation.id} /> : <input type="hidden" name="mission_id" value={missionId} />}
       <input type="hidden" name="niveau" value={niveau} />
-      <input type="hidden" name="critere_id" value={critereId ?? ""} />
+      {observation && criteres ? (
+        <div>
+          <Label htmlFor={`${prefixe}champ-critere_id`} className="text-base">
+            {t("champs.critere")}
+          </Label>
+          <select id={`${prefixe}champ-critere_id`} name="critere_id" defaultValue={etat.valeurs?.critere_id ?? critereId ?? ""} className="mt-2 block h-11 w-full max-w-full rounded-lg border border-input bg-white px-2 text-base">
+            {criteres.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.libelle}
+              </option>
+            ))}
+            <option value="">{t("horsGrille")}</option>
+          </select>
+        </div>
+      ) : (
+        <input type="hidden" name="critere_id" value={critereId ?? ""} />
+      )}
       <ResumeErreurs etat={etat} formulaire="observation" ordre={ORDRE} prefixe={prefixe} />
 
       <ChampTexte nom="observe_le" type="date" libelle={t("champs.observe_le")} etat={etat} formulaire="observation" prefixe={prefixe} defaultValue={v.observe_le} max={aujourdhuiADouala(new Date())} />
