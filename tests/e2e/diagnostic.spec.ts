@@ -34,6 +34,14 @@ test("une analyse affiche les constats et mène à une demande de diagnostic pr�
   await expect(tableau).toContainText("mesuré depuis l’Europe");
   await expect(tableau.getByRole("row").filter({ hasText: "Sécurité de la connexion" })).toContainText("Limite");
   await expect(page.getByRole("heading", { name: "Ce que ce diagnostic ne regarde pas" })).toBeVisible();
+
+  const plan = page.getByRole("region", { name: "Comment un site institutionnel devrait se présenter" });
+  for (const question of ["Où suis-je ?", "Que peut m’offrir ce site ?", "Qu’y a-t-il de neuf ?", "Quels chemins puis-je emprunter ?", "Ouverture et services"]) {
+    await expect(plan.getByRole("heading", { level: 3, name: question })).toBeVisible();
+  }
+  await expect(plan.getByRole("listitem").filter({ hasText: "Plan du site" })).toContainText("Non relevé");
+  await expect(plan.getByRole("listitem").filter({ hasText: "Réseaux sociaux" })).toContainText("À améliorer");
+  await expect(plan.getByRole("listitem").filter({ hasText: "Présentation de l’institution" })).toContainText("Présent");
   await verifierAccessibilite(page);
 
   await page.getByRole("link", { name: "Demander un diagnostic" }).last().click();

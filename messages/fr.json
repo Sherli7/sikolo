@@ -1173,6 +1173,53 @@
         "texte": "Le diagnostic initial de l’agence regarde aussi ce qu’une machine ne voit pas, pour décider si une mission complète est utile et sur quel périmètre.",
         "bouton": "Demander un diagnostic"
       }
+    },
+    "projection": {
+      "titre": "Comment un site institutionnel devrait se présenter",
+      "intro": "Un visiteur qui arrive sur une page d’accueil se demande où il est, ce que le site peut lui offrir, ce qu’il y a de neuf et quels chemins il peut emprunter. Voici ce qu’une page d’accueil institutionnelle devrait lui montrer, et ce que nous avons repéré sur la vôtre.",
+      "regle": "« Non relevé » ne veut pas dire absent : nous n’avons lu que la page d’accueil, et un élément peut se trouver ailleurs sur le site.",
+      "javascript": "Le contenu de cette page est chargé par JavaScript : nous n’avons pas pu le lire, si bien que la plupart des éléments restent non relevés.",
+      "marquages": {
+        "present": "Présent",
+        "a_ameliorer": "À améliorer",
+        "non_releve": "Non relevé"
+      },
+      "zones": {
+        "ou_suis_je": "Où suis-je ?",
+        "offre": "Que peut m’offrir ce site ?",
+        "nouveautes": "Qu’y a-t-il de neuf ?",
+        "chemins": "Quels chemins puis-je emprunter ?",
+        "ouverture": "Ouverture et services"
+      },
+      "elements": {
+        "nom": "Nom de l’institution dans le titre",
+        "logo": "Logo ou emblème",
+        "langues": "Langue déclarée et version anglaise",
+        "presentation": "Présentation de l’institution",
+        "composantes": "Composantes : facultés, écoles, instituts",
+        "formations": "Formations",
+        "actualites": "Actualités",
+        "date_recente": "Actualité de moins de trois mois",
+        "menu": "Menu de navigation",
+        "recherche": "Recherche dans le site",
+        "plan_du_site": "Plan du site",
+        "contact_acces": "Contact et plan d’accès",
+        "international": "Accueil international",
+        "debouches": "Débouchés et orientation",
+        "vie_etudiante": "Vie étudiante",
+        "inscription": "Inscription en ligne",
+        "bibliotheque": "Bibliothèque en ligne",
+        "reseaux": "Réseaux sociaux"
+      },
+      "precisions": {
+        "date_recente": "Date la plus récente repérée : {date}"
+      },
+      "decompte": "Repérage sur la page d’accueil",
+      "compte": {
+        "present": "{n, plural, one {# élément présent} other {# éléments présents}}",
+        "a_ameliorer": "{n, plural, one {# élément à améliorer} other {# éléments à améliorer}}",
+        "non_releve": "{n, plural, one {# élément non relevé} other {# éléments non relevés}}"
+      }
     }
   }
 }
