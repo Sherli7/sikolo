@@ -3,6 +3,7 @@ import { Introuvable } from "@/components/espace/introuvable";
 import { getTranslations } from "next-intl/server";
 import { Journal } from "@/components/espace/journal";
 import { Notes } from "@/components/espace/notes";
+import { OngletsMission } from "@/components/espace/onglets-mission";
 import { SelecteurEtape } from "@/components/espace/selecteur-etape";
 import { LOCALE } from "@/i18n/request";
 import { estUuid, formaterDate } from "@/lib/espace/format";
@@ -71,6 +72,7 @@ export default async function FicheMission({
         </Link>
       </p>
       <h1 className="mt-4 font-titre text-3xl font-semibold break-words">{m.titre}</h1>
+      <OngletsMission id={m.id} actif="suivi" />
       {(await searchParams).deja_convertie === "1" && (
         <p role="alert" className="mt-4 rounded-lg border-2 border-destructive bg-white p-4">
           {t("refus.deja_convertie")} {t("conversion.dejaConvertieSuite")}

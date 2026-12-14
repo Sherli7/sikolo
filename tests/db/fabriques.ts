@@ -1,4 +1,5 @@
 import { avecPostgresLocal, DEMANDE_VALIDE } from "./client";
+import { clientService } from "./comptes";
 
 export const PREFIXE_DEMANDE = "test-demande-";
 export const PREFIXE_INSTITUTION = "Test Institut";
@@ -33,6 +34,17 @@ export async function supprimerDonneesDeTest(): Promise<void> {
     const motifInstitution = `${PREFIXE_INSTITUTION}%`;
     const existe = async (table: string) => (await pg.query("select to_regclass($1) is not null as ok", [`public.${table}`])).rows[0].ok as boolean;
     if (await existe("missions")) {
+      // Fichiers des missions de test dans le bucket privé (suppression par l'API Storage, seule autorisée).
+      const fichiers = await pg.query(
+        `select o.name from storage.objects o
+          where o.bucket_id = 'audit' and split_part(o.name, '/', 2) in (
+            select m.id::text from public.missions m
+            where m.demande_id in (select id from public.demandes where email like $1)
+               or m.institution_id in (select id from public.institutions where nom like $2))`,
+        [motifDemande, motifInstitution],
+      );
+      const chemins = fichiers.rows.map((r) => r.name as string);
+      for (let i = 0; i < chemins.length; i += 100) await clientService().storage.from("audit").remove(chemins.slice(i, i + 100));
       await pg.query("alter table public.demandes disable trigger user");
       try {
         await pg.query("update public.demandes set mission_id = null, institution_id = null where email like $1", [motifDemande]);
@@ -47,5 +59,19 @@ export async function supprimerDonneesDeTest(): Promise<void> {
       await pg.query("delete from public.institutions where nom like $1", [motifInstitution]);
     }
     await pg.query("delete from public.demandes where email like $1", [motifDemande]);
+  });
+}
+
+/** Crée une institution de test et une mission attribuée à un consultant (connexion d'administration de la base). */
+export async function creerMissionDeTest(opts: { consultant: string; etat?: "en_cours" | "terminee" }): Promise<{ mission: string; institution: string }> {
+  return avecPostgresLocal(async (pg) => {
+    const nom = `${PREFIXE_INSTITUTION} ${Math.random().toString(36).slice(2, 8)}`;
+    const inst = await pg.query("insert into public.institutions (nom) values ($1) returning id", [nom]);
+    const institution = inst.rows[0].id as string;
+    const m = await pg.query(
+      "insert into public.missions (institution_id, titre, consultant_id, etat, cloturee_le) values ($1, $2, $3, $4, $5) returning id",
+      [institution, "Mission d'audit de test", opts.consultant, opts.etat ?? "en_cours", opts.etat === "terminee" ? new Date().toISOString() : null],
+    );
+    return { mission: m.rows[0].id as string, institution };
   });
 }

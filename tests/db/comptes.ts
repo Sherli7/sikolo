@@ -60,6 +60,7 @@ export async function supprimerMembresDeTest(): Promise<void> {
     const existe = async (table: string) =>
       (await pg.query("select to_regclass($1) is not null as ok", [`public.${table}`])).rows[0].ok as boolean;
     if (await existe("notes_internes")) await pg.query(`delete from public.notes_internes where auteur_id in ${ids}`, [motif]);
+    if (await existe("observations")) await pg.query(`delete from public.observations where auteur_id in ${ids}`, [motif]);
     if (await existe("missions")) {
       await pg.query("alter table public.missions disable trigger user");
       try {

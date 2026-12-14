@@ -46,6 +46,11 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
 
   const phrase = (l: Ligne): string => {
     const a = (cle: string, valeurs?: Record<string, string>) => t(`journal.actions.${cle}`, valeurs);
+    // Audit : l'action et le niveau seulement (jamais le constat ni la légende).
+    if (l.entite === "observation" || l.entite === "capture") {
+      const cle = l.entite === "capture" ? l.action : `${l.action}_observation`;
+      if (t.has(`journal.actions.${cle}`)) return a(cle, { niveau: String(l.details.niveau ?? "—") });
+    }
     switch (l.action) {
       case "changement_statut":
       case "changement_role":
