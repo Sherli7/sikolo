@@ -7,7 +7,7 @@ Branche `phase-3-lot-3`, plan `docs/superpowers/plans/2026-12-14-phase-3-lot-3-p
 | Décision | Pourquoi | Coût si c'est un mauvais choix |
 |---|---|---|
 | À la création, le statut vaut « À faire » et n'est pas proposé ; il se change en modification. | Une action nouvelle n'est pas encore commencée. | Ajouter le champ au formulaire de création. |
-| Une échéance déjà passée est acceptée à la saisie ; l'action apparaît alors « En retard ». | Un plan peut être saisi après coup. | Ajouter une contrôle de date. |
+| Une échéance déjà passée est acceptée à la saisie ; l'action apparaît alors « En retard ». | Un plan peut être saisi après coup. | Ajouter un contrôle de date. |
 | L'ajout se fait depuis l'onglet Plan d'action, avec la recommandation choisie dans une liste ; le lien « Ajouter une action » de chaque carte la présélectionne. | Un seul formulaire d'ajout. | Déplacer le formulaire. |
 
 ## Correction après la relecture finale
