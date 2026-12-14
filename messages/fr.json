@@ -534,6 +534,14 @@
         "effet_attendu": "Choisissez l’effet attendu.",
         "effort": "Choisissez l’effort demandé.",
         "observations": "Une des observations cochées est inconnue."
+      },
+      "action": {
+        "recommandation_id": "Choisissez la recommandation.",
+        "intitule": "Décrivez l’action (2 à 300 caractères).",
+        "responsable": "Indiquez le responsable (2 à 200 caractères).",
+        "echeance": "Indiquez une échéance valide.",
+        "indicateur": "Indiquez l’indicateur (2 à 500 caractères).",
+        "statut": "Choisissez un statut."
       }
     },
     "roles": {
@@ -754,7 +762,10 @@
         "suppression_capture": "Capture retirée (niveau {niveau})",
         "creation_recommandation": "Recommandation ajoutée",
         "modification_recommandation": "Recommandation modifiée",
-        "suppression_recommandation": "Recommandation supprimée"
+        "suppression_recommandation": "Recommandation supprimée",
+        "creation_action": "Action ajoutée au plan",
+        "modification_action": "Action du plan modifiée",
+        "suppression_action": "Action retirée du plan"
       },
       "champs": {
         "nom": "nom",
@@ -966,7 +977,8 @@
         "navigation": "Sections de la mission",
         "suivi": "Suivi",
         "audit": "Audit",
-        "recommandations": "Recommandations"
+        "recommandations": "Recommandations",
+        "planAction": "Plan d’action"
       }
     },
     "conversion": {
@@ -1163,11 +1175,59 @@
       "annuler": "Annuler",
       "supprimer": "Supprimer la recommandation",
       "confirmer": "Confirmer la suppression",
-      "avertissement": "La recommandation et ses liens seront supprimés définitivement.",
+      "avertissement": "La recommandation, ses liens et ses actions seront supprimés définitivement.",
       "messages": {
         "ajoutee": "Recommandation ajoutée.",
         "enregistree": "Recommandation enregistrée.",
         "supprimee": "Recommandation supprimée."
+      },
+      "actionsPrevues": "Actions prévues : {nombre}",
+      "ajouterAction": "Ajouter une action"
+    },
+    "planAction": {
+      "intro": "Chaque action précise qui la conduit, pour quand, et à quoi on verra qu’elle est réalisée. Le tableau suit l’ordre des recommandations, puis les échéances.",
+      "sansRecommandation": "Ajoutez d’abord une recommandation dans l’onglet Recommandations.",
+      "aucune": "Aucune action pour l’instant.",
+      "nouvelle": "Nouvelle action",
+      "tableau": "Plan d’action",
+      "colonnes": {
+        "recommandation": "Recommandation",
+        "action": "Action",
+        "responsable": "Responsable",
+        "echeance": "Échéance",
+        "indicateur": "Indicateur",
+        "statut": "Statut",
+        "gestes": "Gestes"
+      },
+      "champs": {
+        "recommandation_id": "Recommandation",
+        "intitule": "Action",
+        "responsable": "Responsable",
+        "responsableAide": "Une personne ou une fonction de l’institution.",
+        "echeance": "Échéance",
+        "indicateur": "Indicateur",
+        "indicateurAide": "Ce qui permettra de constater que l’action est réalisée.",
+        "statut": "Statut"
+      },
+      "statuts": {
+        "a_faire": "À faire",
+        "en_cours": "En cours",
+        "faite": "Faite",
+        "abandonnee": "Abandonnée"
+      },
+      "enRetard": "En retard",
+      "ajouter": "Ajouter l’action",
+      "enregistrer": "Enregistrer l’action",
+      "modifier": "Modifier",
+      "edition": "Modifier l’action « {intitule} »",
+      "annuler": "Annuler",
+      "supprimer": "Supprimer l’action",
+      "confirmer": "Confirmer la suppression",
+      "avertissement": "L’action sera supprimée définitivement.",
+      "messages": {
+        "ajoutee": "Action ajoutée au plan.",
+        "enregistree": "Action enregistrée.",
+        "supprimee": "Action retirée du plan."
       }
     }
   },

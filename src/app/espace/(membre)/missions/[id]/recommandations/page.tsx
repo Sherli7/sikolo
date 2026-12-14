@@ -10,7 +10,7 @@ import { clientServeur } from "@/lib/supabase/serveur";
 import { CarteRecommandation } from "./carte-recommandation";
 import { AjoutRecommandation, type ObservationACocher } from "./formulaire-recommandation";
 
-type Ligne = Omit<RecommandationListee, "observations"> & { recommandation_observations: { observations: ObservationACocher | null }[] };
+type Ligne = Omit<RecommandationListee, "observations"> & { recommandation_observations: { observations: ObservationACocher | null }[]; actions: { id: string }[] };
 
 const parNiveauPuisDate = (x: ObservationACocher, y: ObservationACocher) => x.niveau - y.niveau || y.observe_le.localeCompare(x.observe_le);
 
@@ -26,12 +26,14 @@ export default async function RecommandationsMission({ params }: { params: Promi
   const [{ data: lignes }, { data: obs }] = await Promise.all([
     supabase
       .from("recommandations")
-      .select("id, intitule, description, effet_attendu, effort, depend_direction, created_at, recommandation_observations(observations(id, niveau, observe_le, nature, constat))")
+      .select("id, intitule, description, effet_attendu, effort, depend_direction, created_at, recommandation_observations(observations(id, niveau, observe_le, nature, constat)), actions(id)")
       .eq("mission_id", id),
     supabase.from("observations").select("id, niveau, observe_le, nature, constat").eq("mission_id", id),
   ]);
 
-  const recommandations: RecommandationListee[] = ((lignes ?? []) as unknown as Ligne[]).map(({ recommandation_observations, ...r }) => ({
+  const lues = (lignes ?? []) as unknown as Ligne[];
+  const nbActions = new Map(lues.map((l) => [l.id, l.actions.length]));
+  const recommandations: RecommandationListee[] = lues.map(({ recommandation_observations, ...r }) => ({
     ...r,
     observations: recommandation_observations
       .map((l) => l.observations)
@@ -52,7 +54,7 @@ export default async function RecommandationsMission({ params }: { params: Promi
       {liste.length === 0 ? (
         <p>{t("recommandations.groupeVide")}</p>
       ) : (
-        liste.map((r) => <CarteRecommandation key={r.id} missionId={id} recommandation={r} observations={observations} ouvert={ouvert} />)
+        liste.map((r) => <CarteRecommandation key={r.id} missionId={id} recommandation={r} nbActions={nbActions.get(r.id) ?? 0} observations={observations} ouvert={ouvert} />)
       )}
     </section>
   );
