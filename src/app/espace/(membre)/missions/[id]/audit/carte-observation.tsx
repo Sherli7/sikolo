@@ -7,7 +7,7 @@ import { supprimerObservation } from "@/lib/audit/actions";
 import type { ObservationListee } from "@/lib/audit/grille";
 import { formaterDate } from "@/lib/espace/format";
 import { Captures, type CaptureAffichee } from "./captures";
-import { SuppressionConfirmee } from "./commun";
+import { SuppressionConfirmee } from "@/components/espace/audit-commun";
 import { FormulaireObservation } from "./formulaire-observation";
 
 /** Une observation : date, nature (en toutes lettres), support, constat, captures ; modification et suppression si la mission est ouverte. */

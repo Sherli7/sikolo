@@ -96,3 +96,5 @@ Les textes de `espace.audit.*` sont des **textes d'interface rédigés par nous 
 | Critères `n2_*` (8) | § 2.4, niveau 2 (observation datée, relevé des publications, prisme d'identité) ; tableau 1 pour la fraîcheur, les langues, le mobile |
 | Critères `n3_*` (6) | § 2.4, niveau 3 (ce que savent, utilisent et attendent les publics ; commentaires) ; « Canaux parallèles » ajouté, à valider |
 | `espace.audit.natures.*`, `espace.audit.natureAide` | § 2.4 : la règle qui sépare le fait observé, la déclaration, la prescription et la perception |
+| `espace.recommandations.groupes.*`, `espace.recommandations.champs.depend_direction` | § 2.4, la restitution : « les actions peu coûteuses que le service conduit seul passent avant celles qui supposent un arbitrage de la direction ». Libellés à valider |
+| `espace.recommandations.champs.effet_attendu`, `effort`, `intensites.*` | § 2.4 : classement « selon l'effet attendu, l'effort demandé et la part qui dépend d'une décision de l'organisation » ; trois degrés (faible, moyen, fort) ajoutés |

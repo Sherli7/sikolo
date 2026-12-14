@@ -72,6 +72,7 @@ test("chaque page de l'espace, en administration puis en consultant", async ({ b
     "/espace/missions/nouvelle",
     `/espace/missions/${mission}`,
     `/espace/missions/${mission}/audit`,
+    `/espace/missions/${mission}/recommandations`,
     "/espace/utilisateurs",
     "/espace/parametres",
     "/espace/mon-compte",
@@ -91,9 +92,11 @@ test("chaque page de l'espace, en administration puis en consultant", async ({ b
     "/espace/missions",
     `/espace/missions/${mission}`,
     `/espace/missions/${mission}/audit`,
+    `/espace/missions/${mission}/recommandations`,
     "/espace/mon-compte",
     `/espace/missions/${INEXISTANTE}`,
     `/espace/missions/${INEXISTANTE}/audit`,
+    `/espace/missions/${INEXISTANTE}/recommandations`,
   ]) {
     await parcourir(pageConsultant, chemin);
   }

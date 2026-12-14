@@ -51,6 +51,7 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
       const cle = l.entite === "capture" ? l.action : `${l.action}_observation`;
       if (t.has(`journal.actions.${cle}`)) return a(cle, { niveau: String(l.details.niveau ?? "—") });
     }
+    if (l.entite === "recommandation" && t.has(`journal.actions.${l.action}_recommandation`)) return a(`${l.action}_recommandation`);
     switch (l.action) {
       case "changement_statut":
       case "changement_role":
