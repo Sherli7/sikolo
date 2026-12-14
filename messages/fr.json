@@ -527,6 +527,13 @@
         "fichier": "Choisissez une image PNG ou JPEG.",
         "legende": "La légende fait 300 caractères au plus.",
         "capture_le": "Indiquez une date qui n’est pas dans le futur."
+      },
+      "recommandation": {
+        "intitule": "Indiquez un intitulé (2 à 200 caractères).",
+        "description": "La description fait 4 000 caractères au plus.",
+        "effet_attendu": "Choisissez l’effet attendu.",
+        "effort": "Choisissez l’effort demandé.",
+        "observations": "Une des observations cochées est inconnue."
       }
     },
     "roles": {
@@ -609,7 +616,9 @@
       "trop_de_captures": "Dix captures au plus par observation.",
       "date_future": "La date ne peut pas être dans le futur.",
       "taille": "La capture dépasse 4 Mo.",
-      "format": "Seules les images PNG ou JPEG sont acceptées."
+      "format": "Seules les images PNG ou JPEG sont acceptées.",
+      "mission_differente": "Cette observation appartient à une autre mission.",
+      "observation_introuvable": "Une des observations cochées a été supprimée entre-temps. Rechargez la page."
     },
     "introuvable": {
       "titre": "Introuvable",
@@ -742,7 +751,10 @@
         "modification_observation": "Observation modifiée (niveau {niveau})",
         "suppression_observation": "Observation supprimée (niveau {niveau})",
         "ajout_capture": "Capture jointe (niveau {niveau})",
-        "suppression_capture": "Capture retirée (niveau {niveau})"
+        "suppression_capture": "Capture retirée (niveau {niveau})",
+        "creation_recommandation": "Recommandation ajoutée",
+        "modification_recommandation": "Recommandation modifiée",
+        "suppression_recommandation": "Recommandation supprimée"
       },
       "champs": {
         "nom": "nom",
@@ -953,7 +965,8 @@
       "onglets": {
         "navigation": "Sections de la mission",
         "suivi": "Suivi",
-        "audit": "Audit"
+        "audit": "Audit",
+        "recommandations": "Recommandations"
       }
     },
     "conversion": {
@@ -1106,6 +1119,55 @@
         "retirer": "Retirer la capture",
         "confirmerRetrait": "Confirmer le retrait",
         "maximum": "Dix captures au plus par observation : retirez-en une pour en joindre une autre."
+      }
+    },
+    "recommandations": {
+      "intro": "Les recommandations sont classées automatiquement : d’abord ce que le service peut conduire seul, puis ce qui demande une décision de la direction. Dans chaque groupe, l’effet le plus fort passe en premier, puis l’effort le plus faible.",
+      "groupes": {
+        "seul": "Actions que le service peut conduire seul",
+        "direction": "Actions qui demandent une décision de la direction"
+      },
+      "groupeVide": "Aucune recommandation dans ce groupe.",
+      "nouvelle": "Nouvelle recommandation",
+      "ajouter": "Ajouter une recommandation",
+      "champs": {
+        "intitule": "Intitulé",
+        "description": "Description",
+        "descriptionAide": "Ce qu’il faut faire, et comment.",
+        "effet_attendu": "Effet attendu",
+        "effort": "Effort demandé",
+        "depend_direction": "Dépend d’une décision de la direction",
+        "dependAide": "Cochez si le service ne peut pas conduire cette action sans un arbitrage de la direction.",
+        "observations": "Observations qui la fondent",
+        "observationsAide": "Cochez les constats sur lesquels repose la recommandation.",
+        "aucuneObservation": "Aucune observation à lier pour l’instant."
+      },
+      "intensites": {
+        "faible": "Faible",
+        "moyen": "Moyen",
+        "fort": "Fort"
+      },
+      "valeurs": {
+        "faible": "faible",
+        "moyen": "moyen",
+        "fort": "fort"
+      },
+      "effet": "Effet attendu : {valeur}",
+      "effort": "Effort demandé : {valeur}",
+      "constatsLies": "Constats liés",
+      "aucunConstat": "Aucun constat lié.",
+      "constat": "Niveau {niveau}, {date}, {nature} : {extrait}",
+      "caseObservation": "{date}, {nature} : {extrait}",
+      "enregistrer": "Enregistrer la recommandation",
+      "modifier": "Modifier",
+      "annuler": "Annuler",
+      "supprimer": "Supprimer la recommandation",
+      "confirmer": "Confirmer la suppression",
+      "avertissement": "La recommandation et ses liens seront supprimés définitivement.",
+      "messages": {
+        "ajoutee": "Recommandation ajoutée.",
+        "enregistree": "Recommandation enregistrée.",
+        "supprimee": "Recommandation supprimée."
       }
     }
   },

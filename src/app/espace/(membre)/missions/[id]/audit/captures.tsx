@@ -11,7 +11,7 @@ import { aujourdhuiADouala, CAPTURES_MAX, TAILLE_MAX_CAPTURE } from "@/lib/audit
 import { reduireImage } from "@/lib/audit/reduire-image";
 import { ETAT_REPOS } from "@/lib/espace/etat";
 import { formaterDate } from "@/lib/espace/format";
-import { Retour, SuppressionConfirmee } from "./commun";
+import { Retour, SuppressionConfirmee } from "@/components/espace/audit-commun";
 
 export type CaptureAffichee = { id: string; url: string | null; legende: string; capture_le: string };
 

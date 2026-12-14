@@ -37,3 +37,11 @@ describe("messages/fr.json", () => {
     }
   });
 });
+
+describe("refus de la base", () => {
+  it("chaque code de refus a son message dans espace.refus", async () => {
+    const { CODES_REFUS } = await import("@/lib/espace/erreurs");
+    const refus = fr.espace.refus as Record<string, string>;
+    expect(CODES_REFUS.filter((c) => !refus[c])).toEqual([]);
+  });
+});

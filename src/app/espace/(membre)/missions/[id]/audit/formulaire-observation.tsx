@@ -10,7 +10,7 @@ import { creerObservation, modifierObservation } from "@/lib/audit/actions";
 import { aujourdhuiADouala, NATURES, SUPPORTS_SUGGERES, type Niveau } from "@/lib/audit/constantes";
 import type { ObservationListee } from "@/lib/audit/grille";
 import { ETAT_REPOS } from "@/lib/espace/etat";
-import { Retour } from "./commun";
+import { Retour } from "@/components/espace/audit-commun";
 
 const ORDRE = ["observe_le", "nature", "support", "constat"];
 
