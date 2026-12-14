@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { AppelDiagnostic } from "@/components/site/appel-diagnostic";
 import { CerclesNiveaux } from "@/components/site/cercles-niveaux";
@@ -59,6 +60,11 @@ export default async function PageMethode() {
             {t("sourcesTitre")}
           </h2>
           <p className="mt-4 max-w-[62ch] leading-relaxed">{t("sources")}</p>
+          <p className="mt-6">
+            <Link href="/diagnostic-express" className="font-semibold text-bleu-fonce underline">
+              {t("diagnosticExpress")}
+            </Link>
+          </p>
         </section>
 
         <section aria-labelledby="titre-temps">

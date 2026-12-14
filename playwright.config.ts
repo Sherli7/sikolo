@@ -24,13 +24,21 @@ export default defineConfig({
     // Change des réglages partagés du site public (tarifs, coordonnées) : seul, après les autres.
     { name: "parametres", use: { ...devices["Desktop Chrome"] }, testMatch: /parametres\.spec\.ts/, dependencies: ["chromium"] },
   ],
-  webServer: {
-    // Teste le build de production, comme en ligne.
-    command: `npm run build && npx next start -p ${PORT}`,
-    url: `http://localhost:${PORT}`,
-    timeout: 240_000,
-    reuseExistingServer: false,
-    // Les liens des e-mails (invitation, mot de passe) doivent pointer vers ce serveur de test.
-    env: { NEXT_PUBLIC_SITE_URL: `http://localhost:${PORT}` },
-  },
+  webServer: [
+    {
+      // Teste le build de production, comme en ligne.
+      command: `npm run build && npx next start -p ${PORT}`,
+      url: `http://localhost:${PORT}`,
+      timeout: 240_000,
+      reuseExistingServer: false,
+      env: {
+        // Les liens des e-mails (invitation, mot de passe) doivent pointer vers ce serveur de test.
+        NEXT_PUBLIC_SITE_URL: `http://localhost:${PORT}`,
+        // Diagnostic express : seul le faux site local échappe au refus des adresses internes, et seulement ici.
+        DIAGNOSTIC_HOTES_TEST: "127.0.0.1:3201",
+        SIKOLO_E2E: "1",
+      },
+    },
+    { command: "node tests/e2e/faux-site/serveur.mjs", url: "http://127.0.0.1:3201", reuseExistingServer: false },
+  ],
 });

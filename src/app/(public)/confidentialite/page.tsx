@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("titre"), description: t("description"), robots: { index: false } };
 }
 
-const SECTIONS = ["donnees", "finalite", "conservation", "hebergement"] as const;
+const SECTIONS = ["donnees", "diagnostic", "finalite", "conservation", "hebergement"] as const;
 
 export default async function PageConfidentialite() {
   const t = await getTranslations({ locale: LOCALE, namespace: "legal.confidentialite" });

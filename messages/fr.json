@@ -30,7 +30,8 @@
     "legal": "Informations légales",
     "mentionsLegales": "Mentions légales",
     "confidentialite": "Politique de confidentialité",
-    "nouvelOnglet": "(nouvel onglet)"
+    "nouvelOnglet": "(nouvel onglet)",
+    "diagnosticExpress": "Diagnostic express"
   },
   "verbes": {
     "titre": "La promesse se dit en quatre verbes",
@@ -114,7 +115,8 @@
     "methodeTexte": "Les conditions, ce qui est émis, ce qui est reçu : la mise en regard des trois niveaux dit où se situe la cause de chaque difficulté.",
     "methodeLien": "Découvrir la méthode",
     "appelTitre": "Commencer par un diagnostic",
-    "appelTexte": "Court, le diagnostic initial vérifie l’existant pour décider si une mission complète est utile et sur quel périmètre."
+    "appelTexte": "Court, le diagnostic initial vérifie l’existant pour décider si une mission complète est utile et sur quel périmètre.",
+    "diagnosticExpress": "Faire un diagnostic express"
   },
   "agence": {
     "meta": {
@@ -230,7 +232,8 @@
         "titre": "Plan d’action",
         "texte": "Le plan d’action désigne pour chaque action une personne responsable, une échéance et un indicateur."
       }
-    }
+    },
+    "diagnosticExpress": "Essayer le diagnostic express sur votre site"
   },
   "formules": {
     "meta": {
@@ -312,7 +315,8 @@
       "pole": "Choisissez un pôle dans la liste.",
       "consentement": "Votre accord est nécessaire pour traiter la demande."
     },
-    "autresMoyens": "Nous joindre autrement"
+    "autresMoyens": "Nous joindre autrement",
+    "siteAnalyse": "Site analysé : {adresse}"
   },
   "legal": {
     "aCompleter": "À compléter",
@@ -342,6 +346,8 @@
       "responsable": "Identité et coordonnées du responsable du traitement.",
       "donneesTitre": "Données recueillies",
       "donnees": "Le formulaire « Demander un diagnostic » recueille : le nom de l’institution, vos nom et prénom, votre fonction, votre adresse e-mail, votre numéro de téléphone, la description de votre besoin et, si vous l’indiquez, le pôle concerné.",
+      "diagnosticTitre": "Diagnostic express",
+      "diagnostic": "Le diagnostic express n’enregistre ni l’adresse analysée ni le résultat. Pour limiter les abus, une empreinte chiffrée de votre adresse IP, jamais l’adresse elle-même, est conservée 24 heures puis effacée.",
       "finaliteTitre": "Finalité",
       "finalite": "Ces informations servent uniquement à étudier votre demande et à vous recontacter. Elles ne sont ni vendues ni cédées, et ne sont pas utilisées à des fins de prospection sans votre accord.",
       "conservationTitre": "Durée de conservation",
@@ -1006,6 +1012,214 @@
         "aucun": "Aucun réseau."
       },
       "journalTitre": "Journal de l’administration"
+    }
+  },
+  "diagnostic": {
+    "appreciations": {
+      "appui": "Appui",
+      "limite": "Limite",
+      "a_noter": "À noter",
+      "non_verifie": "Non vérifié"
+    },
+    "aspects": {
+      "connexion": "Sécurité de la connexion",
+      "domaine": "Nom de domaine",
+      "moteurs": "Ce qu’affichent les moteurs de recherche",
+      "langue": "Langue déclarée",
+      "telephone": "Lecture sur téléphone",
+      "images": "Images",
+      "coordonnees": "Coordonnées",
+      "reseaux": "Réseaux sociaux",
+      "liens": "Liens internes",
+      "poids": "Poids de la page",
+      "temps": "Temps de réponse"
+    },
+    "criteres": {
+      "coherence_standards": "Cohérence et standards",
+      "coherence": "Cohérence",
+      "qualite_contenu": "Qualité du contenu",
+      "lisibilite": "Lisibilité",
+      "lisibilite_exploitabilite": "Lisibilité, exploitabilité des contenus",
+      "guidage": "Guidage",
+      "coherence_erreurs": "Cohérence, gestion des erreurs",
+      "gestion_erreurs": "Gestion des erreurs",
+      "fonctionnement_technique": "Fonctionnement technique",
+      "aucun": "Information"
+    },
+    "plateformes": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn",
+      "x": "X (Twitter)",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "whatsapp": "WhatsApp"
+    },
+    "moyens": {
+      "email": "une adresse e-mail",
+      "telephone": "un numéro de téléphone",
+      "page": "un lien vers une page de contact"
+    },
+    "constats": {
+      "connexion": {
+        "https": "Le site s’ouvre en connexion sécurisée (https).",
+        "http": "Le site s’ouvre sans connexion sécurisée (http) : les navigateurs l’affichent comme « non sécurisé »."
+      },
+      "domaine": {
+        "meme": "L’adresse saisie mène au site sans changer de nom de domaine.",
+        "redirige": "L’adresse saisie renvoie vers un autre nom de domaine : {domaine}."
+      },
+      "moteurs": {
+        "complet": "La page a un titre et une description : l’extrait affiché par les moteurs de recherche est maîtrisé.",
+        "sans_titre": "La page n’a pas de titre : les moteurs de recherche et les onglets n’affichent rien de clair.",
+        "titre_generique": "Le titre de la page, « {titre} », ne nomme pas l’institution.",
+        "sans_description": "La page n’a pas de description : les moteurs de recherche choisissent eux-mêmes l’extrait affiché."
+      },
+      "langue": {
+        "declaree": "La langue de la page est déclarée ({langue}).",
+        "absente": "La langue de la page n’est pas déclarée : les lecteurs d’écran risquent de mal la prononcer.",
+        "une_seule": "Aucune autre version linguistique n’est signalée depuis la page d’accueil."
+      },
+      "telephone": {
+        "adapte": "La page est prévue pour s’adapter à la largeur des téléphones.",
+        "non_adapte": "La page n’est pas prévue pour les téléphones : elle s’y affiche en réduction."
+      },
+      "images": {
+        "decrites": "{total, plural, one {La seule image a} other {Les # images ont}} un texte alternatif.",
+        "sans_texte": "{sansTexte, plural, one {# image} other {# images}} sur {total} sans texte alternatif : leur contenu échappe aux lecteurs d’écran et aux moteurs de recherche.",
+        "aucune": "La page d’accueil ne contient pas d’image."
+      },
+      "coordonnees": {
+        "trouvees": "Depuis la page d’accueil, on trouve {moyens}.",
+        "absentes": "La page d’accueil ne donne ni adresse e-mail, ni numéro de téléphone, ni lien vers une page de contact."
+      },
+      "reseaux": {
+        "valides": "Les liens vers {plateformes} répondent.",
+        "vides": "Des icônes de réseaux ne mènent nulle part : {plateformes}.",
+        "casses": "Des liens de réseaux mènent à une page introuvable : {plateformes}.",
+        "refuses": "Les liens vers {plateformes} n’ont pas pu être vérifiés : ces plateformes bloquent souvent les robots. À contrôler à la main.",
+        "aucun": "La page d’accueil ne renvoie vers aucun réseau social."
+      },
+      "liens": {
+        "aucun_casse": "{n, plural, one {Le lien vérifié répond} other {Les # liens vérifiés répondent}}.",
+        "casses": "{n, plural, one {Un lien mène} other {# liens mènent}} à une page introuvable : {adresses}.",
+        "non_verifies": "{n, plural, one {Un lien n’a} other {# liens n’ont}} pas répondu à temps.",
+        "aucun": "La page d’accueil ne contient aucun lien interne à vérifier."
+      },
+      "poids": {
+        "leger": "Le code de la page pèse {ko} Ko : il se charge sans peine, même sur une connexion lente.",
+        "lourd": "Le code de la page pèse {ko} Ko, au-delà de 500 Ko : le chargement est lent sur une connexion mobile."
+      },
+      "temps": {
+        "mesure": "Le serveur a répondu en {ms} ms, mesuré depuis l’Europe : depuis le Cameroun, le temps peut être différent."
+      },
+      "contenu_javascript": "La page affiche son contenu par JavaScript : nous n’avons pas pu le lire. Ce point se vérifie à la main."
+    },
+    "page": {
+      "meta": {
+        "titre": "Diagnostic express de votre site",
+        "description": "Collez l’adresse du site de votre institution : l’outil relève en quelques secondes ce qu’une machine peut constater sur sa page d’accueil."
+      },
+      "titre": "Diagnostic express de votre site",
+      "intro": "Collez l’adresse du site de votre institution : en quelques secondes, l’outil relève ce qu’une machine peut constater sur la page d’accueil. Gratuit et automatique, il ne remplace pas le diagnostic initial conduit par l’agence.",
+      "champ": "Adresse du site",
+      "aide": "Par exemple : www.mon-universite.cm",
+      "bouton": "Analyser le site",
+      "enCours": "Analyse en cours…",
+      "erreurTitre": "L’analyse n’a pas abouti",
+      "erreurs": {
+        "vide": "Saisissez l’adresse du site.",
+        "invalide": "Cette adresse n’est pas valide. Exemple : www.mon-universite.cm",
+        "protocole": "L’adresse doit commencer par http:// ou https://.",
+        "port": "Seules les adresses web habituelles sont acceptées, sans numéro de port.",
+        "identifiants": "L’adresse ne doit contenir ni identifiant ni mot de passe.",
+        "adresse_invalide": "Cette adresse n’est pas valide.",
+        "inaccessible": "Le site n’a pas pu être lu : il n’a pas répondu à temps ou refuse les visites automatiques. Vérifiez l’adresse, ou réessayez plus tard.",
+        "pas_html": "Cette adresse ne mène pas à une page web.",
+        "trop_essais": "Vous avez fait plusieurs analyses en peu de temps. Réessayez dans une heure.",
+        "serveur": "L’analyse n’a pas pu être lancée. Réessayez dans quelques minutes."
+      },
+      "resultat": {
+        "titre": "Résultat pour {site}",
+        "date": "Analysé le {date}",
+        "faitsObserves": "Tous les constats ci-dessous sont des faits observés par la machine sur la page d’accueil. Ni l’adresse analysée ni le résultat ne sont enregistrés.",
+        "decompte": "Décompte des constats",
+        "compte": {
+          "appui": "{n, plural, =0 {Aucun appui} one {# appui} other {# appuis}}",
+          "limite": "{n, plural, =0 {Aucune limite} one {# limite} other {# limites}}",
+          "a_noter": "{n, plural, =0 {Rien à noter} one {# point à noter} other {# points à noter}}",
+          "non_verifie": "{n, plural, =0 {Tout a pu être vérifié} one {# point non vérifié} other {# points non vérifiés}}"
+        },
+        "legende": "Constats sur la page d’accueil",
+        "colonnes": {
+          "aspect": "Aspect",
+          "constat": "Constat",
+          "appreciation": "Appréciation",
+          "critere": "Critère de référence"
+        }
+      },
+      "horsChamp": {
+        "titre": "Ce que ce diagnostic ne regarde pas",
+        "liste": {
+          "editorial": "La qualité éditoriale des textes et des actualités.",
+          "identite": "La cohérence de l’identité visuelle et de la manière de nommer l’institution.",
+          "actualisation": "La fréquence de mise à jour des contenus.",
+          "autresPages": "Les autres pages du site et les comptes de réseaux sociaux eux-mêmes.",
+          "organisation": "L’organisation de la communication : qui décide, avec quels moyens."
+        }
+      },
+      "appel": {
+        "titre": "Aller plus loin",
+        "texte": "Le diagnostic initial de l’agence regarde aussi ce qu’une machine ne voit pas, pour décider si une mission complète est utile et sur quel périmètre.",
+        "bouton": "Demander un diagnostic"
+      }
+    },
+    "projection": {
+      "titre": "Comment un site institutionnel devrait se présenter",
+      "intro": "Un visiteur qui arrive sur une page d’accueil se demande où il est, ce que le site peut lui offrir, ce qu’il y a de neuf et quels chemins il peut emprunter. Voici ce qu’une page d’accueil institutionnelle devrait lui montrer, et ce que nous avons repéré sur la vôtre.",
+      "regle": "« Non relevé » ne veut pas dire absent : nous n’avons lu que la page d’accueil, et un élément peut se trouver ailleurs sur le site.",
+      "javascript": "Le contenu de cette page est chargé par JavaScript : nous n’avons pas pu le lire, si bien que la plupart des éléments restent non relevés.",
+      "marquages": {
+        "present": "Présent",
+        "a_ameliorer": "À améliorer",
+        "non_releve": "Non relevé"
+      },
+      "zones": {
+        "ou_suis_je": "Où suis-je ?",
+        "offre": "Que peut m’offrir ce site ?",
+        "nouveautes": "Qu’y a-t-il de neuf ?",
+        "chemins": "Quels chemins puis-je emprunter ?",
+        "ouverture": "Ouverture et services"
+      },
+      "elements": {
+        "nom": "Nom de l’institution dans le titre",
+        "logo": "Logo ou emblème",
+        "langues": "Langue déclarée et version anglaise",
+        "presentation": "Présentation de l’institution",
+        "composantes": "Composantes : facultés, écoles, instituts",
+        "formations": "Formations",
+        "actualites": "Actualités",
+        "date_recente": "Actualité de moins de trois mois",
+        "menu": "Menu de navigation",
+        "recherche": "Recherche dans le site",
+        "plan_du_site": "Plan du site",
+        "contact_acces": "Contact et plan d’accès",
+        "international": "Accueil international",
+        "debouches": "Débouchés et orientation",
+        "vie_etudiante": "Vie étudiante",
+        "inscription": "Inscription en ligne",
+        "bibliotheque": "Bibliothèque en ligne",
+        "reseaux": "Réseaux sociaux"
+      },
+      "precisions": {
+        "date_recente": "Date la plus récente repérée : {date}"
+      },
+      "decompte": "Repérage sur la page d’accueil",
+      "compte": {
+        "present": "{n, plural, one {# élément présent} other {# éléments présents}}",
+        "a_ameliorer": "{n, plural, one {# élément à améliorer} other {# éléments à améliorer}}",
+        "non_releve": "{n, plural, one {# élément non relevé} other {# éléments non relevés}}"
+      }
     }
   }
 }

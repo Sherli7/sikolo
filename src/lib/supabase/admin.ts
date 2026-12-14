@@ -3,7 +3,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * Client service_role : contourne la RLS. Réservé à la gestion des comptes (invitation, blocage),
- * après vérification que l'appelant est administrateur actif. Jamais exposé au navigateur.
+ * après vérification que l'appelant est administrateur actif, et à la limite d'essais du diagnostic express
+ * (seule fonction appelée : enregistrer_essai_diagnostic). Jamais exposé au navigateur.
  */
 export function clientAdmin(): SupabaseClient {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

@@ -55,3 +55,11 @@ En ligne, avant d'inviter de vraies personnes : brancher un service d'envoi d'e-
 ## Textes
 
 Tous les textes du site sont dans `messages/fr.json`. Ceux qui ne sont pas repris mot pour mot du mémoire sont listés dans [`docs/textes-reformules.md`](docs/textes-reformules.md).
+
+## Diagnostic express
+
+La page publique `/diagnostic-express` lit la page d'accueil d'un site (adresse saisie par le visiteur) et affiche des constats automatiques tirés de la grille d'analyse du site web : appui, limite, à noter ou non vérifié. Pas d'intelligence artificielle, rien d'enregistré sur l'adresse ni le résultat.
+
+- **Sécurité** : seules les adresses publiques sont lues (réseaux internes refusés, redirections revérifiées), avec des limites de temps (15 s), de taille (2 Mo) et de liens vérifiés (20).
+- **Limite d'essais** : 5 analyses par visiteur et par heure, 200 au total. Le visiteur est reconnu par une empreinte (SHA-256) de son adresse IP, salée par `DIAGNOSTIC_SEL` (`.env.local`, valeur longue et aléatoire, serveur uniquement), conservée 24 h.
+- **Tests** : les tests de bout en bout analysent un faux site local (`tests/e2e/faux-site/serveur.mjs`, port 3201). Cette seule exception au refus des adresses internes passe par `DIAGNOSTIC_HOTES_TEST` et `SIKOLO_E2E`, et n'est jamais active sur Vercel.

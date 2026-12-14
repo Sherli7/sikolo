@@ -1,0 +1,86 @@
+import "server-only";
+import { normaliserAdresse, type ErreurAdresse } from "./adresse";
+import { etablirConstats, type Constat } from "./constats";
+import { extraire } from "./extraction";
+import type { Lecture, OptionsLecture } from "./lecture";
+import { empreinteDe } from "./limite";
+import { projeter, type ElementCible } from "./projection";
+import { verifierLiens } from "./verification";
+
+export type ResultatDiagnostic =
+  | { statut: "ok"; adresse: string; analyseLe: string; constats: Constat[]; projection: ElementCible[] }
+  | {
+      statut: "erreur";
+      message: "adresse_invalide" | "inaccessible" | "pas_html" | "trop_essais" | "serveur";
+      champ?: "adresse";
+      detail?: ErreurAdresse;
+    };
+
+export type Dependances = {
+  ip: string;
+  sel: string;
+  hotesAutorises: string[];
+  permis: (empreinte: string) => Promise<boolean | null>;
+  lire: (url: URL, options: OptionsLecture) => Promise<Lecture>;
+  maintenant?: () => Date;
+};
+
+const BUDGET_TOTAL_MS = 15_000;
+const DELAI_ACCUEIL_MS = 8_000;
+const DELAI_LIEN_MS = 3_000;
+const TAILLE_MAX = 2_000_000;
+const LIENS_MAX = 20;
+
+/** Adresse → essai permis → lecture de l'accueil → extraction → liens vérifiés → constats. */
+export async function diagnostiquer(saisie: string, dep: Dependances): Promise<ResultatDiagnostic> {
+  try {
+    return await analyser(saisie, dep);
+  } catch {
+    // Une page inattendue ne doit jamais afficher une erreur brute au visiteur.
+    return { statut: "erreur", message: "serveur" };
+  }
+}
+
+async function analyser(saisie: string, dep: Dependances): Promise<ResultatDiagnostic> {
+  const adresse = normaliserAdresse(saisie, dep.hotesAutorises);
+  if (!adresse.ok) return { statut: "erreur", message: "adresse_invalide", champ: "adresse", detail: adresse.erreur };
+
+  const permis = await dep.permis(empreinteDe(dep.ip, dep.sel));
+  if (permis === false) return { statut: "erreur", message: "trop_essais" };
+  if (permis === null) return { statut: "erreur", message: "serveur" };
+
+  const fin = Date.now() + BUDGET_TOTAL_MS;
+  const accueil = await dep.lire(adresse.url, { delaiMs: DELAI_ACCUEIL_MS, tailleMax: TAILLE_MAX, hotesAutorises: dep.hotesAutorises });
+  if (!accueil.ok || accueil.statut >= 400) return { statut: "erreur", message: "inaccessible" };
+  if (!/text\/html|application\/xhtml\+xml/i.test(accueil.typeContenu)) return { statut: "erreur", message: "pas_html" };
+
+  const extraits = extraire(accueil.corps, accueil.urlFinale);
+  const reseaux = extraits.reseaux.filter((r) => !r.vide).map((r) => r.href);
+  const internes = extraits.liensInternes.map((u) => u.href);
+  const verifies = await verifierLiens(
+    [...reseaux, ...internes],
+    (url, methode) => {
+      const restant = fin - Date.now();
+      if (restant <= 0) return Promise.resolve<Lecture>({ ok: false, raison: "delai" });
+      return dep.lire(url, { delaiMs: Math.min(DELAI_LIEN_MS, restant), tailleMax: TAILLE_MAX, methode, hotesAutorises: dep.hotesAutorises });
+    },
+    { max: LIENS_MAX },
+  );
+  const etatDe = (url: string) => verifies.find((v) => v.url === url) ?? { url, etat: "delai" as const };
+  const maintenant = dep.maintenant?.() ?? new Date();
+  const constats = etablirConstats({
+    urlSaisie: adresse.url,
+    lecture: accueil,
+    extraits,
+    reseaux: reseaux.map(etatDe),
+    internes: internes.map(etatDe),
+  });
+
+  return {
+    statut: "ok",
+    adresse: adresse.url.href,
+    analyseLe: maintenant.toISOString(),
+    constats,
+    projection: projeter({ html: accueil.corps, base: accueil.urlFinale, constats, maintenant }),
+  };
+}

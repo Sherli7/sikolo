@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const PAGES = ["/", "/agence", "/poles", "/methode", "/formules", "/contact", "/mentions-legales", "/confidentialite"];
+const PAGES = ["/", "/agence", "/poles", "/methode", "/formules", "/contact", "/diagnostic-express", "/mentions-legales", "/confidentialite"];
 let baseJoignableEnCache: Promise<boolean> | undefined;
 
 /** Vrai si Supabase est configuré (.env.local) ET répond. */
@@ -138,10 +138,10 @@ test("aucun tarif n'est affiché tant que l'affichage n'est pas activé", async 
   await expect(page.locator("main")).not.toContainText("FCFA");
 });
 
-test("le sitemap liste les six pages publiques et robots.txt protège /espace", async ({ request }) => {
+test("le sitemap liste les sept pages publiques et robots.txt protège /espace", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(6);
-  for (const p of ["/agence", "/poles", "/methode", "/formules", "/contact"]) expect(sitemap).toContain(`${p}</loc>`);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(7);
+  for (const p of ["/agence", "/poles", "/methode", "/formules", "/contact", "/diagnostic-express"]) expect(sitemap).toContain(`${p}</loc>`);
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Disallow: /espace");
   expect(robots).toContain("/sitemap.xml");
