@@ -18,6 +18,9 @@ export const CODES_REFUS = [
   "rapport_incomplet",
   "rapport_fige",
   "deja_disponible",
+  "ia_non_autorisee",
+  // En dernier : « observation_introuvable » doit être reconnu avant lui.
+  "introuvable",
 ] as const;
 
 export type CodeRefus = (typeof CODES_REFUS)[number];

@@ -646,7 +646,13 @@
       "version_concurrente": "Une autre version vient d’être générée en même temps. Rechargez la page puis recommencez.",
       "rapport_incomplet": "Le rapport n’est pas complet : reprenez la liste de vérification.",
       "rapport_fige": "Une version finale ne peut être ni modifiée ni supprimée.",
-      "deja_disponible": "Cette version est déjà disponible pour le client."
+      "deja_disponible": "Cette version est déjà disponible pour le client.",
+      "ia_non_autorisee": "L’IA n’est pas autorisée pour cette mission.",
+      "introuvable": "Cet élément est introuvable ou vous n’y avez pas accès. Rechargez la page.",
+      "ia_vide": "Ajoutez d’abord des constats ou des recommandations.",
+      "ia_refus": "Le service d’IA n’a pas voulu rédiger ce texte. Écrivez-le vous-même.",
+      "ia_indisponible": "Le service d’IA ne répond pas. Réessayez dans un instant.",
+      "ia_cle_absente": "Le service d’IA n’est pas configuré."
     },
     "introuvable": {
       "titre": "Introuvable",

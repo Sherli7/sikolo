@@ -86,3 +86,10 @@ export async function changerVisibiliteClient(_etat: EtatAction, formData: FormD
   const { mission_id, visible } = versObjet(formData);
   return modifier(mission_id, { visible_client: visible === "oui" }, "visibilite");
 }
+
+/** Accord de l'administration pour envoyer les constats de la mission au service d'IA (après accord du client). */
+export async function changerAutorisationIa(_etat: EtatAction, formData: FormData): Promise<EtatAction> {
+  await exigerAdmin();
+  const { mission_id, autorisee } = versObjet(formData);
+  return modifier(mission_id, { ia_autorisee: autorisee === "oui" }, "ia");
+}
