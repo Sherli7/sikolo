@@ -100,7 +100,10 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
       case "conversion":
       case "creation_note":
       case "modification_note":
-      case "invitation":
+      case "invitation": {
+        const role = String(l.details.role ?? "");
+        return a("invitation", { role: t.has(`roles.${role}`) ? t(`roles.${role}`) : "—" });
+      }
       case "desactivation":
       case "reactivation":
         return a(l.action);

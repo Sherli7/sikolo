@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { avecPostgresLocal } from "./client";
 
-export type RoleMembre = "admin" | "consultant";
+export type RoleMembre = "admin" | "consultant" | "client";
 
 export type MembreDeTest = {
   id: string;
@@ -29,7 +29,8 @@ export function clientService(): SupabaseClient {
 }
 
 /** Crée un compte Auth confirmé, son profil, et renvoie un client connecté avec ce compte (RLS appliquée). */
-export async function creerMembre(opts: { role: RoleMembre; actif?: boolean; nom?: string }): Promise<MembreDeTest> {
+export async function creerMembre(opts: { role: RoleMembre; institution?: string; actif?: boolean; nom?: string }): Promise<MembreDeTest> {
+  if ((opts.role === "client") !== !!opts.institution) throw new Error("Un compte client de test exige une institution, et seulement lui.");
   const { url, anon } = variables();
   const email = `${PREFIXE}${opts.role}-${randomUUID().slice(0, 8)}@exemple.org`;
   const motDePasse = `Mdp-${randomUUID()}`;
@@ -37,12 +38,13 @@ export async function creerMembre(opts: { role: RoleMembre; actif?: boolean; nom
   if (error || !data.user) throw error ?? new Error("Création du compte impossible");
   const id = data.user.id;
   await avecPostgresLocal((pg) =>
-    pg.query("insert into public.profils (id, nom, email, role, actif) values ($1, $2, $3, $4, $5)", [
+    pg.query("insert into public.profils (id, nom, email, role, actif, institution_id) values ($1, $2, $3, $4, $5, $6)", [
       id,
       opts.nom ?? `Membre ${opts.role}`,
       email,
       opts.role,
       opts.actif ?? true,
+      opts.institution ?? null,
     ]),
   );
   const client = createClient(url, anon, { auth: { persistSession: false, autoRefreshToken: false } });

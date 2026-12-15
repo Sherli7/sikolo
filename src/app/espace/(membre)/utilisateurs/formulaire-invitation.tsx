@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChampTexte, ResumeErreurs } from "@/components/espace/formulaire";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { ETAT_REPOS, type EtatAction } from "@/lib/espace/etat";
 import { inviter } from "./actions";
 
-export function FormulaireInvitation() {
+export function FormulaireInvitation({ institutions }: { institutions: { id: string; nom: string }[] }) {
   const t = useTranslations("espace.utilisateurs");
   const roles = useTranslations("espace.roles");
   const erreurs = useTranslations("espace.erreurs.invitation");
@@ -21,6 +21,7 @@ export function FormulaireInvitation() {
 
   const succes = etat.statut === "succes";
   const v = succes ? {} : (etat.valeurs ?? {});
+  const [role, setRole] = useState(v.role || "consultant");
   return (
     <form key={JSON.stringify(etat)} action={envoyer} noValidate className="space-y-5">
       {succes && (
@@ -31,7 +32,7 @@ export function FormulaireInvitation() {
       <ResumeErreurs
         etat={etat}
         formulaire="invitation"
-        ordre={["nom", "email", "role"]}
+        ordre={["nom", "email", "role", "institution_id"]}
         messageGlobal={etat.message ? t(`messages.${etat.message}`) : undefined}
       />
       <div className="grid gap-5 md:grid-cols-3">
@@ -44,13 +45,15 @@ export function FormulaireInvitation() {
           <select
             id="champ-role"
             name="role"
-            defaultValue={v.role || "consultant"}
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
             aria-invalid={etat.erreurs?.role ? true : undefined}
             aria-describedby={etat.erreurs?.role ? "erreur-role" : undefined}
             className="mt-2 h-11 w-full rounded-md border border-input bg-white px-3 text-base"
           >
             <option value="consultant">{roles("consultant")}</option>
             <option value="admin">{roles("admin")}</option>
+            <option value="client">{roles("client")}</option>
           </select>
           {etat.erreurs?.role && (
             <p id="erreur-role" className="mt-1 text-sm text-destructive">
@@ -59,6 +62,33 @@ export function FormulaireInvitation() {
           )}
         </div>
       </div>
+      {role === "client" && (
+        <div className="max-w-md">
+          <Label htmlFor="champ-institution_id" className="text-base">
+            {t("institution")}
+          </Label>
+          <select
+            id="champ-institution_id"
+            name="institution_id"
+            defaultValue={v.institution_id ?? ""}
+            aria-invalid={etat.erreurs?.institution_id ? true : undefined}
+            aria-describedby={etat.erreurs?.institution_id ? "erreur-institution_id" : undefined}
+            className="mt-2 h-11 w-full rounded-md border border-input bg-white px-3 text-base"
+          >
+            <option value="">{t("institutionChoisir")}</option>
+            {institutions.map((i) => (
+              <option key={i.id} value={i.id}>
+                {i.nom}
+              </option>
+            ))}
+          </select>
+          {etat.erreurs?.institution_id && (
+            <p id="erreur-institution_id" className="mt-1 text-sm text-destructive">
+              {erreurs("institution_id")}
+            </p>
+          )}
+        </div>
+      )}
       <Button type="submit" size="lg" disabled={enCours}>
         {enCours ? t("envoiEnCours") : t("envoyer")}
       </Button>

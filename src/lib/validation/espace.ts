@@ -48,11 +48,20 @@ export const schemaNouveauMotDePasse = z
 
 const nom = z.string().trim().min(2).max(200);
 
-export const schemaInvitation = z.object({
-  nom,
-  email,
-  role: z.enum(["admin", "consultant"]),
-});
+/** Invitation : l'institution n'est demandée (et gardée) que pour un compte client. */
+export const schemaInvitation = z
+  .object({
+    nom,
+    email,
+    role: z.enum(["admin", "consultant", "client"]),
+    institution_id: z.string().optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.role === "client" && !z.uuid().safeParse(v.institution_id ?? "").success) {
+      ctx.addIssue({ code: "custom", path: ["institution_id"], message: "institution_id" });
+    }
+  })
+  .transform(({ institution_id, ...v }) => (v.role === "client" ? { ...v, institution_id } : v));
 
 export const schemaNom = z.object({ nom });
 

@@ -452,7 +452,8 @@
       "invitation": {
         "nom": "Saisissez un nom (2 caractères au moins).",
         "email": "Saisissez une adresse e-mail valide.",
-        "role": "Choisissez un rôle."
+        "role": "Choisissez un rôle.",
+        "institution_id": "Choisissez l’institution de ce compte client."
       },
       "monCompte": {
         "nom": "Saisissez un nom (2 caractères au moins)."
@@ -555,7 +556,8 @@
     },
     "roles": {
       "admin": "Administrateur",
-      "consultant": "Consultant"
+      "consultant": "Consultant",
+      "client": "Client"
     },
     "utilisateurs": {
       "titre": "Utilisateurs",
@@ -573,7 +575,8 @@
         "email": "Adresse e-mail",
         "role": "Rôle",
         "etat": "État",
-        "actions": "Actions"
+        "actions": "Actions",
+        "institution": "Institution"
       },
       "etats": {
         "actif": "Actif",
@@ -600,7 +603,11 @@
         "soi_meme": "Vous ne pouvez pas désactiver votre propre compte ni retirer votre propre rôle d’administrateur.",
         "dernier_admin": "Il doit rester au moins un administrateur actif.",
         "serveur": "L’opération n’a pas abouti. Réessayez dans un instant."
-      }
+      },
+      "institution": "Institution",
+      "institutionChoisir": "Choisir une institution",
+      "clientsTitre": "Comptes clients",
+      "clientsAucun": "Aucun compte client pour l’instant."
     },
     "monCompte": {
       "titre": "Mon compte",
@@ -738,7 +745,7 @@
         "suppression": "Demande supprimée",
         "creation_note": "Note ajoutée",
         "modification_note": "Note modifiée",
-        "invitation": "Compte invité",
+        "invitation": "Compte invité ({role})",
         "changement_role": "Rôle : {avant} → {apres}",
         "desactivation": "Compte désactivé",
         "reactivation": "Compte réactivé",

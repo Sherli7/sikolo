@@ -37,7 +37,22 @@ describe("inviterMembre", () => {
       email: "c@exemple.org",
       role: "consultant",
       invite_par: "admin-1",
+      institution_id: null,
     });
+  });
+
+  it("un compte client est créé avec son institution", async () => {
+    const c = clientSimule({});
+    const inst = "6f1c2b9e-2a43-4c1e-9b7a-1f0d3e5a7c21";
+    expect(await inviterMembre({ nom: "Directrice X", email: "x@exemple.org", role: "client", institution_id: inst }, "admin-1", { admin: c.admin })).toEqual({ ok: true });
+    expect(c.insert).toHaveBeenCalledWith(expect.objectContaining({ role: "client", institution_id: inst }));
+  });
+
+  it("si l'institution est refusée à l'enregistrement du profil, le compte Auth est supprimé", async () => {
+    const c = clientSimule({ insertion: { error: { code: "23503" } } });
+    const r = await inviterMembre({ nom: "Directrice X", email: "x@exemple.org", role: "client", institution_id: "6f1c2b9e-2a43-4c1e-9b7a-1f0d3e5a7c21" }, null, { admin: c.admin });
+    expect(r).toEqual({ ok: false, erreur: "envoi" });
+    expect(c.deleteUser).toHaveBeenCalledWith("u-1");
   });
 
   it("refuse une adresse déjà présente", async () => {

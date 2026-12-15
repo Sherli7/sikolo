@@ -4,7 +4,7 @@ import { urlDuSite } from "@/lib/site";
 // Pas de « server-only » ici : la commande d'amorçage (scripts/inviter-admin.mts) utilise aussi ce module.
 // Le client service_role est toujours fourni par l'appelant.
 
-export type EntreeInvitation = { nom: string; email: string; role: "admin" | "consultant" };
+export type EntreeInvitation = { nom: string; email: string; role: "admin" | "consultant" | "client"; institution_id?: string };
 
 export type ResultatInvitation = { ok: true } | { ok: false; erreur: "deja_membre" | "envoi" };
 
@@ -39,6 +39,7 @@ export async function inviterMembre(
     email: entree.email,
     role: entree.role,
     invite_par: invitePar,
+    institution_id: entree.role === "client" ? (entree.institution_id ?? null) : null,
   });
   if (erreurProfil) {
     console.error("Profil de l'invitation :", erreurProfil.code);

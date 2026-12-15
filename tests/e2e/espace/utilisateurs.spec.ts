@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { creerMembre, seConnecter } from "../comptes";
+import { creerMissionDeTest } from "../../db/fabriques";
 import { dernierLien } from "../mailpit";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
@@ -76,6 +77,42 @@ test("Mon compte : le nouveau nom apparaît dans l'en-tête", async ({ page }) =
   await expect(page.getByRole("status")).toContainText("Nom enregistré");
   await expect(page.getByRole("banner")).toContainText("Nom Modifié");
   // Les boutons réactivés après un envoi finissent leur transition (opacité) avant la mesure des contrastes.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
+  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+});
+
+test("invitation d'un compte client rattaché à une institution", async ({ page }) => {
+  const admin = await creerMembre({ role: "admin", nom: "Admin Invitante" });
+  const consultant = await creerMembre({ role: "consultant" });
+  const { institution } = await creerMissionDeTest({ consultant: consultant.id });
+  const nomInstitution = (await admin.client.from("institutions").select("nom").eq("id", institution).single()).data!.nom as string;
+  await seConnecter(page, admin);
+  await page.goto("/espace/utilisateurs");
+
+  const email = `test-membre-client-${randomUUID().slice(0, 8)}@exemple.org`;
+  await page.getByLabel("Nom", { exact: true }).fill("Directrice Cliente");
+  await page.getByLabel("Adresse e-mail").fill(email);
+  await page.getByLabel("Rôle").selectOption("client");
+  const choixInstitution = page.getByLabel("Institution");
+  await expect(choixInstitution).toBeVisible();
+
+  // Sans institution : erreur reliée au champ.
+  await page.getByRole("button", { name: "Envoyer l’invitation", exact: true }).click();
+  await expect(page.getByText("Choisissez l’institution de ce compte client.").first()).toBeVisible();
+  await expect(choixInstitution).toHaveAttribute("aria-invalid", "true");
+
+  await choixInstitution.selectOption({ label: nomInstitution });
+  await page.getByRole("button", { name: "Envoyer l’invitation", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText(`Invitation envoyée à ${email}`);
+
+  const clients = page.getByRole("region", { name: "Comptes clients" });
+  const ligne = clients.getByRole("row").filter({ hasText: email });
+  await expect(ligne).toContainText(nomInstitution);
+  await expect(ligne).toContainText("Invitation en attente");
+  await expect(ligne.getByRole("button", { name: /Passer administrateur|Passer consultant/ })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Équipe" }).getByRole("row").filter({ hasText: email })).toHaveCount(0);
+
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
