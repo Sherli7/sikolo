@@ -102,7 +102,7 @@ async function Recommandation({ recommandation: r, close }: { recommandation: Re
       {r.actions.length === 0 ? (
         <p className="mt-2">{t("aucuneAction")}</p>
       ) : (
-        <div className="mt-3 overflow-x-auto">
+        <div role="group" aria-labelledby={titre} tabIndex={0} className="mt-3 overflow-x-auto rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bleu-fonce">
           <table aria-labelledby={titre} className="w-full min-w-[40rem] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border">

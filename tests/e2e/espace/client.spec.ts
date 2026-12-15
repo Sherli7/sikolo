@@ -113,6 +113,16 @@ test("le client suit son plan et télécharge sa version", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Voter un budget annuel" })).toContainText("Aucune action prévue.");
   await expect(page.getByRole("main")).not.toContainText("Note interne");
 
+  // À 360 px, le tableau défile au clavier (zone focalisable).
+  await page.setViewportSize({ width: 360, height: 800 });
+  const zone = page.getByRole("group", { name: "Nommer un responsable du site" });
+  await zone.focus();
+  await expect(zone).toBeFocused();
+  await page.keyboard.press("ArrowRight", { delay: 50 });
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => zone.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  await page.setViewportSize({ width: 1280, height: 800 });
+
   await avecPostgresLocal((pg) => pg.query("update public.missions set etat = 'terminee', cloturee_le = now() where id = $1", [mission]));
   await page.reload();
   await expect(page.getByRole("main")).toContainText("Suivi terminé le");
