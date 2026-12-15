@@ -43,7 +43,7 @@ Chaque point a son test dans la tâche qui possède le code (tâches 2, 9, 5, 9,
 
 ---
 
-### Tâche 1 : Messages de refus
+### Task 1: Messages de refus
 
 **Points :** phase 2 `reserve_admin` / `champ_protege` sans traduction dans la liste des comptes (et phase 4, lot 1, point 3) ; phase 3, lot 1 « rouvrez-la d'abord ».
 
@@ -63,7 +63,7 @@ Chaque point a son test dans la tâche qui possède le code (tâches 2, 9, 5, 9,
 - [ ] **Étape 4 :** relancer les deux commandes → vert.
 - [ ] **Étape 5 :** commit « Affiche un message lisible pour tous les refus de la liste des comptes ».
 
-### Tâche 2 : Comptes de l'équipe
+### Task 2: Comptes de l'équipe
 
 **Points :** jokers `%` et `_` dans `inviterMembre` ; course entre deux administrateurs ; README.
 
@@ -86,7 +86,7 @@ Chaque point a son test dans la tâche qui possède le code (tâches 2, 9, 5, 9,
 - [ ] **Étape 5 :** README, section de mise en ligne : les limites d'authentification de `supabase/config.jsonc` (envoi d'e-mails, tentatives) sont réglées pour le local ; en ligne, les régler dans le tableau de bord Supabase (Authentication → Rate Limits) sans recopier les valeurs locales.
 - [ ] **Étape 6 :** commit « Échappe la recherche d'adresse et sérialise la garde du dernier administrateur ».
 
-### Tâche 3 : Journal d'une capture emportée
+### Task 3: Journal d'une capture emportée
 
 **Point :** journal « Capture retirée (niveau —) » après suppression d'une observation.
 
@@ -100,7 +100,7 @@ Chaque point a son test dans la tâche qui possède le code (tâches 2, 9, 5, 9,
 - [ ] **Étape 4 :** relancer → vert.
 - [ ] **Étape 5 :** commit « Ne journalise plus la capture emportée par la suppression de son observation ».
 
-### Tâche 4 : Formulaires d'observation
+### Task 4: Formulaires d'observation
 
 **Points :** focus après suppression, messages de suppression absents, erreurs de capture seulement dans le résumé ; test à 23 h 30 UTC ; suggestions de support en dur.
 
@@ -118,7 +118,7 @@ Chaque point a son test dans la tâche qui possède le code (tâches 2, 9, 5, 9,
 - [ ] **Étape 4 :** relancer → vert.
 - [ ] **Étape 5 :** commit « Rend les formulaires d'observation accessibles et sort les supports dans les traductions ».
 
-### Tâche 5 : Recommandations
+### Task 5: Recommandations
 
 **Points :** focus et annonce perdus au changement de groupe ; départage des ex aequo ; erreur des observations cochées seulement dans le résumé.
 
@@ -136,7 +136,7 @@ Chaque point a son test dans la tâche qui possède le code (tâches 2, 9, 5, 9,
 - [ ] **Étape 4 :** relancer → vert.
 - [ ] **Étape 5 :** commit « Garde le focus sur une recommandation qui change de groupe et départage les ex aequo ».
 
-### Tâche 6 : Plan d'action
+### Task 6: Plan d'action
 
 **Points :** statut absent en modification ; pas d'en-tête de ligne.
 
@@ -152,7 +152,7 @@ Chaque point a son test dans la tâche qui possède le code (tâches 2, 9, 5, 9,
 - [ ] **Étape 4 :** relancer → vert, plus `tests/e2e/espace/accessibilite.spec.ts`.
 - [ ] **Étape 5 :** commit « Exige le statut en modification et nomme chaque ligne du plan d'action ».
 
-### Tâche 7 : Génération du rapport
+### Task 7: Génération du rapport
 
 **Points :** image corrompue ; capture introuvable ; ligne du plan insécable.
 
@@ -175,7 +175,7 @@ Chaque point a son test dans la tâche qui possède le code (tâches 2, 9, 5, 9,
 - [ ] **Étape 4 :** relancer → vert.
 - [ ] **Étape 5 :** commit « Signale une capture manquante ou illisible avant la version finale ».
 
-### Tâche 8 : Mise à disposition
+### Task 8: Mise à disposition
 
 **Points :** deux mises à disposition simultanées ; retrait sans annonce ni focus.
 
@@ -191,7 +191,7 @@ Chaque point a son test dans la tâche qui possède le code (tâches 2, 9, 5, 9,
 - [ ] **Étape 4 :** relancer → vert.
 - [ ] **Étape 5 :** commit « Annonce le retrait d'une version et accepte une double mise à disposition ».
 
-### Tâche 9 : Espace client
+### Task 9: Espace client
 
 **Points :** lien de téléchargement expiré ; institution absente de l'accueil ; « 0 action faite sur 0 » ; liens « Voir la mission » identiques ; commentaires empilés.
 
@@ -214,7 +214,7 @@ Chaque point a son test dans la tâche qui possède le code (tâches 2, 9, 5, 9,
 - [ ] **Étape 4 :** relancer, plus `accessibilite.spec.ts` → vert.
 - [ ] **Étape 5 :** commit « Signe le téléchargement au clic et complète l'accueil du client ».
 
-### Tâche 10 : Clôture du lot
+### Task 10: Clôture du lot
 
 - [ ] **Étape 1 :** nouveaux textes ajoutés à `docs/textes-reformules.md` (« À valider ») ; `docs/superpowers/arbitrage-points-reportes.md` : chaque point corrigé marqué avec son commit ; `docs/superpowers/decisions-corrections-points-reportes.md` avec les arbitrages et ce qui reste.
 - [ ] **Étape 2 :** suite complète : `npm run lint`, `npm test`, `npm run test:db`, `npx playwright test`, `npm run build` → tout vert.
