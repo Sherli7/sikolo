@@ -15,7 +15,7 @@ function focaliser(el: HTMLElement) {
 
 /**
  * Message de page annoncé poliment, et focus replacé après une action qui fait disparaître son bouton
- * (suppression, changement de groupe). La cible est cherchée pendant quelques images, le temps que la page
+ * (suppression, changement de groupe). La cible est cherchée pendant 3 secondes au plus, le temps que la page
  * rafraîchie soit affichée.
  */
 export function ZoneAnnonce({ children }: { children: React.ReactNode }) {
@@ -23,11 +23,19 @@ export function ZoneAnnonce({ children }: { children: React.ReactNode }) {
   const annoncer = useCallback<Annoncer>((message, cible) => {
     setTexte(message);
     if (!cible) return;
-    let essais = 0;
+    // La cible peut apparaître puis être remplacée (carte recréée dans un autre groupe) : le focus la suit
+    // pendant 3 secondes, sauf si la personne l'a déjà porté ailleurs.
+    const limite = performance.now() + 3000;
+    let suivie: HTMLElement | null = null;
     const chercher = () => {
+      const actif = document.activeElement;
+      if (suivie && actif !== suivie && actif !== document.body && actif?.isConnected) return;
       const el = cible();
-      if (el?.isConnected) return focaliser(el);
-      if (++essais < 30) requestAnimationFrame(chercher);
+      if (el?.isConnected && el !== suivie) {
+        focaliser(el);
+        suivie = el;
+      }
+      if (performance.now() < limite) requestAnimationFrame(chercher);
     };
     requestAnimationFrame(chercher);
   }, []);

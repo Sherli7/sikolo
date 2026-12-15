@@ -92,3 +92,36 @@ test("recommandations : classement, liens, modification, suppression, mission cl
   await expect(page.getByRole("button", { name: "Modifier" })).toHaveCount(0);
   await verifierAccessibilite(page);
 });
+
+test("une recommandation qui change de groupe garde le focus et son message ; erreur des constats à côté du groupe", async ({ browser }) => {
+  const a = await creerMembre({ role: "consultant", nom: "Consultante Groupes" });
+  const { mission } = await creerMissionDeTest({ consultant: a.id });
+  const page = await (await browser.newContext()).newPage();
+  await seConnecter(page, a);
+  await page.goto(`/espace/missions/${mission}/recommandations`);
+  const seul = page.getByRole("region", { name: SEUL });
+  const direction = page.getByRole("region", { name: DIRECTION });
+
+  // Le groupe « direction » est vide avant le déplacement.
+  const nouvelle = page.getByRole("region", { name: "Nouvelle recommandation" });
+  await nouvelle.getByRole("button", { name: "Ajouter une recommandation" }).click();
+  await remplir(nouvelle, { intitule: "Publier un calendrier", effet: "Fort", effort: "Faible" });
+  const carte = seul.getByRole("article", { name: "Publier un calendrier" });
+  await expect(carte).toBeVisible();
+  await carte.getByRole("button", { name: "Modifier" }).click();
+  await remplir(carte, { direction: true });
+  const deplacee = direction.getByRole("article", { name: "Publier un calendrier" });
+  await expect(deplacee).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Recommandation enregistrée." })).toBeVisible();
+  await expect(deplacee.getByRole("button", { name: "Modifier" })).toBeFocused();
+
+  // Une observation cochée inconnue (requête forgée) : l'erreur est reliée au groupe de cases.
+  await deplacee.getByRole("button", { name: "Modifier" }).click();
+  await deplacee.locator('input[name="intitule"]').evaluate((champ) => {
+    const forge = document.createElement("input");
+    Object.assign(forge, { type: "checkbox", name: "observations", value: "pas-un-identifiant", checked: true, hidden: true });
+    (champ as HTMLInputElement).form!.append(forge);
+  });
+  await deplacee.getByRole("button", { name: "Enregistrer la recommandation" }).click();
+  await expect(deplacee.getByRole("group", { name: "Observations qui la fondent" })).toHaveAccessibleDescription(/Une des observations cochées est inconnue\./);
+});

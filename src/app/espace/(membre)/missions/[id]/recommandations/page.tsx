@@ -8,6 +8,7 @@ import { estUuid } from "@/lib/espace/format";
 import { exigerMembre } from "@/lib/espace/session";
 import { clientServeur } from "@/lib/supabase/serveur";
 import { CarteRecommandation } from "./carte-recommandation";
+import { ZoneAnnonce } from "@/components/espace/annonce";
 import { AjoutRecommandation, type ObservationACocher } from "./formulaire-recommandation";
 
 type Ligne = Omit<RecommandationListee, "observations"> & { recommandation_observations: { observations: ObservationACocher | null }[]; actions: { id: string }[] };
@@ -70,7 +71,8 @@ export default async function RecommandationsMission({ params }: { params: Promi
       <OngletsMission id={id} actif="recommandations" />
       <p className="mt-6">{t("recommandations.intro")}</p>
       {!ouvert && <p className="mt-3 rounded-lg border-2 border-beige-fonce bg-white p-3 font-semibold">{t("audit.lectureSeule")}</p>}
-      {ouvert && (
+      <ZoneAnnonce>
+        {ouvert && (
         <section aria-labelledby="nouvelle-recommandation" className="mt-6 rounded-lg border border-dashed border-border p-4">
           <h2 id="nouvelle-recommandation" className="text-xl font-semibold">
             {t("recommandations.nouvelle")}
@@ -82,6 +84,7 @@ export default async function RecommandationsMission({ params }: { params: Promi
         {groupe("seul", seul)}
         {groupe("direction", direction)}
       </div>
+      </ZoneAnnonce>
     </>
   );
 }

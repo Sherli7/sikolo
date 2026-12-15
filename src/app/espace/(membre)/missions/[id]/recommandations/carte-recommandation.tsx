@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useAnnonce } from "@/components/espace/annonce";
 import { SuppressionConfirmee } from "@/components/espace/audit-commun";
 import { Button } from "@/components/ui/button";
 import { supprimerRecommandation } from "@/lib/audit/actions-recommandations";
@@ -15,15 +16,15 @@ export function CarteRecommandation({ missionId, recommandation: r, nbActions, o
   const t = useTranslations("espace.recommandations");
   const tAudit = useTranslations("espace.audit");
   const [edition, setEdition] = useState(false);
-  const [annonce, setAnnonce] = useState("");
-  const bouton = useRef<HTMLButtonElement>(null);
+  const annoncer = useAnnonce();
   const titre = `recommandation-${r.id}`;
   const titreConstats = `constats-${r.id}`;
+  const idBouton = `modifier-${r.id}`;
 
+  // Message de page et bouton retrouvé par son id : la carte est recréée quand elle change de groupe.
   const fermer = (message?: string) => {
     setEdition(false);
-    setAnnonce(message ? t(`messages.${message}`) : "");
-    requestAnimationFrame(() => bouton.current?.focus());
+    annoncer(message ? t(`messages.${message}`) : "", () => document.getElementById(idBouton));
   };
 
   return (
@@ -62,7 +63,7 @@ export function CarteRecommandation({ missionId, recommandation: r, nbActions, o
               <Link href={`/espace/missions/${missionId}/plan-action?recommandation=${r.id}#nouvelle-action`} className="inline-flex h-9 items-center rounded-md border border-bleu-fonce px-4 font-medium text-bleu-fonce underline-offset-4 hover:underline">
                 {t("ajouterAction")}
               </Link>
-              <Button ref={bouton} type="button" variant="outline" onClick={() => setEdition(true)}>
+              <Button id={idBouton} type="button" variant="outline" onClick={() => setEdition(true)}>
                 {t("modifier")}
               </Button>
               <SuppressionConfirmee action={supprimerRecommandation} id={r.id} libelle={t("supprimer")} confirmer={t("confirmer")} avertissement={t("avertissement")} />
@@ -70,9 +71,6 @@ export function CarteRecommandation({ missionId, recommandation: r, nbActions, o
           )}
         </>
       )}
-      <p role="status" className="text-sm">
-        {annonce}
-      </p>
     </article>
   );
 }

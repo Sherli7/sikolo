@@ -16,7 +16,7 @@ export type RecommandationListee = {
   observations: { id: string; niveau: Niveau; observe_le: string; nature: Nature; constat: string }[];
 };
 
-type Classable = Pick<RecommandationListee, "effet_attendu" | "effort" | "depend_direction" | "created_at">;
+type Classable = Pick<RecommandationListee, "id" | "effet_attendu" | "effort" | "depend_direction" | "created_at">;
 
 const RANG_EFFET: Record<Intensite, number> = { fort: 0, moyen: 1, faible: 2 };
 const RANG_EFFORT: Record<Intensite, number> = { faible: 0, moyen: 1, fort: 2 };
@@ -24,11 +24,11 @@ const RANG_EFFORT: Record<Intensite, number> = { faible: 0, moyen: 1, fort: 2 };
 /**
  * Classement de la méthode : les actions que le service conduit seul passent avant celles qui demandent
  * une décision de la direction ; dans chaque groupe, l'effet le plus fort, puis l'effort le plus faible,
- * puis la plus ancienne. Pas de classement manuel.
+ * puis la plus ancienne (instants comparés, puis identifiant). Pas de classement manuel.
  */
 export function classerRecommandations<T extends Classable>(liste: T[]): { seul: T[]; direction: T[] } {
   const ordre = (x: T, y: T) =>
-    RANG_EFFET[x.effet_attendu] - RANG_EFFET[y.effet_attendu] || RANG_EFFORT[x.effort] - RANG_EFFORT[y.effort] || x.created_at.localeCompare(y.created_at);
+    RANG_EFFET[x.effet_attendu] - RANG_EFFET[y.effet_attendu] || RANG_EFFORT[x.effort] - RANG_EFFORT[y.effort] || Date.parse(x.created_at) - Date.parse(y.created_at) || x.id.localeCompare(y.id);
   const triee = [...liste].sort(ordre);
   return { seul: triee.filter((r) => !r.depend_direction), direction: triee.filter((r) => r.depend_direction) };
 }

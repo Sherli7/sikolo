@@ -30,6 +30,17 @@ describe("classerRecommandations", () => {
     expect(direction.map((x) => x.id)).toEqual(["dir-fort-faible", "dir-fort-fort", "dir-moyen-faible"]);
   });
 
+  it("ex aequo : compare les instants (pas le texte des dates), puis l'identifiant", () => {
+    const base = r("x", "fort", "faible", false, 1);
+    const liste = [
+      { ...base, id: "plus-tard", created_at: "2026-12-01T10:00:00.5+00:00" },
+      { ...base, id: "plus-tot", created_at: "2026-12-01T10:00:00Z" },
+      { ...base, id: "b-meme-instant", created_at: "2026-12-02T10:00:00Z" },
+      { ...base, id: "a-meme-instant", created_at: "2026-12-02T10:00:00+00:00" },
+    ];
+    expect(classerRecommandations(liste).seul.map((x) => x.id)).toEqual(["plus-tot", "plus-tard", "a-meme-instant", "b-meme-instant"]);
+  });
+
   it("renvoie toujours les deux groupes, même vides, sans modifier la liste reçue", () => {
     expect(classerRecommandations([])).toEqual({ seul: [], direction: [] });
     const liste = [r("b", "faible", "fort", false, 2), r("a", "fort", "faible", false, 1)];
