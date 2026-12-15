@@ -7,13 +7,7 @@ import { lienActif, type LienNavigation } from "@/lib/espace/navigation";
 import { cn } from "@/lib/utils";
 
 /** Liens de l'espace ; la page courante est signalée (aria-current). */
-export function NavigationEspace({
-  liens,
-  espace = "espace.navigation",
-}: {
-  liens: LienNavigation[];
-  espace?: "espace.navigation" | "client.navigation";
-}) {
+export function NavigationEspace({ liens, espace = "espace.navigation" }: { liens: LienNavigation[]; espace?: "espace.navigation" | "client.navigation" }) {
   const t = useTranslations(espace);
   const chemin = usePathname();
   return (

@@ -8,13 +8,7 @@ import { ETAT_REPOS, type EtatAction } from "@/lib/espace/etat";
 type Action = (etat: EtatAction, formData: FormData) => Promise<EtatAction>;
 
 /** Message après envoi : refus annoncé (role="alert"), succès annoncé poliment (role="status"). */
-export function Retour({
-  etat,
-  succes,
-}: {
-  etat: EtatAction;
-  succes?: string;
-}) {
+export function Retour({ etat, succes }: { etat: EtatAction; succes?: string }) {
   const t = useTranslations("espace");
   if (etat.statut === "erreur" && !etat.erreurs) {
     return (
@@ -52,14 +46,11 @@ export function SuppressionConfirmee({
 }) {
   const t = useTranslations("espace.audit");
   const [demandee, setDemandee] = useState(false);
-  const [etat, envoyer, enCours] = useActionState<EtatAction, FormData>(
-    async (precedent, donnees) => {
-      const resultat = await action(precedent, donnees);
-      if (resultat.statut === "succes") apresSuppression?.(resultat.message);
-      return resultat;
-    },
-    ETAT_REPOS,
-  );
+  const [etat, envoyer, enCours] = useActionState<EtatAction, FormData>(async (precedent, donnees) => {
+    const resultat = await action(precedent, donnees);
+    if (resultat.statut === "succes") apresSuppression?.(resultat.message);
+    return resultat;
+  }, ETAT_REPOS);
   if (!demandee) {
     return (
       <Button type="button" variant="outline" onClick={() => setDemandee(true)}>
@@ -75,11 +66,7 @@ export function SuppressionConfirmee({
         <Button type="submit" variant="destructive" disabled={enCours}>
           {confirmer}
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => setDemandee(false)}
-        >
+        <Button type="button" variant="outline" onClick={() => setDemandee(false)}>
           {t("annuler")}
         </Button>
       </div>

@@ -32,22 +32,14 @@ export function ResumeErreurs({
   const contenu = contenuDuResume(etat, champs, messageGlobal);
   if (contenu === "rien") return null;
   return (
-    <div
-      ref={ref}
-      tabIndex={-1}
-      role="alert"
-      className="rounded-lg border-2 border-destructive bg-white p-4 outline-none"
-    >
+    <div ref={ref} tabIndex={-1} role="alert" className="rounded-lg border-2 border-destructive bg-white p-4 outline-none">
       {contenu === "champs" ? (
         <>
           <p className="font-semibold">{t("formulaire.erreurTitre")}</p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {champs.map((c) => (
               <li key={c}>
-                <a
-                  href={`#${prefixe}champ-${c}`}
-                  className="text-destructive underline"
-                >
+                <a href={`#${prefixe}champ-${c}`} className="text-destructive underline">
                   {t(`erreurs.${formulaire}.${c}`)}
                 </a>
               </li>
@@ -72,35 +64,17 @@ type PropsChamp = {
 } & Omit<ComponentProps<typeof Input>, "id" | "name">;
 
 /** Champ texte avec libellé, aide et erreur reliées (aria-describedby). */
-export function ChampTexte({
-  nom,
-  libelle,
-  etat,
-  formulaire,
-  aide,
-  prefixe = "",
-  defaultValue,
-  ...props
-}: PropsChamp) {
+export function ChampTexte({ nom, libelle, etat, formulaire, aide, prefixe = "", defaultValue, ...props }: PropsChamp) {
   const t = useTranslations("espace");
   const erreur = etat.erreurs?.[nom];
-  const decrit =
-    [
-      aide ? `${prefixe}aide-${nom}` : null,
-      erreur ? `${prefixe}erreur-${nom}` : null,
-    ]
-      .filter(Boolean)
-      .join(" ") || undefined;
+  const decrit = [aide ? `${prefixe}aide-${nom}` : null, erreur ? `${prefixe}erreur-${nom}` : null].filter(Boolean).join(" ") || undefined;
   return (
     <div>
       <Label htmlFor={`${prefixe}champ-${nom}`} className="text-base">
         {libelle}
       </Label>
       {aide && (
-        <p
-          id={`${prefixe}aide-${nom}`}
-          className="mt-1 text-sm text-muted-foreground"
-        >
+        <p id={`${prefixe}aide-${nom}`} className="mt-1 text-sm text-muted-foreground">
           {aide}
         </p>
       )}
@@ -114,10 +88,7 @@ export function ChampTexte({
         {...props}
       />
       {erreur && (
-        <p
-          id={`${prefixe}erreur-${nom}`}
-          className="mt-1 text-sm text-destructive"
-        >
+        <p id={`${prefixe}erreur-${nom}`} className="mt-1 text-sm text-destructive">
           {t(`erreurs.${formulaire}.${erreur}`)}
         </p>
       )}
