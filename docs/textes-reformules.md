@@ -96,16 +96,16 @@ Les textes de `espace.audit.*` sont des **textes d'interface rédigés par nous 
 | Critères `n2_*` (8) | § 2.4, niveau 2 (observation datée, relevé des publications, prisme d'identité) ; tableau 1 pour la fraîcheur, les langues, le mobile |
 | Critères `n3_*` (6) | § 2.4, niveau 3 (ce que savent, utilisent et attendent les publics ; commentaires) ; « Canaux parallèles » ajouté, à valider |
 | `espace.audit.natures.*`, `espace.audit.natureAide` | § 2.4 : la règle qui sépare le fait observé, la déclaration, la prescription et la perception |
-| `espace.recommandations.groupes.*`, `espace.recommandations.champs.depend_direction` | § 2.4, la restitution : « les actions peu coûteuses que le service conduit seul passent avant celles qui supposent un arbitrage de la direction ». Libellés à valider |
+| `espace.recommandations.groupes.*`, `espace.recommandations.champs.depend_direction` | § 2.4, la restitution : « les actions peu coûteuses que le service conduit seul passent avant celles qui supposent un arbitrage de la direction ». Libellés validés le 15 décembre 2026 |
 | `espace.recommandations.champs.effet_attendu`, `effort`, `intensites.*` | § 2.4 : classement « selon l'effet attendu, l'effort demandé et la part qui dépend d'une décision de l'organisation » ; trois degrés (faible, moyen, fort) ajoutés |
 | `espace.planAction.champs.*`, `espace.planAction.colonnes.*` | § 2.4 : chaque action indique un responsable, une échéance et un indicateur. Aides « Une personne ou une fonction de l'institution » et « Ce qui permettra de constater que l'action est réalisée » ajoutées |
-| `espace.planAction.statuts.*`, `espace.planAction.enRetard` | Statuts et mention de retard ajoutés (absents du mémoire). Libellés à valider |
+| `espace.planAction.statuts.*`, `espace.planAction.enRetard` | Statuts et mention de retard ajoutés (absents du mémoire). Libellés validés le 15 décembre 2026 |
 | `rapportPdf.methode.*` | § 2.4, méthode de l'audit : les trois niveaux et la séparation des quatre natures, résumés pour un lecteur de direction. Texte à valider |
 | `rapportPdf.*` (titres de sections, page de garde, pied de page) | Structure du rapport définie dans la conception de la phase 3 (§ 6.5). Libellés à valider |
-| `espace.rapport.*` | Libellés de l'onglet Rapport (rédaction, annexes, vérification, versions, envois), ajoutés. À valider |
-| `espace.utilisateurs` (rôle Client, institution, comptes clients) | Libellés de l'invitation des comptes client, ajoutés en phase 4. À valider |
-| `espace.missions.visibilite.*` | Case « Visible par le client » de la fiche mission et son aide, ajoutées en phase 4. À valider |
-| `espace.rapport.versions` (mise à disposition) | Mise à disposition et retrait d'une version dans l'espace client, ajoutés en phase 4. À valider |
-| `client.titre`, `client.navigation.*`, `client.monCompte.*` | Espace client (phase 4) : « Espace client », « Mes missions », « Mon compte ». À valider |
-| `client.accueil.*` | Cartes des missions du client : état, période, avancement (« 1 action faite sur 2 », « 1 en retard »), rapports disponibles. À valider |
-| `client.mission.*`, `client.introuvableRetour` | Page d'une mission côté client : téléchargement des versions, plan d'action groupé, « Le plan d'action sera disponible avec le rapport. », « Suivi terminé le … ». À valider |
+| `espace.rapport.*` | Libellés de l'onglet Rapport (rédaction, annexes, vérification, versions, envois), ajoutés. Validés le 15 décembre 2026 |
+| `espace.utilisateurs` (rôle Client, institution, comptes clients) | Libellés de l'invitation des comptes client, ajoutés en phase 4. Validés le 15 décembre 2026 |
+| `espace.missions.visibilite.*` | Case « Visible par le client » de la fiche mission et son aide, ajoutées en phase 4. Validés le 15 décembre 2026 |
+| `espace.rapport.versions` (mise à disposition) | Mise à disposition et retrait d'une version dans l'espace client, ajoutés en phase 4. Validés le 15 décembre 2026 |
+| `client.titre`, `client.navigation.*`, `client.monCompte.*` | Espace client (phase 4) : « Espace client », « Mes missions », « Mon compte ». Validés le 15 décembre 2026 |
+| `client.accueil.*` | Cartes des missions du client : état, période, avancement (« 1 action faite sur 2 », « 1 en retard »), rapports disponibles. Validés le 15 décembre 2026 |
+| `client.mission.*`, `client.introuvableRetour` | Page d'une mission côté client : téléchargement des versions, plan d'action groupé, « Le plan d'action sera disponible avec le rapport. », « Suivi terminé le … ». Validés le 15 décembre 2026 |
