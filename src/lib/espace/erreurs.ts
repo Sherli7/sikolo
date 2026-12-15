@@ -14,6 +14,9 @@ export const CODES_REFUS = [
   "date_future",
   "mission_differente",
   "observation_introuvable",
+  "version_concurrente",
+  "rapport_incomplet",
+  "rapport_fige",
 ] as const;
 
 export type CodeRefus = (typeof CODES_REFUS)[number];

@@ -100,3 +100,6 @@ Les textes de `espace.audit.*` sont des **textes d'interface rédigés par nous 
 | `espace.recommandations.champs.effet_attendu`, `effort`, `intensites.*` | § 2.4 : classement « selon l'effet attendu, l'effort demandé et la part qui dépend d'une décision de l'organisation » ; trois degrés (faible, moyen, fort) ajoutés |
 | `espace.planAction.champs.*`, `espace.planAction.colonnes.*` | § 2.4 : chaque action indique un responsable, une échéance et un indicateur. Aides « Une personne ou une fonction de l'institution » et « Ce qui permettra de constater que l'action est réalisée » ajoutées |
 | `espace.planAction.statuts.*`, `espace.planAction.enRetard` | Statuts et mention de retard ajoutés (absents du mémoire). Libellés à valider |
+| `rapportPdf.methode.*` | § 2.4, méthode de l'audit : les trois niveaux et la séparation des quatre natures, résumés pour un lecteur de direction. Texte à valider |
+| `rapportPdf.*` (titres de sections, page de garde, pied de page) | Structure du rapport définie dans la conception de la phase 3 (§ 6.5). Libellés à valider |
+| `espace.rapport.*` | Libellés de l'onglet Rapport (rédaction, annexes, vérification, versions, envois), ajoutés. À valider |

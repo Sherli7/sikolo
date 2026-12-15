@@ -34,17 +34,19 @@ export async function supprimerDonneesDeTest(): Promise<void> {
     const motifInstitution = `${PREFIXE_INSTITUTION}%`;
     const existe = async (table: string) => (await pg.query("select to_regclass($1) is not null as ok", [`public.${table}`])).rows[0].ok as boolean;
     if (await existe("missions")) {
-      // Fichiers des missions de test dans le bucket privé (suppression par l'API Storage, seule autorisée).
-      const fichiers = await pg.query(
-        `select o.name from storage.objects o
-          where o.bucket_id = 'audit' and split_part(o.name, '/', 2) in (
-            select m.id::text from public.missions m
-            where m.demande_id in (select id from public.demandes where email like $1)
-               or m.institution_id in (select id from public.institutions where nom like $2))`,
-        [motifDemande, motifInstitution],
-      );
-      const chemins = fichiers.rows.map((r) => r.name as string);
-      for (let i = 0; i < chemins.length; i += 100) await clientService().storage.from("audit").remove(chemins.slice(i, i + 100));
+      // Fichiers des missions de test dans les buckets privés (suppression par l'API Storage, seule autorisée).
+      for (const bucket of ["audit", "rapports"]) {
+        const fichiers = await pg.query(
+          `select o.name from storage.objects o
+            where o.bucket_id = $3 and split_part(o.name, '/', 2) in (
+              select m.id::text from public.missions m
+              where m.demande_id in (select id from public.demandes where email like $1)
+                 or m.institution_id in (select id from public.institutions where nom like $2))`,
+          [motifDemande, motifInstitution, bucket],
+        );
+        const chemins = fichiers.rows.map((r) => r.name as string);
+        for (let i = 0; i < chemins.length; i += 100) await clientService().storage.from(bucket).remove(chemins.slice(i, i + 100));
+      }
       await pg.query("alter table public.demandes disable trigger user");
       try {
         await pg.query("update public.demandes set mission_id = null, institution_id = null where email like $1", [motifDemande]);
