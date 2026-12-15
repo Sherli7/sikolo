@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import fr from "../../messages/fr.json";
 import { aujourdhuiADouala } from "@/lib/audit/constantes";
 import { regrouperParNiveau, type Critere, type ObservationListee } from "@/lib/audit/grille";
 import { reduction, typeImage } from "@/lib/audit/image";
@@ -40,6 +41,19 @@ describe("schemaObservation", () => {
     expect(erreurs({ support: "" }).support).toBe("support");
     expect(erreurs({ nature: "rumeur" }).nature).toBe("nature");
     expect(erreurs({ niveau: "4" }).niveau).toBe("niveau");
+  });
+  describe("à 23 h 30 UTC (déjà le lendemain à Douala)", () => {
+    afterEach(() => vi.useRealTimers());
+    it("accepte la date du jour à Douala et refuse le jour suivant", () => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date("2026-12-15T23:30:00Z"));
+      expect(erreurs({ observe_le: "2026-12-16" }).observe_le).toBeUndefined();
+      expect(erreurs({ observe_le: "2026-12-17" }).observe_le).toBe("observe_le");
+    });
+  });
+  it("les supports proposés sont dans les traductions, « Site web » en premier", () => {
+    expect(fr.espace.audit.supports).toHaveLength(11);
+    expect(fr.espace.audit.supports[0]).toBe("Site web");
   });
   it("refuse une date de demain à Douala", () => {
     const demain = aujourdhuiADouala(new Date(Date.now() + 86_400_000));

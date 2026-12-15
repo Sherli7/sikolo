@@ -1186,7 +1186,20 @@
         "retirer": "Retirer la capture",
         "confirmerRetrait": "Confirmer le retrait",
         "maximum": "Dix captures au plus par observation : retirez-en une pour en joindre une autre."
-      }
+      },
+      "supports": [
+        "Site web",
+        "Facebook",
+        "WhatsApp",
+        "LinkedIn",
+        "YouTube",
+        "X",
+        "Instagram",
+        "TikTok",
+        "Document",
+        "Entretien",
+        "Questionnaire"
+      ]
     },
     "recommandations": {
       "intro": "Les recommandations sont classées automatiquement : d’abord ce que le service peut conduire seul, puis ce qui demande une décision de la direction. Dans chaque groupe, l’effet le plus fort passe en premier, puis l’effort le plus faible.",

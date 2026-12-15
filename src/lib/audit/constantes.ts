@@ -8,21 +8,6 @@ export type Niveau = (typeof NIVEAUX)[number];
 export const NATURES = ["fait_observe", "declaration", "prescription", "perception"] as const;
 export type Nature = (typeof NATURES)[number];
 
-/** Supports proposés à la saisie (la saisie libre reste permise). */
-export const SUPPORTS_SUGGERES = [
-  "Site web",
-  "Facebook",
-  "WhatsApp",
-  "LinkedIn",
-  "YouTube",
-  "X",
-  "Instagram",
-  "TikTok",
-  "Document",
-  "Entretien",
-  "Questionnaire",
-] as const;
-
 /** Captures : 4 Mo au plus (sous le plafond de 4,5 Mo d'une requête Vercel), 10 par observation. */
 export const TAILLE_MAX_CAPTURE = 4_194_304;
 export const CAPTURES_MAX = 10;

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { LOCALE } from "@/i18n/request";
 
-export type OngletMission = "suivi" | "audit" | "recommandations" | "planAction" | "rapport";
+export type OngletMission =
+  "suivi" | "audit" | "recommandations" | "planAction" | "rapport";
 
 const ONGLETS: { cle: OngletMission; chemin: string }[] = [
   { cle: "suivi", chemin: "" },
@@ -13,8 +14,17 @@ const ONGLETS: { cle: OngletMission; chemin: string }[] = [
 ];
 
 /** Sections de la fiche mission : de vrais liens (une URL par section), l'onglet courant marqué aria-current. */
-export async function OngletsMission({ id, actif }: { id: string; actif: OngletMission }) {
-  const t = await getTranslations({ locale: LOCALE, namespace: "espace.missions.onglets" });
+export async function OngletsMission({
+  id,
+  actif,
+}: {
+  id: string;
+  actif: OngletMission;
+}) {
+  const t = await getTranslations({
+    locale: LOCALE,
+    namespace: "espace.missions.onglets",
+  });
   return (
     <nav aria-label={t("navigation")} className="mt-4 border-b border-border">
       <ul className="flex flex-wrap gap-x-6">

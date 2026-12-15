@@ -8,6 +8,7 @@ import type { ObservationListee } from "@/lib/audit/grille";
 import { formaterDate } from "@/lib/espace/format";
 import { Captures, type CaptureAffichee } from "./captures";
 import { SuppressionConfirmee } from "@/components/espace/audit-commun";
+import { useAnnonce } from "@/components/espace/annonce";
 import { FormulaireObservation } from "./formulaire-observation";
 
 /** Une observation : date, nature (en toutes lettres), support, constat, captures ; modification et suppression si la mission est ouverte. */
@@ -30,6 +31,17 @@ export function CarteObservation({
   const [annonce, setAnnonce] = useState("");
   const bouton = useRef<HTMLButtonElement>(null);
   const titre = `observation-${observation.id}`;
+  const annoncer = useAnnonce();
+  const carte = useRef<HTMLElement>(null);
+
+  // La carte disparaît : le focus va au titre de sa section (critère ou « Hors grille »), repéré avant la suppression.
+  const apresSuppression = () => {
+    const section = carte.current?.parentElement?.closest("section");
+    const id = section?.getAttribute("aria-labelledby");
+    annoncer(t("messages.supprimee"), () =>
+      id ? document.getElementById(id) : null,
+    );
+  };
 
   const fermer = (message?: string) => {
     setEdition(false);
@@ -38,10 +50,21 @@ export function CarteObservation({
   };
 
   return (
-    <article aria-labelledby={titre} className="rounded-lg border border-border bg-white p-4">
-      <h4 id={titre} className="flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold">
-        <span>{t("observeeLe", { date: formaterDate(observation.observe_le) })}</span>
-        <span className="rounded-full bg-beige/40 px-3 py-0.5 text-sm font-medium text-beige-fonce">{t(`natures.${observation.nature}`)}</span>
+    <article
+      ref={carte}
+      aria-labelledby={titre}
+      className="rounded-lg border border-border bg-white p-4"
+    >
+      <h4
+        id={titre}
+        className="flex flex-wrap items-center gap-x-3 gap-y-1 font-semibold"
+      >
+        <span>
+          {t("observeeLe", { date: formaterDate(observation.observe_le) })}
+        </span>
+        <span className="rounded-full bg-beige/40 px-3 py-0.5 text-sm font-medium text-beige-fonce">
+          {t(`natures.${observation.nature}`)}
+        </span>
         <span className="text-sm font-normal">{observation.support}</span>
       </h4>
       {edition ? (
@@ -59,13 +82,27 @@ export function CarteObservation({
         </div>
       ) : (
         <>
-          <p className="mt-2 break-words whitespace-pre-wrap">{observation.constat}</p>
+          <p className="mt-2 break-words whitespace-pre-wrap">
+            {observation.constat}
+          </p>
           {ouvert && (
             <div className="mt-3 flex flex-wrap items-start gap-2">
-              <Button ref={bouton} type="button" variant="outline" onClick={() => setEdition(true)}>
+              <Button
+                ref={bouton}
+                type="button"
+                variant="outline"
+                onClick={() => setEdition(true)}
+              >
                 {t("modifier")}
               </Button>
-              <SuppressionConfirmee action={supprimerObservation} id={observation.id} libelle={t("supprimer")} confirmer={t("confirmer")} avertissement={t("avertissement")} />
+              <SuppressionConfirmee
+                action={supprimerObservation}
+                id={observation.id}
+                libelle={t("supprimer")}
+                confirmer={t("confirmer")}
+                avertissement={t("avertissement")}
+                apresSuppression={apresSuppression}
+              />
             </div>
           )}
         </>
@@ -73,7 +110,12 @@ export function CarteObservation({
       <p role="status" className="text-sm">
         {annonce}
       </p>
-      <Captures observationId={observation.id} observeLe={observation.observe_le} pieces={captures} ouvert={ouvert} />
+      <Captures
+        observationId={observation.id}
+        observeLe={observation.observe_le}
+        pieces={captures}
+        ouvert={ouvert}
+      />
     </article>
   );
 }

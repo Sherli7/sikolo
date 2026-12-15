@@ -107,3 +107,37 @@ test("audit : observation, capture, modification, suppression, mission close", a
   await pageB.goto(`/espace/missions/${mission}/audit`);
   await expect(pageB.getByRole("heading", { level: 1 })).toHaveText("Introuvable");
 });
+
+test("après une suppression, le message est annoncé et le focus replacé ; erreurs de capture à côté du champ", async ({ browser }) => {
+  const a = await creerMembre({ role: "consultant", nom: "Consultante Focus" });
+  const { mission } = await creerMissionDeTest({ consultant: a.id });
+  expect((await a.client.from("observations").insert({ mission_id: mission, niveau: 1, observe_le: "2026-12-01", nature: "fait_observe", support: "Site web", constat: "Constat à supprimer." })).error).toBeNull();
+  const page = await (await browser.newContext()).newPage();
+  await seConnecter(page, a);
+  await page.goto(`/espace/missions/${mission}/audit`);
+  const hors = page.getByRole("region", { name: "Hors grille" }).first();
+  const carte = hors.getByRole("article");
+
+  // Date future : l'erreur est à côté du champ, reliée à lui.
+  await carte.getByLabel("Fichier (PNG ou JPEG)").setInputFiles({ name: "capture.png", mimeType: "image/png", buffer: PNG });
+  await carte.getByLabel("Date de la capture").fill("2999-01-01");
+  await carte.getByRole("button", { name: "Joindre la capture" }).click();
+  await expect(carte.getByLabel("Date de la capture")).toHaveAccessibleDescription("Indiquez une date qui n’est pas dans le futur.");
+
+  // Capture jointe puis retirée : message annoncé, focus sur « Joindre la capture ».
+  await carte.getByLabel("Date de la capture").fill("2026-12-01");
+  await carte.getByRole("button", { name: "Joindre la capture" }).click();
+  await expect(carte.getByRole("img")).toHaveCount(1);
+  await carte.getByRole("button", { name: "Retirer la capture" }).click();
+  await carte.getByRole("button", { name: "Confirmer le retrait" }).click();
+  await expect(carte.getByRole("img")).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: "Capture retirée." })).toBeVisible();
+  await expect(carte.getByRole("button", { name: "Joindre la capture" })).toBeFocused();
+
+  // Observation supprimée : message annoncé, focus sur le titre de sa section.
+  await carte.getByRole("button", { name: "Supprimer l’observation" }).click();
+  await carte.getByRole("button", { name: "Confirmer la suppression" }).click();
+  await expect(hors.getByRole("article")).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: "Observation supprimée." })).toBeVisible();
+  await expect(hors.getByRole("heading", { name: "Hors grille" })).toBeFocused();
+});

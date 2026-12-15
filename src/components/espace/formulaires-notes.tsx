@@ -26,10 +26,25 @@ function Retour({ etat, succes }: { etat: EtatAction; succes: string }) {
 }
 
 /** Champ de saisie d'une note, avec son erreur reliée. */
-function ChampNote({ id, libelle, aide, etat, defaut }: { id: string; libelle: string; aide?: string; etat: EtatAction; defaut?: string }) {
+function ChampNote({
+  id,
+  libelle,
+  aide,
+  etat,
+  defaut,
+}: {
+  id: string;
+  libelle: string;
+  aide?: string;
+  etat: EtatAction;
+  defaut?: string;
+}) {
   const t = useTranslations("espace");
   const erreur = etat.erreurs?.contenu;
-  const decrit = [aide ? `${id}-aide` : null, erreur ? `${id}-erreur` : null].filter(Boolean).join(" ") || undefined;
+  const decrit =
+    [aide ? `${id}-aide` : null, erreur ? `${id}-erreur` : null]
+      .filter(Boolean)
+      .join(" ") || undefined;
   return (
     <div>
       <Label htmlFor={id} className="text-base">
@@ -46,7 +61,9 @@ function ChampNote({ id, libelle, aide, etat, defaut }: { id: string; libelle: s
         required
         maxLength={5000}
         rows={4}
-        defaultValue={etat.statut === "erreur" ? (etat.valeurs?.contenu ?? defaut) : defaut}
+        defaultValue={
+          etat.statut === "erreur" ? (etat.valeurs?.contenu ?? defaut) : defaut
+        }
         aria-invalid={erreur ? true : undefined}
         aria-describedby={decrit}
         className="mt-2"
@@ -60,7 +77,13 @@ function ChampNote({ id, libelle, aide, etat, defaut }: { id: string; libelle: s
   );
 }
 
-export function FormulaireNouvelleNote({ cible, cibleId }: { cible: CibleNote; cibleId: string }) {
+export function FormulaireNouvelleNote({
+  cible,
+  cibleId,
+}: {
+  cible: CibleNote;
+  cibleId: string;
+}) {
   const t = useTranslations("espace.notes");
   const [etat, envoyer, enCours] = useActionState(ajouterNote, ETAT_REPOS);
   const formulaire = useRef<HTMLFormElement>(null);
@@ -68,10 +91,19 @@ export function FormulaireNouvelleNote({ cible, cibleId }: { cible: CibleNote; c
     if (etat.statut === "succes") formulaire.current?.reset();
   }, [etat]);
   return (
-    <form ref={formulaire} action={envoyer} className="mt-6 flex flex-col gap-3">
+    <form
+      ref={formulaire}
+      action={envoyer}
+      className="mt-6 flex flex-col gap-3"
+    >
       <input type="hidden" name="cible" value={cible} />
       <input type="hidden" name="cibleId" value={cibleId} />
-      <ChampNote id="nouvelle-note" libelle={t("nouvelle")} aide={t("aide")} etat={etat} />
+      <ChampNote
+        id="nouvelle-note"
+        libelle={t("nouvelle")}
+        aide={t("aide")}
+        etat={etat}
+      />
       <div>
         <Button type="submit" disabled={enCours}>
           {t("ajouter")}
@@ -82,15 +114,28 @@ export function FormulaireNouvelleNote({ cible, cibleId }: { cible: CibleNote; c
   );
 }
 
-export function FormulaireModifierNote({ id, contenu }: { id: string; contenu: string }) {
+export function FormulaireModifierNote({
+  id,
+  contenu,
+}: {
+  id: string;
+  contenu: string;
+}) {
   const t = useTranslations("espace.notes");
   const [etat, envoyer, enCours] = useActionState(modifierNote, ETAT_REPOS);
   return (
     <details className="mt-2">
-      <summary className="cursor-pointer text-sm font-semibold text-bleu-fonce underline">{t("modifier")}</summary>
+      <summary className="cursor-pointer text-sm font-semibold text-bleu-fonce underline">
+        {t("modifier")}
+      </summary>
       <form action={envoyer} className="mt-3 flex flex-col gap-3">
         <input type="hidden" name="id" value={id} />
-        <ChampNote id={`note-${id}`} libelle={t("modifierLibelle")} etat={etat} defaut={contenu} />
+        <ChampNote
+          id={`note-${id}`}
+          libelle={t("modifierLibelle")}
+          etat={etat}
+          defaut={contenu}
+        />
         <div>
           <Button type="submit" variant="outline" size="sm" disabled={enCours}>
             {t("enregistrer")}
