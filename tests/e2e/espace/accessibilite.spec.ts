@@ -1,7 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
+import { avecPostgresLocal } from "../../db/client";
 import { creerDemande, creerMissionDeTest } from "../../db/fabriques";
+import { deposerVersion, jourDouala, mettreADisposition, prevoirAction, recommander } from "../../db/fabriques-client";
 import { creerMembre, seConnecter, seConnecterClient } from "../comptes";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
@@ -110,10 +112,15 @@ test("chaque page de l'espace, en administration puis en consultant", async ({ b
 
 test("pages de l'espace client", async ({ page }) => {
   const consultant = await creerMembre({ role: "consultant" });
-  const { institution } = await creerMissionDeTest({ consultant: consultant.id });
+  const { mission, institution } = await creerMissionDeTest({ consultant: consultant.id });
+  await avecPostgresLocal((pg) => pg.query("update public.missions set visible_client = true where id = $1", [mission]));
+  const rec = await recommander(consultant, mission, { intitule: "Nommer un responsable du site", effet: "fort" });
+  await prevoirAction(consultant, rec, { intitule: "Rédiger la fiche de poste avec un intitulé assez long pour tester la largeur", echeance: jourDouala(-1) });
+  await recommander(consultant, mission, { intitule: "Voter un budget", effet: "moyen", depend: true });
+  await mettreADisposition(consultant, (await deposerVersion(consultant, mission, 1)).id);
   const client = await creerMembre({ role: "client", institution, nom: "Client Accessibilité" });
   await seConnecterClient(page, client);
-  for (const chemin of ["/espace/client", "/espace/client/mon-compte"]) {
+  for (const chemin of ["/espace/client", `/espace/client/missions/${mission}`, `/espace/client/missions/${INEXISTANTE}`, "/espace/client/mon-compte"]) {
     await parcourir(page, chemin);
   }
 });

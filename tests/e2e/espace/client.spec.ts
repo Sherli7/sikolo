@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { avecPostgresLocal } from "../../db/client";
 import { creerMissionDeTest } from "../../db/fabriques";
+import { deposerVersion, jourDouala, mettreADisposition, prevoirAction, recommander } from "../../db/fabriques-client";
 import { creerMembre, seConnecter, seConnecterClient } from "../comptes";
 
 const nomInstitution = (mission: string) =>
@@ -59,4 +60,69 @@ test("le client change son mot de passe", async ({ page }) => {
   await page.getByRole("button", { name: "Se déconnecter" }).click();
   await expect(page).toHaveURL(/\/espace\/connexion$/);
   await seConnecterClient(page, { email: c.email, motDePasse: nouveau });
+});
+
+test("le client suit son plan et télécharge sa version", async ({ page }) => {
+  const a = await creerMembre({ role: "consultant" });
+  const { mission, institution } = await creerMissionDeTest({ consultant: a.id });
+  const autre = await creerMissionDeTest({ consultant: a.id });
+  const cachee = (await avecPostgresLocal((pg) =>
+    pg.query("insert into public.missions (institution_id, titre, consultant_id) values ($1, 'Mission cachée', $2) returning id", [institution, a.id]),
+  )).rows[0].id as string;
+  await avecPostgresLocal((pg) => pg.query("update public.missions set visible_client = true, titre = 'Audit du site public' where id = any($1::uuid[])", [[mission, autre.mission]]));
+  const seul = await recommander(a, mission, { intitule: "Nommer un responsable du site", effet: "fort", description: "Note interne à ne pas montrer" });
+  await recommander(a, mission, { intitule: "Voter un budget annuel", effet: "fort", depend: true });
+  await prevoirAction(a, seul, { intitule: "Rédiger la fiche de poste", echeance: jourDouala(-1) });
+  await prevoirAction(a, seul, { intitule: "Désigner la personne", echeance: jourDouala(5), statut: "faite" });
+  const v1 = await deposerVersion(a, mission, 1);
+  const c = await creerMembre({ role: "client", institution });
+
+  await seConnecterClient(page, c);
+  const carte = page.getByRole("article", { name: "Audit du site public" });
+  await expect(carte).toContainText("En cours");
+  await expect(carte).toContainText("Plan d’action disponible avec le rapport.");
+  await expect(carte).not.toContainText("action faite");
+  await expect(page.getByRole("article")).toHaveCount(1);
+
+  await carte.getByRole("link", { name: "Voir la mission" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Audit du site public" })).toBeVisible();
+  await expect(page.getByRole("main")).toContainText("Aucun rapport n’est encore disponible.");
+  await expect(page.getByRole("main")).toContainText("Le plan d’action sera disponible avec le rapport.");
+  const urlMission = page.url();
+
+  await mettreADisposition(a, v1.id);
+  await page.goto("/espace/client");
+  await expect(carte).toContainText("1 action faite sur 2");
+  await expect(carte).toContainText("1 en retard");
+  await expect(carte).toContainText("1 rapport disponible");
+
+  await page.goto(urlMission);
+  const lien = page.getByRole("link", { name: "Télécharger la version 1 (PDF)" });
+  const reponse = await page.request.get((await lien.getAttribute("href"))!);
+  expect(reponse.status()).toBe(200);
+  expect((await reponse.body()).subarray(0, 4).toString()).toBe("%PDF");
+  await expect(page.getByRole("heading", { level: 3, name: "Actions que le service peut conduire seul" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Actions qui demandent une décision de la direction" })).toBeVisible();
+  const tableau = page.getByRole("table", { name: "Nommer un responsable du site" });
+  for (const colonne of ["Action", "Responsable", "Échéance", "Indicateur", "Statut"]) {
+    await expect(tableau.getByRole("columnheader", { name: colonne })).toBeVisible();
+  }
+  await expect(tableau.getByRole("row", { name: /Rédiger la fiche de poste/ })).toContainText("En retard");
+  await expect(tableau.getByRole("row", { name: /Désigner la personne/ })).toContainText("Faite");
+  await expect(tableau.getByRole("row", { name: /Désigner la personne/ })).not.toContainText("En retard");
+  await expect(page.getByRole("region", { name: "Voter un budget annuel" })).toContainText("Aucune action prévue.");
+  await expect(page.getByRole("main")).not.toContainText("Note interne");
+
+  await avecPostgresLocal((pg) => pg.query("update public.missions set etat = 'terminee', cloturee_le = now() where id = $1", [mission]));
+  await page.reload();
+  await expect(page.getByRole("main")).toContainText("Suivi terminé le");
+  await expect(page.getByRole("main")).not.toContainText("En retard");
+  await page.goto("/espace/client");
+  await expect(carte).toContainText("Terminée");
+  await expect(carte).not.toContainText("en retard");
+
+  for (const id of [cachee, autre.mission, "pas-un-identifiant"]) {
+    await page.goto(`/espace/client/missions/${id}`);
+    await expect(page.getByRole("heading", { level: 1, name: "Introuvable" }), id).toBeVisible();
+  }
 });
