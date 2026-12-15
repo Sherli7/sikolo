@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { estEnRetard, ordonnerPlan, schemaAction, type ActionListee } from "@/lib/audit/plan-action";
+import { estEnRetard, ordonnerPlan, schemaAction, schemaModificationAction, type ActionListee } from "@/lib/audit/plan-action";
 import type { Intensite } from "@/lib/audit/recommandations";
 import { validerFormulaire } from "@/lib/validation/espace";
 
@@ -57,6 +57,13 @@ describe("schemaAction", () => {
     const r = validerFormulaire(schemaAction, { ...valide, ...extra });
     return r.succes ? {} : r.erreurs;
   };
+
+  it("en modification, le statut est exigé (pas de retour silencieux à « À faire »)", () => {
+    const r = validerFormulaire(schemaModificationAction, valide);
+    expect(r.succes ? {} : r.erreurs).toEqual({ statut: "statut" });
+    const ok = validerFormulaire(schemaModificationAction, { ...valide, statut: "faite" });
+    expect(ok.succes && ok.donnees.statut).toBe("faite");
+  });
 
   it("statut absent ⇒ a_faire", () => {
     const r = validerFormulaire(schemaAction, valide);

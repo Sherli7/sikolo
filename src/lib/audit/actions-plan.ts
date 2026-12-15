@@ -7,7 +7,7 @@ import { estUuid } from "@/lib/espace/format";
 import { exigerMembre } from "@/lib/espace/session";
 import { clientServeur } from "@/lib/supabase/serveur";
 import { validerFormulaire, versObjet } from "@/lib/validation/espace";
-import { schemaAction } from "./plan-action";
+import { schemaAction, schemaModificationAction } from "./plan-action";
 
 /** Crée une action sur une recommandation (pas d'id) ou modifie une action existante (id). */
 export async function enregistrerAction(_etat: EtatAction, formData: FormData): Promise<EtatAction> {
@@ -23,7 +23,7 @@ export async function enregistrerAction(_etat: EtatAction, formData: FormData): 
   };
   const creation = !entree.id;
   if (!creation && !estUuid(entree.id)) return { statut: "erreur", message: "serveur", valeurs };
-  const r = validerFormulaire(schemaAction, { ...entree, statut: entree.statut || undefined });
+  const r = validerFormulaire(creation ? schemaAction : schemaModificationAction, { ...entree, statut: entree.statut || undefined });
   const recoInvalide = creation && !estUuid(entree.recommandation_id ?? "");
   if (!r.succes || recoInvalide) {
     return { statut: "erreur", erreurs: { ...(recoInvalide ? { recommandation_id: "recommandation_id" } : {}), ...(r.succes ? {} : r.erreurs) }, valeurs };

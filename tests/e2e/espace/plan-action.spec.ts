@@ -57,8 +57,11 @@ test("plan d'action : ajout depuis une recommandation, retard, tri, erreurs, sta
 
   const tableau = page.getByRole("table", { name: "Plan d’action" });
   await saisir(null, { intitule: "A1 Écrire le calendrier éditorial", responsable: "Chargée de communication", echeance: jourDouala(-1), indicateur: "Une publication par semaine" });
-  const ligne = (intitule: string) => tableau.getByRole("row").filter({ has: page.getByRole("cell", { name: intitule, exact: true }) });
+  // L'intitulé de l'action est l'en-tête de sa ligne ; les boutons portent son nom.
+  const ligne = (intitule: string) => tableau.getByRole("row").filter({ has: page.getByRole("rowheader", { name: intitule, exact: true }) });
   const a1 = ligne("A1 Écrire le calendrier éditorial");
+  await expect(a1.getByRole("button", { name: "Modifier l’action « A1 Écrire le calendrier éditorial »", exact: true })).toBeVisible();
+  await expect(a1.getByRole("button", { name: "Supprimer l’action « A1 Écrire le calendrier éditorial »", exact: true })).toBeVisible();
   await expect(a1).toContainText("En retard");
   await expect(a1).toContainText("À faire");
 

@@ -36,6 +36,7 @@ export function SuppressionConfirmee({
   confirmer,
   avertissement,
   apresSuppression,
+  nom,
 }: {
   action: Action;
   id: string;
@@ -43,6 +44,8 @@ export function SuppressionConfirmee({
   confirmer: string;
   avertissement?: string;
   apresSuppression?: (message: string | undefined) => void;
+  /** Nom accessible du bouton quand plusieurs boutons identiques se suivent (une ligne de tableau, par exemple). */
+  nom?: string;
 }) {
   const t = useTranslations("espace.audit");
   const [demandee, setDemandee] = useState(false);
@@ -53,7 +56,7 @@ export function SuppressionConfirmee({
   }, ETAT_REPOS);
   if (!demandee) {
     return (
-      <Button type="button" variant="outline" onClick={() => setDemandee(true)}>
+      <Button type="button" variant="outline" onClick={() => setDemandee(true)} aria-label={nom}>
         {libelle}
       </Button>
     );

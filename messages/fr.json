@@ -1290,6 +1290,7 @@
       "edition": "Modifier l’action « {intitule} »",
       "annuler": "Annuler",
       "supprimer": "Supprimer l’action",
+      "supprimerNom": "Supprimer l’action « {intitule} »",
       "confirmer": "Confirmer la suppression",
       "avertissement": "L’action sera supprimée définitivement.",
       "messages": {
