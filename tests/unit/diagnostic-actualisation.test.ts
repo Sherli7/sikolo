@@ -21,9 +21,14 @@ describe("sourcesActualisation", () => {
 });
 
 describe("constatActualisation", () => {
-  it("un flux récent est un appui, avec le nombre de publications des 90 derniers jours", () => {
+  it("un flux récent avec au moins 3 publications en 90 jours est un appui", () => {
+    const c = constatActualisation({ flux: rss("Tue, 02 Dec 2026 09:00:00 +0100", "Mon, 10 Nov 2026 09:00:00 +0100", "Mon, 20 Oct 2026 09:00:00 +0100", "Mon, 10 Aug 2026 09:00:00 +0100"), plan: null, maintenant: MAINTENANT });
+    expect(c).toEqual({ aspect: "actualisation", cle: "actualisation.publications_recentes", appreciation: "appui", critere: "qualite_contenu", valeurs: { date: "02/12/2026", n: 3 } });
+  });
+
+  it("une ou deux publications seulement en 90 jours sont à noter", () => {
     const c = constatActualisation({ flux: rss("Tue, 02 Dec 2026 09:00:00 +0100", "Mon, 10 Nov 2026 09:00:00 +0100", "Mon, 10 Aug 2026 09:00:00 +0100"), plan: null, maintenant: MAINTENANT });
-    expect(c).toEqual({ aspect: "actualisation", cle: "actualisation.publications_recentes", appreciation: "appui", critere: "qualite_contenu", valeurs: { date: "02/12/2026", n: 2 } });
+    expect(c).toEqual({ aspect: "actualisation", cle: "actualisation.publications_rares", appreciation: "a_noter", critere: "qualite_contenu", valeurs: { date: "02/12/2026", n: 2 } });
   });
 
   it("un flux dont la dernière publication date de plus de 90 jours est une limite, même si le plan du site est récent", () => {
@@ -33,7 +38,7 @@ describe("constatActualisation", () => {
 
   it("lit un flux Atom", () => {
     const atom = '<feed xmlns="http://www.w3.org/2005/Atom"><entry><updated>2026-12-01T10:00:00Z</updated></entry></feed>';
-    expect(constatActualisation({ flux: atom, plan: null, maintenant: MAINTENANT })).toMatchObject({ cle: "actualisation.publications_recentes", valeurs: { date: "01/12/2026", n: 1 } });
+    expect(constatActualisation({ flux: atom, plan: null, maintenant: MAINTENANT })).toMatchObject({ cle: "actualisation.publications_rares", valeurs: { date: "01/12/2026", n: 1 } });
   });
 
   it("sans flux daté, se rabat sur le plan du site", () => {

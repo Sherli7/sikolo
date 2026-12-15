@@ -1487,6 +1487,7 @@
       "contenu_javascript": "La page affiche son contenu par JavaScript : nous n’avons pas pu le lire. Ce point se vérifie à la main.",
       "actualisation": {
         "publications_recentes": "Dernière publication du flux d’actualités le {date} ; {n, plural, one {# publication} other {# publications}} dans le flux ces trois derniers mois.",
+        "publications_rares": "Dernière publication du flux d’actualités le {date}, mais {n, plural, one {une seule publication} other {seulement # publications}} ces trois derniers mois : le rythme reste faible.",
         "publications_anciennes": "Dernière publication du flux d’actualités le {date}, il y a plus de trois mois : le site paraît peu renouvelé.",
         "modification_recente": "Dernière modification déclarée par le plan du site le {date}, il y a moins de trois mois.",
         "modification_ancienne": "Dernière modification déclarée par le plan du site le {date}, il y a plus de trois mois : le site paraît peu renouvelé.",
