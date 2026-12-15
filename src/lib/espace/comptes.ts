@@ -8,6 +8,11 @@ export type EntreeInvitation = { nom: string; email: string; role: "admin" | "co
 
 export type ResultatInvitation = { ok: true } | { ok: false; erreur: "deja_membre" | "envoi" | "institution" };
 
+/** Échappe \\, % et _ pour qu'un motif « ilike » ne compare que le texte exact (sans tenir compte de la casse). */
+export function echapperMotif(texte: string): string {
+  return texte.replace(/[\\%_]/g, (c) => `\\${c}`);
+}
+
 export function lienDeConfirmation(): string {
   return `${urlDuSite()}/espace/auth/confirmer`;
 }
@@ -23,7 +28,7 @@ export async function inviterMembre(
 ): Promise<ResultatInvitation> {
   const { admin } = deps;
   // Supabase renvoie l'invitation à un compte non encore activé au lieu de refuser : on vérifie d'abord les profils.
-  const { data: existant } = await admin.from("profils").select("id").ilike("email", entree.email).maybeSingle();
+  const { data: existant } = await admin.from("profils").select("id").ilike("email", echapperMotif(entree.email)).maybeSingle();
   if (existant) return { ok: false, erreur: "deja_membre" };
   // Un compte client exige une institution existante : vérifiée avant l'envoi de l'e-mail.
   if (entree.role === "client") {

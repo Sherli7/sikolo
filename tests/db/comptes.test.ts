@@ -91,6 +91,23 @@ describe("profils, droits et journal", () => {
     });
   });
 
+  it("deux mises à jour de profils simultanées passent l'une après l'autre (garde du dernier administrateur)", async () => {
+    await avecPostgresLocal((t1) =>
+      avecPostgresLocal(async (t2) => {
+        await t1.query("begin");
+        await t2.query("begin");
+        try {
+          await t1.query("update public.profils set nom = nom where id = $1", [adminA.id]);
+          await t2.query("set local statement_timeout = 500");
+          await expect(t2.query("update public.profils set nom = nom where id = $1", [adminB.id])).rejects.toThrow(/statement timeout/);
+        } finally {
+          await t2.query("rollback");
+          await t1.query("rollback");
+        }
+      }),
+    );
+  });
+
   it("personne ne lit les profils ni le journal sans être de l'équipe", async () => {
     const anon = clientAnonyme();
     const profils = await anon.from("profils").select("id");
