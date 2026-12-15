@@ -797,6 +797,9 @@
         "suppression_envoi": "Rapport : envoi de la version {version} retiré",
         "visibilite_client_oui": "Mission rendue visible par le client",
         "visibilite_client_non": "Mission masquée au client",
+        "ia_autorisee_oui": "IA autorisée pour la mission",
+        "ia_autorisee_non": "IA retirée pour la mission",
+        "premier_jet": "Premier jet demandé ({champ})",
         "creation_mise_a_disposition": "Rapport : version {version} mise à disposition du client",
         "suppression_mise_a_disposition": "Rapport : version {version} retirée de l’espace client"
       },
@@ -831,6 +834,10 @@
         "accompagnement": "Pack accompagnement",
         "ia-responsable": "Pack intelligence artificielle responsable",
         "transformation": "Pack transformation"
+      },
+      "champsIa": {
+        "synthese": "synthèse",
+        "conclusion": "conclusion"
       }
     },
     "parcours": {
@@ -1020,6 +1027,13 @@
         "aide": "Le client verra cette mission, son plan d’action et les versions du rapport mises à sa disposition. Il ne voit jamais les constats, les captures ni les notes.",
         "enregistrer": "Enregistrer la visibilité",
         "enregistree": "Visibilité enregistrée."
+      },
+      "ia": {
+        "titre": "Intelligence artificielle",
+        "case": "Autoriser l’IA pour cette mission",
+        "aide": "À cocher seulement avec l’accord du client. Les constats et recommandations, sans nom de personne ni nom de l’institution, sont alors envoyés au service d’IA quand l’équipe demande un premier jet.",
+        "enregistrer": "Enregistrer l’autorisation",
+        "enregistree": "Autorisation enregistrée."
       }
     },
     "conversion": {
@@ -1352,6 +1366,18 @@
         "disponible": "Version mise à disposition du client.",
         "retiree": "Version retirée de l’espace client.",
         "missionInvisible": "La mission n’est pas visible par le client : cette version n’apparaîtra dans son espace qu’une fois la mission rendue visible (fiche de la mission)."
+      },
+      "ia": {
+        "proposer": {
+          "synthese": "Proposer un premier jet de la synthèse",
+          "conclusion": "Proposer un premier jet de la conclusion"
+        },
+        "enCours": "Rédaction du premier jet…",
+        "titre": "Proposition à relire",
+        "avertissement": "Texte proposé par l’IA à partir de vos constats : relisez-le et corrigez-le avant de l’enregistrer.",
+        "reprendre": "Reprendre dans le champ",
+        "ecarter": "Écarter",
+        "repris": "Texte repris dans le champ. Pensez à enregistrer."
       }
     }
   },

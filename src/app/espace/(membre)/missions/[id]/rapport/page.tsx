@@ -8,6 +8,7 @@ import { chargerRapport } from "@/lib/audit/construire-rapport";
 import { FIGURES_MAX, rapportComplet } from "@/lib/audit/rapport";
 import { estUuid } from "@/lib/espace/format";
 import { exigerMembre } from "@/lib/espace/session";
+import { iaConfiguree } from "@/lib/ia/client";
 import { clientServeur } from "@/lib/supabase/serveur";
 import { Annexes, type CaptureACocher } from "./annexes";
 import { Generation } from "./generation";
@@ -42,7 +43,7 @@ export default async function RapportMission({ params }: { params: Promise<{ id:
   const rapports = (lignes ?? []) as LigneRapport[];
   const auteursIds = [...new Set(rapports.map((r) => r.genere_par).filter((x): x is string => !!x))];
   const [{ data: visibilite }, { data: auteurs }, urlsPdf, urlsCaptures] = await Promise.all([
-    supabase.from("missions").select("visible_client").eq("id", id).maybeSingle(),
+    supabase.from("missions").select("visible_client, ia_autorisee").eq("id", id).maybeSingle(),
     auteursIds.length ? supabase.from("profils").select("id, nom").in("id", auteursIds) : Promise.resolve({ data: [] as { id: string; nom: string }[] }),
     urlsSignees(supabase, "rapports", rapports.map((r) => r.chemin_stockage)),
     urlsSignees(supabase, "audit", captures.map((c) => c.chemin)),
@@ -89,7 +90,7 @@ export default async function RapportMission({ params }: { params: Promise<{ id:
       {!ouvert && <p className="mt-3 rounded-lg border-2 border-beige-fonce bg-white p-3 font-semibold">{t("audit.lectureSeule")}</p>}
 
       <div className="mt-8 flex flex-col gap-10">
-        {section("redaction", t("rapport.redaction.titre"), <Redaction missionId={id} textes={donnees.redaction} ouvert={ouvert} />)}
+        {section("redaction", t("rapport.redaction.titre"), <Redaction missionId={id} textes={donnees.redaction} ouvert={ouvert} ia={!!visibilite?.ia_autorisee && iaConfiguree()} />)}
         {section("annexes", t("rapport.annexes.titre"), <Annexes missionId={id} captures={aCocher} ouvert={ouvert} />)}
         {section(
           "verification",

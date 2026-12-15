@@ -99,6 +99,10 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
         return a(l.entite === "contact" ? "suppression_contact" : "suppression");
       case "visibilite_client":
         return a(l.details.visible ? "visibilite_client_oui" : "visibilite_client_non");
+      case "ia_autorisee":
+        return a(l.details.autorisee ? "ia_autorisee_oui" : "ia_autorisee_non");
+      case "premier_jet":
+        return a("premier_jet", { champ: t(`journal.champsIa.${l.details.champ === "conclusion" ? "conclusion" : "synthese"}`) });
       case "invitation": {
         const role = String(l.details.role ?? "");
         return a("invitation", { role: t.has(`roles.${role}`) ? t(`roles.${role}`) : "—" });

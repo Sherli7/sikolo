@@ -124,3 +124,22 @@ test("pages de l'espace client", async ({ page }) => {
     await parcourir(page, chemin);
   }
 });
+
+test("onglet Rapport avec la proposition de premier jet ouverte", async ({ browser }) => {
+  const admin = await creerMembre({ role: "admin", nom: "Admin Accessibilité IA" });
+  const consultant = await creerMembre({ role: "consultant", nom: "Consultant Accessibilité IA" });
+  const { mission } = await creerMissionDeTest({ consultant: consultant.id });
+  expect((await consultant.client.from("observations").insert({ mission_id: mission, niveau: 1, observe_le: jourDouala(), nature: "fait_observe", support: "Site web", constat: "Constat pour le premier jet." })).error).toBeNull();
+  expect((await admin.client.from("missions").update({ ia_autorisee: true }).eq("id", mission)).error).toBeNull();
+
+  const page = await (await browser.newContext()).newPage();
+  await seConnecter(page, consultant);
+  await parcourir(page, `/espace/missions/${mission}/rapport`);
+  await page.getByRole("button", { name: "Proposer un premier jet de la synthèse" }).click();
+  await expect(page.getByRole("heading", { name: "Proposition à relire" })).toBeFocused();
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
+  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  expect(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+  await page.setViewportSize({ width: 360, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+});
