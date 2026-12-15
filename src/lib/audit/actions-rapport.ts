@@ -69,7 +69,9 @@ export async function genererVersionFinale(_etat: EtatAction, formData: FormData
 
   const { data: derniere } = await supabase.from("rapports").select("version").eq("mission_id", mission_id).order("version", { ascending: false }).limit(1).maybeSingle();
   const version = ((derniere?.version as number | undefined) ?? 0) + 1;
-  const pdf = await construireRapport(supabase, chargement, { projet: false, version, genereLe: aujourdhuiADouala(new Date()) });
+  const { pdf, manquantes, illisibles } = await construireRapport(supabase, chargement, { projet: false, version, genereLe: aujourdhuiADouala(new Date()) });
+  if (manquantes) return { statut: "erreur", message: "capture_manquante" };
+  if (illisibles) return { statut: "erreur", message: "image_illisible" };
 
   const chemin = `missions/${mission_id}/${randomUUID()}.pdf`;
   const depot = await supabase.storage.from("rapports").upload(chemin, pdf, { contentType: "application/pdf", upsert: false });

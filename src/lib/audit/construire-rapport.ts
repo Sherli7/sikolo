@@ -88,22 +88,42 @@ export async function chargerRapport(supabase: Client, missionId: string): Promi
   return { mission: { id: mission.id as string, titre: mission.titre as string, etat: mission.etat as string }, donnees, captures, verification };
 }
 
-/** Télécharge les captures retenues (bucket privé, sous RLS) pour les figures du modèle. */
-async function imagesDesFigures(supabase: Client, modele: ModeleRapport): Promise<Map<string, ImageRapport>> {
+/**
+ * Télécharge les captures retenues (bucket privé, sous RLS) pour les figures du modèle. Une capture absente
+ * du stockage ou illisible est comptée, et sa figure imprimée sans image.
+ */
+async function imagesDesFigures(supabase: Client, modele: ModeleRapport): Promise<{ images: Map<string, ImageRapport>; manquantes: number; illisibles: number }> {
   const images = new Map<string, ImageRapport>();
+  let manquantes = 0;
+  let illisibles = 0;
   await Promise.all(
     modele.figures.map(async (f) => {
       const { data } = await supabase.storage.from("audit").download(f.chemin);
-      if (data) images.set(f.captureId, await preparerImagePdf(Buffer.from(await data.arrayBuffer())));
+      if (!data) {
+        manquantes += 1;
+        return;
+      }
+      try {
+        images.set(f.captureId, await preparerImagePdf(Buffer.from(await data.arrayBuffer())));
+      } catch {
+        illisibles += 1;
+      }
     }),
   );
-  return images;
+  return { images, manquantes, illisibles };
 }
 
-/** Rend le rapport d'une mission en PDF : aperçu (« PROJET ») ou version finale numérotée. */
-export async function construireRapport(supabase: Client, chargement: ChargementRapport, options: { projet: boolean; version: number | null; genereLe: string }): Promise<Buffer> {
+export type RapportConstruit = { pdf: Buffer; manquantes: number; illisibles: number };
+
+/**
+ * Rend le rapport d'une mission en PDF : aperçu (« PROJET ») ou version finale numérotée. Les captures
+ * manquantes ou illisibles sont comptées : l'aperçu se génère quand même, la version finale est refusée.
+ */
+export async function construireRapport(supabase: Client, chargement: ChargementRapport, options: { projet: boolean; version: number | null; genereLe: string }): Promise<RapportConstruit> {
   // L'aperçu reste sous le plafond de figures, même quand la liste de vérification signale un dépassement.
   const modele = assemblerRapport(options.projet ? limiterFigures(chargement.donnees, FIGURES_MAX) : chargement.donnees);
   const t = (await getTranslations({ locale: LOCALE, namespace: "rapportPdf" })) as unknown as Traduire;
-  return rendreRapportPdf(modele, { ...options, images: await imagesDesFigures(supabase, modele) }, t);
+  const { images, manquantes, illisibles } = await imagesDesFigures(supabase, modele);
+  if (!options.projet && (manquantes || illisibles)) return { pdf: Buffer.alloc(0), manquantes, illisibles };
+  return { pdf: await rendreRapportPdf(modele, { ...options, images }, t), manquantes, illisibles };
 }

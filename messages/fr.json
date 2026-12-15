@@ -652,7 +652,9 @@
       "ia_vide": "Ajoutez d’abord des constats ou des recommandations.",
       "ia_refus": "Le service d’IA n’a pas voulu rédiger ce texte. Écrivez-le vous-même.",
       "ia_indisponible": "Le service d’IA ne répond pas. Réessayez dans un instant.",
-      "ia_cle_absente": "Le service d’IA n’est pas configuré."
+      "ia_cle_absente": "Le service d’IA n’est pas configuré.",
+      "capture_manquante": "Une capture retenue pour le rapport est introuvable. Retirez-la du rapport ou déposez-la de nouveau.",
+      "image_illisible": "Une capture retenue pour le rapport ne peut pas être lue. Retirez-la du rapport ou déposez-la de nouveau."
     },
     "introuvable": {
       "titre": "Introuvable",

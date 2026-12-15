@@ -12,7 +12,7 @@ export async function GET(_requete: Request, { params }: { params: Promise<{ id:
   const supabase = await clientServeur();
   const chargement = await chargerRapport(supabase, id);
   if (!chargement) return new Response(null, { status: 404 });
-  const pdf = await construireRapport(supabase, chargement, { projet: true, version: null, genereLe: aujourdhuiADouala(new Date()) });
+  const { pdf } = await construireRapport(supabase, chargement, { projet: true, version: null, genereLe: aujourdhuiADouala(new Date()) });
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",

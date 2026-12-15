@@ -68,4 +68,18 @@ describe("rendreRapportPdf", () => {
     const pdf = await rendreRapportPdf(long, { projet: true, version: null, genereLe: "2026-12-15", images: new Map() }, t);
     expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
   }, 60_000);
+
+  it("des lignes du plan aux champs de longueur maximale sont rendues en entier", async () => {
+    const m = modele();
+    const champ = (n: number, i: number, nom: string) => `${`${nom} ${i} détaillé `.repeat(40).slice(0, n - 12)} FIN-${nom}-${String(i).padStart(2, "0")}`;
+    m.plan = Array.from({ length: 12 }, (_, i) => ({
+      recommandation: "Publier un calendrier",
+      intitule: champ(300, i, "INT"),
+      responsable: champ(200, i, "RES"),
+      echeance: "2027-01-15",
+      indicateur: champ(500, i, "IND"),
+    }));
+    const contenu = (await texte(await rendreRapportPdf(m, { projet: false, version: 1, genereLe: "2026-12-15", images: new Map() }, t))).replace(/\s+/g, "");
+    for (let i = 0; i < 12; i++) for (const nom of ["INT", "RES", "IND"]) expect(contenu).toContain(`FIN-${nom}-${String(i).padStart(2, "0")}`);
+  }, 120_000);
 });
