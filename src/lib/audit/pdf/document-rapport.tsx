@@ -19,8 +19,8 @@ const s = StyleSheet.create({
   gardeMission: { fontSize: 12, marginTop: 8 },
   gardeFilet: { borderTopWidth: 2, borderTopColor: C.beige, width: 96, marginVertical: 28 },
   gardeLigne: { fontSize: 10, marginTop: 4 },
-  gardeConfidentiel: { position: "absolute", left: 64, right: 64, bottom: 64, fontSize: 9, fontStyle: "italic", color: C.beigeFonce },
-  h1: { fontFamily: "Playfair Display", fontWeight: 700, fontSize: 20, color: C.bleuFonce, marginBottom: 12, paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: C.bleuFonce },
+  gardeConfidentiel: { position: "absolute", left: 64, right: 64, top: 760, fontSize: 9, fontStyle: "italic", color: C.beigeFonce },
+  h1: { fontFamily: "Playfair Display", fontWeight: 700, fontSize: 20, lineHeight: 1.3, color: C.bleuFonce, marginBottom: 14, paddingBottom: 8, borderBottomWidth: 1, borderBottomColor: C.bleuFonce },
   h2: { fontFamily: "Playfair Display", fontWeight: 600, fontSize: 14, color: C.bleuFonce, marginTop: 16, marginBottom: 6 },
   h3: { fontWeight: 600, fontSize: 11, marginTop: 10, marginBottom: 4 },
   paragraphe: { marginBottom: 8 },
@@ -37,7 +37,8 @@ const s = StyleSheet.create({
   figure: { marginBottom: 18, alignItems: "center" },
   image: { maxWidth: 480, maxHeight: 520, objectFit: "contain" },
   legende: { fontWeight: 600, fontSize: 10, marginTop: 6, textAlign: "center" },
-  pied: { position: "absolute", left: 56, right: 56, bottom: 28, flexDirection: "row", justifyContent: "space-between", fontSize: 8, color: C.beigeFonce, borderTopWidth: 1, borderTopColor: C.filet, paddingTop: 6 },
+  // Placé depuis le haut (A4 : 841,89 pt) : avec un interligne de page, @react-pdf perd les éléments placés par « bottom ».
+  pied: { position: "absolute", left: 56, right: 56, top: 798, flexDirection: "row", justifyContent: "space-between", fontSize: 8, color: C.beigeFonce, borderTopWidth: 1, borderTopColor: C.filet, paddingTop: 6 },
   filigrane: { position: "absolute", top: 360, left: 0, right: 0, textAlign: "center", fontFamily: "Playfair Display", fontWeight: 700, fontSize: 110, color: C.beige, opacity: 0.18, transform: "rotate(-35deg)" },
 });
 

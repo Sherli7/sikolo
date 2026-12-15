@@ -53,6 +53,9 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
     }
     if (l.entite === "recommandation" && t.has(`journal.actions.${l.action}_recommandation`)) return a(`${l.action}_recommandation`);
     if (l.entite === "action" && t.has(`journal.actions.${l.action}_action`)) return a(`${l.action}_action`);
+    if ((l.entite === "rapport" || l.entite === "envoi") && t.has(`journal.actions.${l.action}_${l.entite}`)) {
+      return a(`${l.action}_${l.entite}`, { version: String(l.details.version ?? "—") });
+    }
     switch (l.action) {
       case "changement_statut":
       case "changement_role":

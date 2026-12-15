@@ -542,6 +542,15 @@
         "echeance": "Indiquez une échéance valide.",
         "indicateur": "Indiquez l’indicateur (2 à 500 caractères).",
         "statut": "Choisissez un statut."
+      },
+      "redaction": {
+        "contexte": "Le contexte fait 6 000 caractères au plus.",
+        "synthese": "La synthèse fait 6 000 caractères au plus.",
+        "conclusion": "La conclusion fait 6 000 caractères au plus."
+      },
+      "envoi": {
+        "envoye_le": "Indiquez une date d’envoi qui n’est pas dans le futur.",
+        "destinataire": "Indiquez le destinataire (2 à 300 caractères)."
       }
     },
     "roles": {
@@ -768,7 +777,10 @@
         "suppression_recommandation": "Recommandation supprimée",
         "creation_action": "Action ajoutée au plan",
         "modification_action": "Action du plan modifiée",
-        "suppression_action": "Action retirée du plan"
+        "suppression_action": "Action retirée du plan",
+        "generation_rapport": "Rapport : version {version} générée",
+        "creation_envoi": "Rapport : envoi de la version {version} noté",
+        "suppression_envoi": "Rapport : envoi de la version {version} retiré"
       },
       "champs": {
         "nom": "nom",
@@ -981,7 +993,8 @@
         "suivi": "Suivi",
         "audit": "Audit",
         "recommandations": "Recommandations",
-        "planAction": "Plan d’action"
+        "planAction": "Plan d’action",
+        "rapport": "Rapport"
       }
     },
     "conversion": {
@@ -1231,6 +1244,80 @@
         "ajoutee": "Action ajoutée au plan.",
         "enregistree": "Action enregistrée.",
         "supprimee": "Action retirée du plan."
+      }
+    },
+    "rapport": {
+      "intro": "Le rapport est remis tel quel à l’institution. Rédigez les textes, choisissez les captures à mettre en annexe, relisez l’aperçu, puis générez une version finale : elle est numérotée et ne peut plus être modifiée.",
+      "redaction": {
+        "titre": "Textes du rapport",
+        "contexte": "Contexte et mandat",
+        "contexteAide": "Ce que l’institution a demandé et dans quelles conditions l’audit a été mené.",
+        "synthese": "Synthèse",
+        "syntheseAide": "L’essentiel en quelques paragraphes, pour une direction qui ne lira que cette page. Obligatoire pour la version finale.",
+        "conclusion": "Conclusion",
+        "conclusionAide": "Facultative.",
+        "paragraphes": "Laissez une ligne vide entre deux paragraphes.",
+        "enregistrer": "Enregistrer les textes",
+        "enregistres": "Textes enregistrés."
+      },
+      "annexes": {
+        "titre": "Annexes",
+        "intro": "Cochez les captures à reproduire en annexe du rapport ; elles y sont numérotées « Figure 1, 2… » dans l’ordre des constats.",
+        "aucune": "Aucune capture n’a été jointe aux observations.",
+        "case": "Mettre en annexe : {legende}",
+        "caseSansLegende": "Mettre en annexe : capture du {date}",
+        "alt": "Capture du {date}",
+        "compte": "{nombre, plural, =0 {Aucune figure retenue} one {Une figure retenue} other {# figures retenues}} ({max} au plus).",
+        "enregistrer": "Enregistrer le choix des annexes",
+        "enregistre": "Choix des annexes enregistré."
+      },
+      "verification": {
+        "titre": "Vérification avant version finale",
+        "fait": "Fait",
+        "aFaire": "À faire",
+        "synthese": "La synthèse est rédigée.",
+        "observation": "Au moins une observation est saisie.",
+        "recommandation": "Au moins une recommandation est formulée.",
+        "actions": "Chaque recommandation a au moins une action.",
+        "sansAction": "Sans action : {liste}.",
+        "figures": "{max} figures en annexe au plus ({nombre} retenues)."
+      },
+      "apercu": {
+        "titre": "Aperçu",
+        "texte": "L’aperçu porte la mention « PROJET » sur chaque page et n’est pas archivé.",
+        "lien": "Voir l’aperçu (PDF, nouvel onglet)"
+      },
+      "generation": {
+        "titre": "Version finale",
+        "bouton": "Générer la version finale",
+        "incomplet": "Complétez d’abord les points marqués « À faire ».",
+        "confirmation": "Le document sera figé et numéroté (version {version}). Il ne pourra plus être modifié.",
+        "confirmer": "Confirmer la génération",
+        "annuler": "Annuler",
+        "enCours": "Génération en cours…",
+        "generee": "Version finale générée."
+      },
+      "versions": {
+        "titre": "Versions finales",
+        "aucune": "Aucune version finale pour l’instant.",
+        "version": "Version {version}",
+        "meta": "Générée le {date} par {auteur}, {taille} Ko.",
+        "auteurInconnu": "un membre de l’équipe",
+        "telecharger": "Télécharger la version {version} (PDF)",
+        "pasEnvoyee": "Pas encore envoyée.",
+        "envoyee": "Envoyée le {date} à : {destinataire}",
+        "envois": "Envois de la version {version}",
+        "marquer": "Marquer comme envoyée",
+        "date": "Date d’envoi",
+        "destinataire": "Destinataire",
+        "destinataireAide": "Une personne ou une fonction.",
+        "noter": "Noter l’envoi",
+        "annuler": "Annuler",
+        "retirer": "Retirer cet envoi",
+        "confirmerRetrait": "Confirmer le retrait",
+        "avertissementRetrait": "L’envoi noté sera retiré ; le retrait est inscrit au journal.",
+        "envoiNote": "Envoi noté.",
+        "envoiRetire": "Envoi retiré."
       }
     }
   },

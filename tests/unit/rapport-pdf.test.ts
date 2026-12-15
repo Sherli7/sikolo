@@ -40,7 +40,7 @@ describe("rendreRapportPdf", () => {
     expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
     expect(pdf.length).toBeGreaterThan(5000);
     const contenu = await texte(pdf);
-    for (const attendu of ["PROJET", "Rapport d’audit de communication numérique", "Non observé", "Figure 1", "Institut de test", "Chargée de communication", "Fait observé"]) {
+    for (const attendu of ["SIKOLO Agence Conseil · Confidentiel", "page 2 / ", "Document confidentiel, destiné à Institut de test", "PROJET", "Rapport d’audit de communication numérique", "Non observé", "Figure 1", "Institut de test", "Chargée de communication", "Fait observé"]) {
       expect(contenu, attendu).toContain(attendu);
     }
     expect(contenu).not.toContain("À faire");
