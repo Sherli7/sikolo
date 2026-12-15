@@ -53,7 +53,7 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
     }
     if (l.entite === "recommandation" && t.has(`journal.actions.${l.action}_recommandation`)) return a(`${l.action}_recommandation`);
     if (l.entite === "action" && t.has(`journal.actions.${l.action}_action`)) return a(`${l.action}_action`);
-    if ((l.entite === "rapport" || l.entite === "envoi") && t.has(`journal.actions.${l.action}_${l.entite}`)) {
+    if ((l.entite === "rapport" || l.entite === "envoi" || l.entite === "mise_a_disposition") && t.has(`journal.actions.${l.action}_${l.entite}`)) {
       return a(`${l.action}_${l.entite}`, { version: String(l.details.version ?? "—") });
     }
     switch (l.action) {
@@ -97,15 +97,15 @@ export async function Journal({ portee }: { portee: PorteeJournal }) {
       }
       case "suppression":
         return a(l.entite === "contact" ? "suppression_contact" : "suppression");
-      case "conversion":
-      case "creation_note":
-      case "modification_note":
       case "visibilite_client":
         return a(l.details.visible ? "visibilite_client_oui" : "visibilite_client_non");
       case "invitation": {
         const role = String(l.details.role ?? "");
         return a("invitation", { role: t.has(`roles.${role}`) ? t(`roles.${role}`) : "—" });
       }
+      case "conversion":
+      case "creation_note":
+      case "modification_note":
       case "desactivation":
       case "reactivation":
         return a(l.action);

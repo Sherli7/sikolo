@@ -14,7 +14,7 @@ import { Generation } from "./generation";
 import { Redaction } from "./redaction";
 import { CarteVersion, type VersionListee } from "./versions";
 
-type LigneRapport = { id: string; version: number; genere_le: string; genere_par: string | null; taille: number; chemin_stockage: string; envois_rapport: { id: string; envoye_le: string; destinataire: string; created_at: string }[] };
+type LigneRapport = { id: string; version: number; genere_le: string; genere_par: string | null; taille: number; chemin_stockage: string; envois_rapport: { id: string; envoye_le: string; destinataire: string; created_at: string }[]; rapports_client: { mis_a_disposition_le: string } | { mis_a_disposition_le: string }[] | null };
 
 async function urlsSignees(supabase: Awaited<ReturnType<typeof clientServeur>>, bucket: string, chemins: string[]) {
   const urls = new Map<string, string>();
@@ -36,12 +36,13 @@ export default async function RapportMission({ params }: { params: Promise<{ id:
 
   const { data: lignes } = await supabase
     .from("rapports")
-    .select("id, version, genere_le, genere_par, taille, chemin_stockage, envois_rapport(id, envoye_le, destinataire, created_at)")
+    .select("id, version, genere_le, genere_par, taille, chemin_stockage, envois_rapport(id, envoye_le, destinataire, created_at), rapports_client(mis_a_disposition_le)")
     .eq("mission_id", id)
     .order("version", { ascending: false });
   const rapports = (lignes ?? []) as LigneRapport[];
   const auteursIds = [...new Set(rapports.map((r) => r.genere_par).filter((x): x is string => !!x))];
-  const [{ data: auteurs }, urlsPdf, urlsCaptures] = await Promise.all([
+  const [{ data: visibilite }, { data: auteurs }, urlsPdf, urlsCaptures] = await Promise.all([
+    supabase.from("missions").select("visible_client").eq("id", id).maybeSingle(),
     auteursIds.length ? supabase.from("profils").select("id, nom").in("id", auteursIds) : Promise.resolve({ data: [] as { id: string; nom: string }[] }),
     urlsSignees(supabase, "rapports", rapports.map((r) => r.chemin_stockage)),
     urlsSignees(supabase, "audit", captures.map((c) => c.chemin)),
@@ -54,6 +55,8 @@ export default async function RapportMission({ params }: { params: Promise<{ id:
     auteur: r.genere_par ? (nomDe.get(r.genere_par) ?? null) : null,
     taille: r.taille,
     url: urlsPdf.get(r.chemin_stockage) ?? null,
+    // Relation un-à-un : PostgREST renvoie un objet (ou null) ; on accepte aussi une liste.
+    disponibleDepuis: [r.rapports_client].flat()[0]?.mis_a_disposition_le ?? null,
     envois: [...r.envois_rapport].sort((x, y) => x.envoye_le.localeCompare(y.envoye_le) || x.created_at.localeCompare(y.created_at)),
   }));
   const aCocher: CaptureACocher[] = captures.map((c) => ({ id: c.id, niveau: c.niveau, url: urlsCaptures.get(c.chemin) ?? null, legende: c.legende, capture_le: c.capture_le, dans_rapport: c.dans_rapport }));
@@ -117,7 +120,16 @@ export default async function RapportMission({ params }: { params: Promise<{ id:
         {section(
           "versions",
           t("rapport.versions.titre"),
-          versions.length === 0 ? <p>{t("rapport.versions.aucune")}</p> : versions.map((v) => <CarteVersion key={v.id} version={v} ouvert={ouvert} />),
+          versions.length === 0 ? (
+            <p>{t("rapport.versions.aucune")}</p>
+          ) : (
+            <>
+              {!visibilite?.visible_client && <p className="rounded-lg border-2 border-beige-fonce bg-white p-3">{t("rapport.versions.missionInvisible")}</p>}
+              {versions.map((v) => (
+                <CarteVersion key={v.id} version={v} ouvert={ouvert} peutPublier />
+              ))}
+            </>
+          ),
         )}
       </div>
     </>

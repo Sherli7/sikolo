@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Retour, SuppressionConfirmee } from "@/components/espace/audit-commun";
 import { ChampTexte, ResumeErreurs } from "@/components/espace/formulaire";
 import { Button } from "@/components/ui/button";
-import { noterEnvoi, supprimerEnvoi } from "@/lib/audit/actions-rapport";
+import { mettreADisposition, noterEnvoi, retirerMiseADisposition, supprimerEnvoi } from "@/lib/audit/actions-rapport";
 import { aujourdhuiADouala } from "@/lib/audit/constantes";
 import { ETAT_REPOS } from "@/lib/espace/etat";
 import { formaterDate, formaterDateHeure } from "@/lib/espace/format";
@@ -18,6 +18,7 @@ export type VersionListee = {
   taille: number;
   url: string | null;
   envois: { id: string; envoye_le: string; destinataire: string }[];
+  disponibleDepuis: string | null;
 };
 
 function FormulaireEnvoi({ rapportId, onFini }: { rapportId: string; onFini: (note: boolean) => void }) {
@@ -54,8 +55,37 @@ function FormulaireEnvoi({ rapportId, onFini }: { rapportId: string; onFini: (no
   );
 }
 
+/** Disponibilité de la version dans l'espace du client : mise à disposition, ou retrait confirmé. */
+function MiseADisposition({ version: v, peutPublier }: { version: VersionListee; peutPublier: boolean }) {
+  const t = useTranslations("espace.rapport.versions");
+  const [etat, envoyer, enCours] = useActionState(mettreADisposition, ETAT_REPOS);
+  return (
+    <div className="mt-3 flex flex-col gap-2 border-t border-border pt-3">
+      <p className="font-medium">{v.disponibleDepuis ? t("disponibleDepuis", { date: formaterDateHeure(v.disponibleDepuis) }) : t("pasDisponible")}</p>
+      {peutPublier &&
+        (v.disponibleDepuis ? (
+          <SuppressionConfirmee
+            action={retirerMiseADisposition}
+            id={v.id}
+            libelle={t("retirerClient")}
+            confirmer={t("confirmerRetraitClient")}
+            avertissement={t("avertissementRetraitClient")}
+          />
+        ) : (
+          <form action={envoyer}>
+            <input type="hidden" name="rapport_id" value={v.id} />
+            <Button type="submit" variant="outline" disabled={enCours}>
+              {t("mettreADisposition")}
+            </Button>
+          </form>
+        ))}
+      <Retour etat={etat} succes={v.disponibleDepuis ? t("disponible") : undefined} />
+    </div>
+  );
+}
+
 /** Une version finale : téléchargement, envois notés, et (mission ouverte) nouvel envoi ou retrait d'un envoi. */
-export function CarteVersion({ version: v, ouvert }: { version: VersionListee; ouvert: boolean }) {
+export function CarteVersion({ version: v, ouvert, peutPublier }: { version: VersionListee; ouvert: boolean; peutPublier: boolean }) {
   const t = useTranslations("espace.rapport.versions");
   const [saisie, setSaisie] = useState(false);
   const [annonce, setAnnonce] = useState("");
@@ -102,6 +132,7 @@ export function CarteVersion({ version: v, ouvert }: { version: VersionListee; o
       <p role="status" className="mt-2 text-sm">
         {annonce}
       </p>
+      <MiseADisposition version={v} peutPublier={peutPublier} />
     </article>
   );
 }

@@ -17,6 +17,7 @@ export const CODES_REFUS = [
   "version_concurrente",
   "rapport_incomplet",
   "rapport_fige",
+  "deja_disponible",
 ] as const;
 
 export type CodeRefus = (typeof CODES_REFUS)[number];

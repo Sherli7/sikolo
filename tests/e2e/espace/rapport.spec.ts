@@ -84,11 +84,21 @@ test("rapport : vérification, rédaction, annexes, aperçu, version finale, env
   await v1.getByRole("button", { name: "Noter l’envoi" }).click();
   await expect(v1).toContainText("à : Secrétaire général");
   await expect(v1).not.toContainText("Pas encore envoyée");
+
+  // Mise à disposition du client : la mission n'est pas encore visible, un avertissement le dit.
+  await expect(v1).toContainText("Pas encore disponible pour le client.");
+  await expect(
+    page.getByText("La mission n’est pas visible par le client : cette version n’apparaîtra dans son espace qu’une fois la mission rendue visible (fiche de la mission)."),
+  ).toBeVisible();
+  await v1.getByRole("button", { name: "Mettre à disposition du client" }).click();
+  await expect(v1).toContainText(/Disponible pour le client depuis le \d/);
+  await expect(v1.getByRole("button", { name: "Retirer de l’espace client" })).toBeVisible();
   await verifierAccessibilite(page);
 
   await page.getByRole("navigation", { name: "Sections de la mission" }).getByRole("link", { name: "Suivi" }).click();
   await expect(page.getByRole("list", { name: "Journal" })).toContainText("Rapport : version 1 générée");
   await expect(page.getByRole("list", { name: "Journal" })).toContainText("Rapport : envoi de la version 1 noté");
+  await expect(page.getByRole("list", { name: "Journal" })).toContainText("Rapport : version 1 mise à disposition du client");
 
   expect((await admin.client.from("missions").update({ etat: "terminee" }).eq("id", mission).select("id")).data).toHaveLength(1);
   await page.goto(`/espace/missions/${mission}/rapport`);
@@ -98,4 +108,12 @@ test("rapport : vérification, rédaction, annexes, aperçu, version finale, env
   await expect(page.getByRole("button", { name: "Enregistrer les textes" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Télécharger la version 1/ })).toBeVisible();
   await verifierAccessibilite(page);
+
+  // Mission close : le retrait de l'espace client reste possible.
+  const v1close = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Version 1" }) });
+  await v1close.getByRole("button", { name: "Retirer de l’espace client" }).click();
+  await v1close.getByRole("button", { name: "Confirmer le retrait" }).click();
+  await expect(v1close).toContainText("Pas encore disponible pour le client.");
+  await page.getByRole("navigation", { name: "Sections de la mission" }).getByRole("link", { name: "Suivi" }).click();
+  await expect(page.getByRole("list", { name: "Journal" })).toContainText("Rapport : version 1 retirée de l’espace client");
 });
