@@ -15,21 +15,55 @@ export type DonneesIa = {
   recommandations: { intitule: string; detail: string; effet: Intensite; effort: Intensite; direction: boolean }[];
 };
 
+/** Ramène un caractère à sa forme simple (sans accent, minuscule, apostrophe droite), sans changer la longueur du texte. */
+function plier(c: string): string {
+  if (c === "’") return "'";
+  const simple = c.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  return simple.length === 1 ? simple : c;
+}
+
+const estLettreOuChiffre = (c: string | undefined) => !!c && /[\p{L}\p{N}]/u.test(c);
+
+/** Remplace chaque nom (mot entier, sans tenir compte des accents ni de la casse) par « l’institution ». */
+export function masquerInstitution(texte: string, noms: string[]): string {
+  const cherches = noms.map((n) => [...n.trim()].map(plier).join("")).filter((n) => n.length >= 2);
+  if (!cherches.length || !texte) return texte;
+  const lettres = [...texte];
+  const plie = lettres.map(plier);
+  let sortie = "";
+  let i = 0;
+  while (i < lettres.length) {
+    const trouve = cherches.find(
+      (n) => plie.slice(i, i + n.length).join("") === n && !estLettreOuChiffre(plie[i - 1]) && !estLettreOuChiffre(plie[i + n.length]),
+    );
+    if (trouve) {
+      sortie += "l’institution";
+      i += trouve.length;
+    } else {
+      sortie += lettres[i];
+      i += 1;
+    }
+  }
+  return sortie;
+}
+
 export function extraireDonneesIa(d: DonneesRapport): DonneesIa {
   const libelles = new Map(d.criteres.map((c) => [c.id, c.libelle]));
+  const noms = [d.mission.institution, d.mission.sigle ?? ""].filter(Boolean);
+  const m = (t: string) => masquerInstitution(t, noms);
   return {
-    contexte: d.redaction.contexte,
-    synthese: d.redaction.synthese,
+    contexte: m(d.redaction.contexte),
+    synthese: m(d.redaction.synthese),
     constats: d.observations.map((o) => ({
       niveau: o.niveau,
       nature: o.nature,
       critere: o.critere_id ? (libelles.get(o.critere_id) ?? null) : null,
       date: o.observe_le,
-      texte: o.constat,
+      texte: m(o.constat),
     })),
     recommandations: d.recommandations.map((r) => ({
-      intitule: r.intitule,
-      detail: r.description,
+      intitule: m(r.intitule),
+      detail: m(r.description),
       effet: r.effet_attendu,
       effort: r.effort,
       direction: r.depend_direction,
@@ -62,5 +96,7 @@ const TACHE: Record<ChampIa, string> = {
 export function construireConsigne(d: DonneesIa, champ: ChampIa): { systeme: string; message: string } {
   const { synthese, ...reste } = d;
   const donnees = champ === "conclusion" ? { ...reste, synthese } : reste;
-  return { systeme: SYSTEME, message: `${TACHE[champ]}\n\n<donnees>\n${JSON.stringify(donnees, null, 2)}\n</donnees>` };
+  // « < » échappé : un texte saisi ne peut pas fermer le bloc <donnees> avant la fin.
+  const json = JSON.stringify(donnees, null, 2).replace(/</g, "\\u003c");
+  return { systeme: SYSTEME, message: `${TACHE[champ]}\n\n<donnees>\n${json}\n</donnees>` };
 }

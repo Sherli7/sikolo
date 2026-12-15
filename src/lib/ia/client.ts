@@ -39,7 +39,7 @@ export async function proposerTexte(consigne: { systeme: string; message: string
     const reponse = await ia.beta.messages
       .stream({
         model: MODELE,
-        max_tokens: 4000,
+        max_tokens: 16000,
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
         output_config: { effort: "medium" },
@@ -52,6 +52,12 @@ export async function proposerTexte(consigne: { systeme: string; message: string
       .map((b) => (b.type === "text" ? b.text : ""))
       .join("")
       .trim();
+    if (reponse.stop_reason === "max_tokens") {
+      // Texte coupé par la limite : on ne garde que les paragraphes complets.
+      const fin = texte.lastIndexOf("\n\n");
+      if (fin <= 0) return { statut: "erreur", code: "indisponible" };
+      return { statut: "ok", texte: couperA6000(texte.slice(0, fin).trimEnd()) };
+    }
     if (!texte) return { statut: "erreur", code: "vide" };
     return { statut: "ok", texte: couperA6000(texte) };
   } catch {

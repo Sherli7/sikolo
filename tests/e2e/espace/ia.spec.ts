@@ -56,6 +56,9 @@ test("avec accord : proposer, reprendre, enregistrer ; écarter", async ({ brows
   await expect(titre).toBeVisible();
   await expect(titre).toBeFocused();
   await expect(page.getByText("Premier jet simulé.")).toBeVisible();
+  // Aucun formulaire imbriqué (HTML invalide) ; la zone annoncée ne relit pas tout le texte proposé.
+  expect(await page.locator("form form").count()).toBe(0);
+  await expect(page.getByRole("status").filter({ hasText: "Premier jet simulé." })).toHaveCount(0);
 
   await page.getByRole("button", { name: "Reprendre dans le champ" }).click();
   await expect(synthese).toHaveValue("Premier jet simulé.\n\nDeuxième paragraphe simulé.");
@@ -76,4 +79,17 @@ test("avec accord : proposer, reprendre, enregistrer ; écarter", async ({ brows
   await expect(page.getByRole("heading", { name: "Proposition à relire" })).toHaveCount(0);
   await expect(page.getByLabel("Conclusion", { exact: true })).toHaveValue("");
   await expect(page.getByRole("button", { name: "Proposer un premier jet de la conclusion" })).toBeFocused();
+});
+
+test("en cas d'erreur, le message est annoncé et le focus revient au bouton", async ({ browser }) => {
+  const admin = await creerMembre({ role: "admin", nom: "Admin IA vide" });
+  const a = await creerMembre({ role: "consultant", nom: "Consultante IA vide" });
+  const { mission } = await creerMissionDeTest({ consultant: a.id });
+  expect((await admin.client.from("missions").update({ ia_autorisee: true }).eq("id", mission)).error).toBeNull();
+  const page = await (await browser.newContext()).newPage();
+  await ouvrir(page, a, `/espace/missions/${mission}/rapport`);
+  const bouton = page.getByRole("button", { name: "Proposer un premier jet de la synthèse" });
+  await bouton.click();
+  await expect(page.getByRole("alert").filter({ hasText: "Ajoutez d’abord des constats ou des recommandations." })).toBeVisible();
+  await expect(bouton).toBeFocused();
 });

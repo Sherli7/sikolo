@@ -1031,7 +1031,7 @@
       "ia": {
         "titre": "Intelligence artificielle",
         "case": "Autoriser l’IA pour cette mission",
-        "aide": "À cocher seulement avec l’accord du client. Les constats et recommandations, sans nom de personne ni nom de l’institution, sont alors envoyés au service d’IA quand l’équipe demande un premier jet.",
+        "aide": "À cocher seulement avec l’accord du client. Quand l’équipe demande un premier jet, le contexte, les constats et les recommandations sont envoyés au service d’IA : le nom et le sigle de l’institution y sont remplacés par « l’institution », et ni les captures ni les noms de l’équipe ou des responsables du plan d’action ne sont envoyés. Évitez d’écrire des noms de personnes dans les constats.",
         "enregistrer": "Enregistrer l’autorisation",
         "enregistree": "Autorisation enregistrée."
       }

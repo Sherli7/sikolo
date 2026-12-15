@@ -32,6 +32,7 @@ describe("appel au modèle", () => {
     await proposerTexte(CONSIGNE, client);
     expect(appels[0]).toMatchObject({ model: "claude-opus-5-5", output_config: { effort: "medium" }, fallbacks: "default", system: "Consigne système" });
     expect(appels[0].betas).toContain("server-side-fallback-2026-07-01");
+    expect(appels[0].max_tokens).toBe(16000);
     expect(appels[0].messages).toEqual([{ role: "user", content: "Rédige." }]);
   });
 
@@ -43,6 +44,12 @@ describe("appel au modèle", () => {
   it("refus du modèle", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "cle-de-test");
     expect(await proposerTexte(CONSIGNE, fauxClient(message("", "refusal")).client)).toEqual({ statut: "erreur", code: "refus" });
+  });
+
+  it("réponse coupée par la limite : garde les paragraphes complets, sinon indisponible", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "cle-de-test");
+    expect(await proposerTexte(CONSIGNE, fauxClient(message("Premier paragraphe.\n\nDeuxième inach", "max_tokens")).client)).toEqual({ statut: "ok", texte: "Premier paragraphe." });
+    expect(await proposerTexte(CONSIGNE, fauxClient(message("Tout seul inach", "max_tokens")).client)).toEqual({ statut: "erreur", code: "indisponible" });
   });
 
   it("réponse vide et exception", async () => {
