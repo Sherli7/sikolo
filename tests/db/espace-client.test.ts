@@ -152,6 +152,14 @@ describe("espace client : lecture par fonctions dédiées", () => {
     expect((await a.client.rpc("mission_ouverte", { m: mv })).data).toBe(true);
   });
 
+  it("un client ne déduit pas le nombre de versions en tentant d'en écrire une", async () => {
+    const essai = (version: number) =>
+      c1.client.from("rapports").insert({ mission_id: mv, version, chemin_stockage: `missions/${mv}/inexistant.pdf`, taille: 10 });
+    const [e1, e3, e9] = await Promise.all([essai(1), essai(3), essai(9)]);
+    expect(e1.error).not.toBeNull();
+    expect([e3.error?.message, e9.error?.message]).toEqual([e1.error?.message, e1.error?.message]);
+  });
+
   it("un membre de l'équipe n'obtient rien des fonctions client", async () => {
     expect((await a.client.rpc("client_missions")).data).toEqual([]);
     expect((await a.client.rpc("client_plan", { p_mission: mv })).data).toBeNull();
