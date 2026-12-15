@@ -632,7 +632,7 @@
       "champ_protege": "Ce champ ne peut pas être modifié ici.",
       "transition_interdite": "Ce changement de statut n’est pas permis.",
       "deja_convertie": "Cette demande a déjà été convertie en mission.",
-      "mission_close": "Cette mission est close : rouvrez-la d’abord.",
+      "mission_close": "Cette mission est close. Seule l’administration peut la rouvrir, depuis la fiche de la mission.",
       "motif_obligatoire": "Indiquez le motif.",
       "formule_protegee": "Cette formule ne peut pas être supprimée.",
       "serveur": "L’opération n’a pas abouti. Réessayez dans un instant.",
