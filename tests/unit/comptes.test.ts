@@ -6,6 +6,7 @@ type Simulation = {
   invitation?: { data: { user: { id: string } | null }; error: { code?: string; status?: number } | null };
   insertion?: { error: { code?: string } | null };
   profilExistant?: boolean;
+  institutionExistante?: boolean;
 };
 
 function clientSimule(s: Simulation) {
@@ -14,7 +15,9 @@ function clientSimule(s: Simulation) {
   const insert = vi.fn(async () => s.insertion ?? { error: null });
   const maybeSingle = vi.fn(async () => ({ data: s.profilExistant ? { id: "u-0" } : null, error: null }));
   const ilike = vi.fn(() => ({ maybeSingle }));
-  const select = vi.fn(() => ({ ilike }));
+  const institution = vi.fn(async () => ({ data: s.institutionExistante === false ? null : { id: "i-1" }, error: null }));
+  const eq = vi.fn(() => ({ maybeSingle: institution }));
+  const select = vi.fn(() => ({ ilike, eq }));
   const from = vi.fn(() => ({ insert, select }));
   const admin = { auth: { admin: { inviteUserByEmail, deleteUser } }, from } as unknown as SupabaseClient;
   return { admin, inviteUserByEmail, deleteUser, insert, from };
@@ -46,6 +49,13 @@ describe("inviterMembre", () => {
     const inst = "6f1c2b9e-2a43-4c1e-9b7a-1f0d3e5a7c21";
     expect(await inviterMembre({ nom: "Directrice X", email: "x@exemple.org", role: "client", institution_id: inst }, "admin-1", { admin: c.admin })).toEqual({ ok: true });
     expect(c.insert).toHaveBeenCalledWith(expect.objectContaining({ role: "client", institution_id: inst }));
+  });
+
+  it("si l'institution n'existe pas, aucune invitation n'est envoyée", async () => {
+    const c = clientSimule({ institutionExistante: false });
+    const r = await inviterMembre({ nom: "Directrice X", email: "x@exemple.org", role: "client", institution_id: "6f1c2b9e-2a43-4c1e-9b7a-1f0d3e5a7c21" }, null, { admin: c.admin });
+    expect(r).toEqual({ ok: false, erreur: "institution" });
+    expect(c.inviteUserByEmail).not.toHaveBeenCalled();
   });
 
   it("si l'institution est refusée à l'enregistrement du profil, le compte Auth est supprimé", async () => {
