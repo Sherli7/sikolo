@@ -1,6 +1,5 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { DUREE_URL_SIGNEE } from "@/lib/audit/constantes";
 import { schemaPlanClient, type RecommandationClient } from "./plan";
 
 export type { ActionClient, RecommandationClient } from "./plan";
@@ -42,16 +41,9 @@ export async function lirePlan(supabase: SupabaseClient, missionId: string): Pro
   return r.data;
 }
 
-/** Versions mises à disposition, avec une URL signée par la session du client (null si la signature échoue). */
-export async function lireRapports(supabase: SupabaseClient, missionId: string): Promise<(RapportClient & { url: string | null })[]> {
+/** Versions mises à disposition (le lien de téléchargement est signé au clic, par la route rapports/[rapportId]). */
+export async function lireRapports(supabase: SupabaseClient, missionId: string): Promise<RapportClient[]> {
   const { data, error } = await supabase.rpc("client_rapports", { p_mission: missionId });
   if (error) throw new Error(`Rapports du client : ${error.code}`);
-  const rapports = (data ?? []) as RapportClient[];
-  if (!rapports.length) return [];
-  const { data: signees } = await supabase.storage.from("rapports").createSignedUrls(
-    rapports.map((r) => r.chemin_stockage),
-    DUREE_URL_SIGNEE,
-  );
-  const urls = new Map((signees ?? []).filter((u) => u.path && u.signedUrl).map((u) => [u.path, u.signedUrl]));
-  return rapports.map((r) => ({ ...r, url: urls.get(r.chemin_stockage) ?? null }));
+  return (data ?? []) as RapportClient[];
 }

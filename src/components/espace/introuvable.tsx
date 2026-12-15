@@ -5,8 +5,8 @@ import { LOCALE } from "@/i18n/request";
 /**
  * Fiche introuvable ou hors du périmètre du membre (rien n'en est révélé). Rendue directement par les pages :
  * notFound() dupliquait le gabarit de l'espace (deux « main#contenu », dont un caché), ce qui cassait le lien d'évitement.
+ * `retour` : lien de retour (par défaut le tableau de bord de l'équipe).
  */
-/** `retour` : lien de retour (par défaut le tableau de bord de l'équipe). */
 export async function Introuvable({ retour }: { retour?: { href: string; libelle: string } } = {}) {
   const t = await getTranslations({ locale: LOCALE, namespace: "espace.introuvable" });
   return (

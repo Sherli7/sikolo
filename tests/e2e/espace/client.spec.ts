@@ -136,3 +136,46 @@ test("le client suit son plan et télécharge sa version", async ({ page }) => {
     await expect(page.getByRole("heading", { level: 1, name: "Introuvable" }), id).toBeVisible();
   }
 });
+
+test("téléchargement signé au clic, institution affichée, plan vide et liens distincts", async ({ page, browser }) => {
+  const a = await creerMembre({ role: "consultant" });
+  const { mission, institution } = await creerMissionDeTest({ consultant: a.id });
+  const seconde = (await avecPostgresLocal((pg) =>
+    pg.query("insert into public.missions (institution_id, titre, consultant_id, visible_client) values ($1, 'Audit des réseaux', $2, true) returning id", [institution, a.id]),
+  )).rows[0].id as string;
+  await avecPostgresLocal((pg) => pg.query("update public.missions set visible_client = true, titre = 'Audit du site public' where id = $1", [mission]));
+  await recommander(a, mission, { intitule: "Nommer un responsable du site", effet: "fort" });
+  const v1 = await deposerVersion(a, mission, 1);
+  await mettreADisposition(a, v1.id);
+  const c = await creerMembre({ role: "client", institution });
+
+  await seConnecterClient(page, c);
+  await expect(page.getByRole("main")).toContainText(await nomInstitution(mission));
+  const carte = page.getByRole("article", { name: "Audit du site public" });
+  await expect(carte).toContainText("Aucune action prévue.");
+  await expect(carte).not.toContainText("0 action");
+  await expect(page.getByRole("link", { name: "Voir la mission « Audit du site public »" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Voir la mission « Audit des réseaux »" })).toBeVisible();
+  expect(seconde).toBeTruthy();
+
+  await carte.getByRole("link", { name: /Voir la mission/ }).click();
+  const lien = page.getByRole("link", { name: "Télécharger la version 1 (PDF)" });
+  const adresse = (await lien.getAttribute("href"))!;
+  expect(adresse).toBe(`/espace/client/missions/${mission}/rapports/${v1.id}`);
+  const reponse = await page.request.get(adresse);
+  expect(reponse.status()).toBe(200);
+  expect(reponse.headers()["content-type"]).toContain("application/pdf");
+
+  // Un autre client n'obtient pas le PDF.
+  const autre = await creerMissionDeTest({ consultant: a.id });
+  const c2 = await creerMembre({ role: "client", institution: autre.institution });
+  const page2 = await (await browser.newContext()).newPage();
+  await seConnecterClient(page2, c2);
+  const refus = await page2.request.get(adresse, { maxRedirects: 0 });
+  expect(refus.status()).toBe(404);
+
+  // Retirée par l'équipe, la version n'est plus servie à la même adresse.
+  await avecPostgresLocal((pg) => pg.query("delete from public.rapports_client where rapport_id = $1", [v1.id]));
+  const apresRetrait = await page.request.get(adresse, { maxRedirects: 0 });
+  expect(apresRetrait.status()).toBe(404);
+});

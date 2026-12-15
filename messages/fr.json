@@ -1710,13 +1710,14 @@
     "accueil": {
       "titre": "Vos missions",
       "aucune": "Aucune mission n’est encore ouverte à votre institution.",
-      "voir": "Voir la mission",
+      "voirNom": "Voir la mission<cache> « {titre} »</cache>",
       "periode": "Du {debut} au {fin}",
       "depuis": "Depuis le {debut}",
       "avancement": "{faites, plural, one {# action faite} other {# actions faites}} sur {total}",
       "enRetard": "{nombre} en retard",
       "rapports": "{nombre, plural, =0 {Aucun rapport disponible} one {# rapport disponible} other {# rapports disponibles}}",
-      "planAvecRapport": "Plan d’action disponible avec le rapport."
+      "planAvecRapport": "Plan d’action disponible avec le rapport.",
+      "aucuneAction": "Aucune action prévue."
     },
     "monCompte": {
       "titre": "Mon compte",
@@ -1728,7 +1729,6 @@
       "aucunRapport": "Aucun rapport n’est encore disponible.",
       "telecharger": "Télécharger la version {version} (PDF)",
       "versionMeta": "Mise à disposition le {date}, {taille} Ko.",
-      "lienIndisponible": "Le téléchargement n’est pas disponible pour l’instant. Rechargez la page.",
       "plan": "Plan d’action",
       "planPlusTard": "Le plan d’action sera disponible avec le rapport.",
       "groupes": {
