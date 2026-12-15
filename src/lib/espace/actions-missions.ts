@@ -10,7 +10,7 @@ import { exigerAdmin, exigerMembre } from "@/lib/espace/session";
 import { clientServeur } from "@/lib/supabase/serveur";
 import { schemaCloture, schemaDates, schemaMission, validerFormulaire, versObjet } from "@/lib/validation/espace";
 
-type Modification = Record<string, string | number | null>;
+type Modification = Record<string, string | number | boolean | null>;
 
 /** Applique une modification à une mission ; la base vérifie le périmètre et les garde-fous. */
 async function modifier(id: string | undefined, modification: Modification, message: string): Promise<EtatAction> {
@@ -78,4 +78,11 @@ export async function clore(_etat: EtatAction, formData: FormData): Promise<Etat
 export async function rouvrir(_etat: EtatAction, formData: FormData): Promise<EtatAction> {
   await exigerAdmin();
   return modifier(versObjet(formData).id, { etat: "en_cours" }, "rouverte");
+}
+
+/** Rend la mission visible (ou non) dans l'espace du client ; permis aussi sur une mission close. */
+export async function changerVisibiliteClient(_etat: EtatAction, formData: FormData): Promise<EtatAction> {
+  await exigerMembre();
+  const { mission_id, visible } = versObjet(formData);
+  return modifier(mission_id, { visible_client: visible === "oui" }, "visibilite");
 }

@@ -787,7 +787,9 @@
         "suppression_action": "Action retirée du plan",
         "generation_rapport": "Rapport : version {version} générée",
         "creation_envoi": "Rapport : envoi de la version {version} noté",
-        "suppression_envoi": "Rapport : envoi de la version {version} retiré"
+        "suppression_envoi": "Rapport : envoi de la version {version} retiré",
+        "visibilite_client_oui": "Mission rendue visible par le client",
+        "visibilite_client_non": "Mission masquée au client"
       },
       "champs": {
         "nom": "nom",
@@ -1002,6 +1004,13 @@
         "recommandations": "Recommandations",
         "planAction": "Plan d’action",
         "rapport": "Rapport"
+      },
+      "visibilite": {
+        "titre": "Espace client",
+        "case": "Visible par le client",
+        "aide": "Le client verra cette mission, son plan d’action et les versions du rapport mises à sa disposition. Il ne voit jamais les constats, les captures ni les notes.",
+        "enregistrer": "Enregistrer la visibilité",
+        "enregistree": "Visibilité enregistrée."
       }
     },
     "conversion": {

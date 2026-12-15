@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { avecPostgresLocal } from "./client";
 import { creerMembre, supprimerMembresDeTest, type MembreDeTest } from "./comptes";
-import { creerDemande, PREFIXE_INSTITUTION, supprimerDonneesDeTest } from "./fabriques";
+import { creerDemande, creerMissionDeTest, PREFIXE_INSTITUTION, supprimerDonneesDeTest } from "./fabriques";
 
 const nomInstitution = () => `${PREFIXE_INSTITUTION} ${Math.random().toString(36).slice(2, 8)}`;
 
@@ -237,5 +237,53 @@ describe("corrections de la relecture finale", () => {
     }
     const enCours = await missionDeA();
     expect((await a.client.from("missions").update({ date_debut: "2027-01-10", titre: "Titre ajusté" }).eq("id", enCours)).error).toBeNull();
+  });
+});
+
+describe("visibilité d'une mission pour le client", () => {
+  let a: MembreDeTest;
+  let b: MembreDeTest;
+
+  beforeAll(async () => {
+    await supprimerDonneesDeTest();
+    await supprimerMembresDeTest();
+    a = await creerMembre({ role: "consultant", nom: "Consultant A" });
+    b = await creerMembre({ role: "consultant", nom: "Consultant B" });
+  });
+
+  afterAll(async () => {
+    await supprimerDonneesDeTest();
+    await supprimerMembresDeTest();
+  });
+
+  const journal = (mission: string) =>
+    avecPostgresLocal(async (pg) =>
+      (await pg.query("select details from public.journal_activite where entite_id = $1 and action = 'visibilite_client' order by id", [mission])).rows.map((r) => r.details),
+    );
+
+  it("visible_client vaut faux à la création", async () => {
+    const { mission } = await creerMissionDeTest({ consultant: a.id });
+    expect((await a.client.from("missions").select("visible_client").eq("id", mission).single()).data).toEqual({ visible_client: false });
+  });
+
+  it("le consultant de la mission la rend visible, même close ; l'autre consultant ne peut pas", async () => {
+    const { mission } = await creerMissionDeTest({ consultant: a.id });
+    const r = await a.client.from("missions").update({ visible_client: true }).eq("id", mission).select("visible_client");
+    expect(r.error).toBeNull();
+    expect(r.data).toEqual([{ visible_client: true }]);
+    const close = (await creerMissionDeTest({ consultant: a.id, etat: "terminee" })).mission;
+    const rc = await a.client.from("missions").update({ visible_client: true }).eq("id", close).select("visible_client");
+    expect(rc.error).toBeNull();
+    expect(rc.data).toEqual([{ visible_client: true }]);
+    const rb = await b.client.from("missions").update({ visible_client: false }).eq("id", mission).select("id");
+    expect(rb.data ?? []).toEqual([]);
+  });
+
+  it("chaque changement de visibilité est journalisé", async () => {
+    const { mission } = await creerMissionDeTest({ consultant: a.id });
+    await a.client.from("missions").update({ visible_client: true }).eq("id", mission);
+    await a.client.from("missions").update({ visible_client: true }).eq("id", mission);
+    await a.client.from("missions").update({ visible_client: false }).eq("id", mission);
+    expect(await journal(mission)).toEqual([{ visible: true }, { visible: false }]);
   });
 });

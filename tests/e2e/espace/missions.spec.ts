@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
-import { creerDemande } from "../../db/fabriques";
+import { creerDemande, creerMissionDeTest } from "../../db/fabriques";
 import { creerMembre, seConnecter } from "../comptes";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
@@ -113,4 +113,37 @@ test("une seconde conversion par un autre administrateur reçoit un message clai
   await page.getByRole("button", { name: "Convertir" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Titre du premier administrateur");
   await expect(page.getByRole("alert").filter({ hasText: "Cette demande a déjà été convertie en mission" })).toBeVisible();
+});
+
+test("rendre une mission visible par le client", async ({ page }) => {
+  const a = await creerMembre({ role: "consultant", nom: "Consultante A" });
+  const { mission } = await creerMissionDeTest({ consultant: a.id });
+  const close = (await creerMissionDeTest({ consultant: a.id, etat: "terminee" })).mission;
+  await seConnecter(page, a);
+  await page.goto(`/espace/missions/${mission}`);
+
+  const caseVisible = page.getByLabel("Visible par le client");
+  await expect(caseVisible).not.toBeChecked();
+  await expect(caseVisible).toHaveAccessibleDescription(
+    "Le client verra cette mission, son plan d’action et les versions du rapport mises à sa disposition. Il ne voit jamais les constats, les captures ni les notes.",
+  );
+  await caseVisible.check();
+  await page.getByRole("button", { name: "Enregistrer la visibilité" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Visibilité enregistrée." })).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("Visible par le client")).toBeChecked();
+  await expect(page.getByText("Mission rendue visible par le client")).toBeVisible();
+
+  await page.getByLabel("Visible par le client").uncheck();
+  await page.getByRole("button", { name: "Enregistrer la visibilité" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Visibilité enregistrée." })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Mission masquée au client")).toBeVisible();
+  await verifierAccessibilite(page);
+
+  // Mission close : la case reste utilisable.
+  await page.goto(`/espace/missions/${close}`);
+  await page.getByLabel("Visible par le client").check();
+  await page.getByRole("button", { name: "Enregistrer la visibilité" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Visibilité enregistrée." })).toBeVisible();
 });

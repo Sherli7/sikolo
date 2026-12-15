@@ -6,7 +6,7 @@ import { ChampTexte, ResumeErreurs } from "@/components/espace/formulaire";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { clore, confierMission, enregistrerDates, rouvrir } from "@/lib/espace/actions-missions";
+import { changerVisibiliteClient, clore, confierMission, enregistrerDates, rouvrir } from "@/lib/espace/actions-missions";
 import { ETAT_REPOS, type EtatAction } from "@/lib/espace/etat";
 
 function Retour({ etat, succes }: { etat: EtatAction; succes?: string }) {
@@ -140,6 +140,34 @@ export function ReouvertureMission({ id }: { id: string }) {
         </Button>
       </div>
       <Retour etat={etat} succes={t("rouverte")} />
+    </form>
+  );
+}
+
+/** Case « Visible par le client » : ouvre la mission dans l'espace de l'institution. */
+export function VisibiliteClient({ id, visible }: { id: string; visible: boolean }) {
+  const t = useTranslations("espace.missions.visibilite");
+  const [etat, envoyer, enCours] = useActionState(changerVisibiliteClient, ETAT_REPOS);
+  return (
+    <form action={envoyer} className="flex flex-col gap-3">
+      <input type="hidden" name="mission_id" value={id} />
+      <div className="flex items-start gap-2">
+        <input id="visible-client" type="checkbox" name="visible" value="oui" defaultChecked={visible} aria-describedby="aide-visible-client" className="mt-1 size-5 shrink-0" />
+        <div>
+          <Label htmlFor="visible-client" className="text-base">
+            {t("case")}
+          </Label>
+          <p id="aide-visible-client" className="mt-1 text-sm text-muted-foreground">
+            {t("aide")}
+          </p>
+        </div>
+      </div>
+      <div>
+        <Button type="submit" variant="outline" disabled={enCours}>
+          {t("enregistrer")}
+        </Button>
+      </div>
+      <Retour etat={etat} succes={t("enregistree")} />
     </form>
   );
 }
