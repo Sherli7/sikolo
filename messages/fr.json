@@ -1463,5 +1463,78 @@
       "logo": "le texte du logo",
       "pied": "le pied de page"
     }
+  },
+  "rapportPdf": {
+    "titre": "Rapport d’audit de communication numérique",
+    "periode": "Période d’observation : du {debut} au {fin}",
+    "periodeVide": "Période d’observation : aucune observation",
+    "version": "Version {version}, générée le {date}",
+    "projet": "Projet, généré le {date}",
+    "consultant": "Consultant : {nom}",
+    "consultantAbsent": "Consultant : non désigné",
+    "confidentiel": "Document confidentiel, destiné à {institution}.",
+    "pied": "SIKOLO Agence Conseil · Confidentiel",
+    "page": "page {page} / {total}",
+    "filigrane": "PROJET",
+    "sections": {
+      "synthese": "Synthèse",
+      "contexte": "Contexte et mandat",
+      "methode": "Méthode",
+      "constats": "Constats",
+      "recommandations": "Recommandations",
+      "plan": "Plan d’action",
+      "conclusion": "Conclusion",
+      "annexes": "Annexes"
+    },
+    "niveaux": {
+      "1": "Niveau 1 : conditions de production",
+      "2": "Niveau 2 : communication émise",
+      "3": "Niveau 3 : communication reçue"
+    },
+    "natures": {
+      "fait_observe": "Fait observé",
+      "declaration": "Déclaration",
+      "prescription": "Prescription",
+      "perception": "Perception"
+    },
+    "methode": {
+      "niveaux": "L’audit examine la communication numérique de l’institution à trois niveaux : les conditions dans lesquelles elle est produite (qui décide, avec quels moyens et quelles règles), la communication effectivement émise sur ses supports, et la manière dont elle est reçue par ses publics.",
+      "natures": "Chaque constat indique sa nature, et les natures ne sont jamais confondues : un fait observé directement, une déclaration recueillie, une prescription (ce que prévoit un texte ou une règle) ou une perception exprimée par un public.",
+      "chiffres": "{total, plural, =0 {Aucune observation n’a été enregistrée.} one {Une observation a été enregistrée, répartie ainsi :} other {# observations ont été enregistrées, réparties ainsi :}}",
+      "colonneNiveau": "Niveau",
+      "supports": "Supports observés : {liste}.",
+      "supportsVide": "Aucun support observé."
+    },
+    "autres": "Autres constats",
+    "aucunConstat": "Aucune observation à ce niveau.",
+    "nonObserve": "Non observé",
+    "nonObserveIntro": "Critères de la grille sans observation pendant la période :",
+    "constatMeta": "{date}, {support}",
+    "renvoi": "{nombre, plural, one {voir figure {numeros}} other {voir figures {numeros}}}",
+    "groupes": {
+      "seul": "Actions que le service peut conduire seul",
+      "direction": "Actions qui demandent une décision de la direction"
+    },
+    "groupeVide": "Aucune recommandation dans ce groupe.",
+    "effet": "Effet attendu : {valeur}",
+    "effort": "Effort demandé : {valeur}",
+    "valeurs": {
+      "faible": "faible",
+      "moyen": "moyen",
+      "fort": "fort"
+    },
+    "fondements": "Fondée sur les constats : {liste}.",
+    "constatRef": "niveau {niveau} du {date}",
+    "colonnes": {
+      "recommandation": "Recommandation",
+      "action": "Action",
+      "responsable": "Responsable",
+      "echeance": "Échéance",
+      "indicateur": "Indicateur"
+    },
+    "planVide": "Aucune action n’a été définie.",
+    "figure": "Figure {numero} : {legende}",
+    "figureSansLegende": "Figure {numero}",
+    "figureMeta": "Capture du {date}, {support}, niveau {niveau}."
   }
 }
