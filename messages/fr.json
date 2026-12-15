@@ -626,7 +626,10 @@
       "taille": "La capture dépasse 4 Mo.",
       "format": "Seules les images PNG ou JPEG sont acceptées.",
       "mission_differente": "Cette observation appartient à une autre mission.",
-      "observation_introuvable": "Une des observations cochées a été supprimée entre-temps. Rechargez la page."
+      "observation_introuvable": "Une des observations cochées a été supprimée entre-temps. Rechargez la page.",
+      "version_concurrente": "Une autre version vient d’être générée en même temps. Rechargez la page puis recommencez.",
+      "rapport_incomplet": "Le rapport n’est pas complet : reprenez la liste de vérification.",
+      "rapport_fige": "Une version finale ne peut être ni modifiée ni supprimée."
     },
     "introuvable": {
       "titre": "Introuvable",
