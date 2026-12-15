@@ -63,3 +63,13 @@ La page publique `/diagnostic-express` lit la page d'accueil d'un site (adresse 
 - **Sécurité** : seules les adresses publiques sont lues (réseaux internes refusés, redirections revérifiées), avec des limites de temps (15 s), de taille (2 Mo) et de liens vérifiés (20).
 - **Limite d'essais** : 5 analyses par visiteur et par heure, 200 au total. Le visiteur est reconnu par une empreinte (SHA-256) de son adresse IP, salée par `DIAGNOSTIC_SEL` (`.env.local`, valeur longue et aléatoire, serveur uniquement), conservée 24 h.
 - **Tests** : les tests de bout en bout analysent un faux site local (`tests/e2e/faux-site/serveur.mjs`, port 3201). Cette seule exception au refus des adresses internes passe par `DIAGNOSTIC_HOTES_TEST` et `SIKOLO_E2E`, et n'est jamais active sur Vercel.
+
+## Premier jet par l'IA (phase 5)
+
+Dans l'onglet Rapport, l'équipe peut demander un premier jet de la synthèse ou de la conclusion (`src/lib/ia/`, `src/lib/audit/actions-ia.ts`).
+
+- **Clé** : `ANTHROPIC_API_KEY` dans `.env.local`, serveur uniquement (jamais `NEXT_PUBLIC_`). Sans clé, les boutons n'apparaissent pas.
+- **Modèle** : `claude-opus-5-5`, effort `medium`, repli automatique en cas de refus (`fallbacks: "default"`).
+- **Accord** : colonne `missions.ia_autorisee`, modifiable par l'administration seule ; la fonction `demander_premier_jet` vérifie l'accord, le périmètre et l'état de la mission avant tout envoi, et journalise la demande.
+- **Données** : `extraireDonneesIa` n'envoie ni captures, ni institution, ni noms, ni identifiants.
+- **Tests** : aucun appel au vrai service. Les tests de bout en bout utilisent une IA simulée (`SIKOLO_E2E=1` et `SIKOLO_IA_SIMULEE=1`, posés par `playwright.config.ts`).

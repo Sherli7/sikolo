@@ -109,3 +109,7 @@ Les textes de `espace.audit.*` sont des **textes d'interface rédigés par nous 
 | `client.titre`, `client.navigation.*`, `client.monCompte.*` | Espace client (phase 4) : « Espace client », « Mes missions », « Mon compte ». Validés le 15 décembre 2026 |
 | `client.accueil.*` | Cartes des missions du client : état, période, avancement (« 1 action faite sur 2 », « 1 en retard »), rapports disponibles. Validés le 15 décembre 2026 |
 | `client.mission.*`, `client.introuvableRetour` | Page d'une mission côté client : téléchargement des versions, plan d'action groupé, « Le plan d'action sera disponible avec le rapport. », « Suivi terminé le … ». Validés le 15 décembre 2026 |
+| `espace.missions.ia.*` | Section « Intelligence artificielle » de la fiche mission : case « Autoriser l'IA pour cette mission » et son aide, ajoutées en phase 5. À valider |
+| `espace.rapport.ia.*` | Boutons « Proposer un premier jet de la synthèse / de la conclusion », encadré « Proposition à relire », avertissement, « Reprendre dans le champ », « Écarter », ajoutés en phase 5. À valider |
+| `espace.refus.ia_*`, `espace.refus.introuvable` | Messages d'erreur du premier jet (accord absent, rien à résumer, refus ou panne du service, service non configuré) et refus « introuvable », ajoutés en phase 5. À valider |
+| `espace.journal.actions.ia_autorisee_*`, `premier_jet`, `espace.journal.champsIa.*` | Lignes du journal : autorisation, retrait, « Premier jet demandé (synthèse) ». À valider |
