@@ -55,6 +55,13 @@ describe("rendreRapportPdf", () => {
     expect(contenu).not.toContain("Contexte et mandat");
   }, 60_000);
 
+  it("une recommandation de 4000 caractères est rendue en entier (passage à la page suivante, pas de troncature)", async () => {
+    const m = modele();
+    m.recommandations.seul[0].description = `${"Une description très détaillée de la recommandation. ".repeat(80).slice(0, 3980)} FIN-DESCRIPTION`;
+    const contenu = await texte(await rendreRapportPdf(m, { projet: false, version: 1, genereLe: "2026-12-15", images: new Map() }, t));
+    expect(contenu).toContain("FIN-DESCRIPTION");
+  }, 60_000);
+
   it("un constat de 4000 caractères passe à la page suivante sans erreur", async () => {
     const long = modele();
     long.niveaux[1].criteres[0].observations[0].constat = "Un constat très détaillé. ".repeat(160).slice(0, 4000);

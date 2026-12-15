@@ -113,7 +113,7 @@ export default async function RapportMission({ params }: { params: Promise<{ id:
             </p>
           </>,
         )}
-        {ouvert && section("generation", t("rapport.generation.titre"), <Generation key={prochaine} missionId={id} complet={complet} prochaine={prochaine} />)}
+        {ouvert && section("generation", t("rapport.generation.titre"), <Generation missionId={id} complet={complet} prochaine={prochaine} />)}
         {section(
           "versions",
           t("rapport.versions.titre"),

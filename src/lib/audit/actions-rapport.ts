@@ -80,7 +80,7 @@ export async function genererVersionFinale(_etat: EtatAction, formData: FormData
     return { statut: "erreur", message: codeDeRefus(error.message) };
   }
   refresh();
-  return { statut: "succes", message: "generee" };
+  return { statut: "succes", message: "generee", valeurs: { version: String(version) } };
 }
 
 /** Note l'envoi d'une version (l'application n'envoie rien elle-même). */

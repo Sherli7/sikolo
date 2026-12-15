@@ -92,8 +92,10 @@ export function DocumentRapport({ modele: m, t, projet, version, genereLe, logo,
   );
 
   const recommandation = (r: RecommandationRapport, i: number) => (
-    <View key={i} style={s.reco} wrap={false}>
-      <Text style={s.recoTitre}>{r.intitule}</Text>
+    <View key={i} style={s.reco} wrap>
+      <Text style={s.recoTitre} minPresenceAhead={60}>
+        {r.intitule}
+      </Text>
       <View style={s.ligneMeta}>
         <Text style={s.pastille}>{t("effet", { valeur: t(`valeurs.${r.effet}`) })}</Text>
         <Text style={s.pastille}>{t("effort", { valeur: t(`valeurs.${r.effort}`) })}</Text>

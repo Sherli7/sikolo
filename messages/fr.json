@@ -1295,7 +1295,7 @@
         "confirmer": "Confirmer la génération",
         "annuler": "Annuler",
         "enCours": "Génération en cours…",
-        "generee": "Version finale générée."
+        "generee": "Version finale {version} générée."
       },
       "versions": {
         "titre": "Versions finales",

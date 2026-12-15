@@ -68,7 +68,7 @@ export function CarteVersion({ version: v, ouvert }: { version: VersionListee; o
   };
   return (
     <article aria-labelledby={titre} className="rounded-lg border border-border bg-white p-4">
-      <h3 id={titre} className="text-lg font-semibold">
+      <h3 id={titre} data-version={v.version} tabIndex={-1} className="text-lg font-semibold outline-offset-4">
         {t("version", { version: v.version })}
       </h3>
       <p className="mt-1 text-sm">{t("meta", { date: formaterDateHeure(v.genere_le), auteur: v.auteur ?? t("auteurInconnu"), taille: Math.max(1, Math.round(v.taille / 1024)) })}</p>

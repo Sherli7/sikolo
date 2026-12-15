@@ -68,6 +68,10 @@ test("rapport : vérification, rédaction, annexes, aperçu, version finale, env
   await page.getByRole("button", { name: "Confirmer la génération" }).click();
   const v1 = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Version 1" }) });
   await expect(v1).toBeVisible({ timeout: 60_000 });
+  // Génération annoncée et focus porté sur la nouvelle version (lecteur d'écran).
+  await expect(page.getByRole("status").filter({ hasText: "Version finale 1 générée." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Version 1" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Générer la version finale" })).toBeEnabled();
   await expect(v1).toContainText("Pas encore envoyée");
   const telecharger = v1.getByRole("link", { name: /Télécharger la version 1/ });
   const fichier = await page.request.get((await telecharger.getAttribute("href"))!);

@@ -34,6 +34,16 @@ export type DonneesRapport = {
   actions: ActionListee[];
 };
 
+/**
+ * Aperçu : ne garde que les `max` premières captures retenues, dans l'ordre où elles deviendront des figures
+ * (niveau, critère, date d'observation, date de capture). Les données sont rendues inchangées sous le plafond.
+ */
+export function limiterFigures(d: DonneesRapport, max: number): DonneesRapport {
+  const gardees = new Set(assemblerRapport(d).figures.slice(0, max).map((f) => f.captureId));
+  if (gardees.size === d.observations.reduce((n, o) => n + o.captures.length, 0)) return d;
+  return { ...d, observations: d.observations.map((o) => ({ ...o, captures: o.captures.filter((c) => gardees.has(c.id)) })) };
+}
+
 export type ConstatRapport = { id: string; date: string; support: string; nature: Nature; constat: string; figures: number[] };
 export type RecommandationRapport = { intitule: string; description: string; effet: Intensite; effort: Intensite; constats: { niveau: Niveau; date: string }[] };
 export type FigureRapport = { numero: number; observationId: string; captureId: string; chemin: string; legende: string; capture_le: string; support: string; niveau: Niveau };

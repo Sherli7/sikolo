@@ -5,9 +5,10 @@ import type { clientServeur } from "@/lib/supabase/serveur";
 import type { Nature, Niveau } from "./constantes";
 import type { Critere } from "./grille";
 import type { ImageRapport, Traduire } from "./pdf/document-rapport";
+import { preparerImagePdf } from "./pdf/image-pdf";
 import { rendreRapportPdf } from "./pdf/rendre";
 import type { ActionListee } from "./plan-action";
-import { assemblerRapport, verifierRapport, type DonneesRapport, type ModeleRapport, type PointVerification } from "./rapport";
+import { assemblerRapport, FIGURES_MAX, limiterFigures, verifierRapport, type DonneesRapport, type ModeleRapport, type PointVerification } from "./rapport";
 import type { Intensite } from "./recommandations";
 
 type Client = Awaited<ReturnType<typeof clientServeur>>;
@@ -92,7 +93,7 @@ async function imagesDesFigures(supabase: Client, modele: ModeleRapport): Promis
   await Promise.all(
     modele.figures.map(async (f) => {
       const { data } = await supabase.storage.from("audit").download(f.chemin);
-      if (data) images.set(f.captureId, { data: Buffer.from(await data.arrayBuffer()), format: f.chemin.toLowerCase().endsWith(".png") ? "png" : "jpg" });
+      if (data) images.set(f.captureId, await preparerImagePdf(Buffer.from(await data.arrayBuffer())));
     }),
   );
   return images;
@@ -100,7 +101,8 @@ async function imagesDesFigures(supabase: Client, modele: ModeleRapport): Promis
 
 /** Rend le rapport d'une mission en PDF : aperçu (« PROJET ») ou version finale numérotée. */
 export async function construireRapport(supabase: Client, chargement: ChargementRapport, options: { projet: boolean; version: number | null; genereLe: string }): Promise<Buffer> {
-  const modele = assemblerRapport(chargement.donnees);
+  // L'aperçu reste sous le plafond de figures, même quand la liste de vérification signale un dépassement.
+  const modele = assemblerRapport(options.projet ? limiterFigures(chargement.donnees, FIGURES_MAX) : chargement.donnees);
   const t = (await getTranslations({ locale: LOCALE, namespace: "rapportPdf" })) as unknown as Traduire;
   return rendreRapportPdf(modele, { ...options, images: await imagesDesFigures(supabase, modele) }, t);
 }

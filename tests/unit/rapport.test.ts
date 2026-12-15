@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Critere } from "@/lib/audit/grille";
-import { assemblerRapport, FIGURES_MAX, rapportComplet, verifierRapport, type DonneesRapport } from "@/lib/audit/rapport";
+import { assemblerRapport, FIGURES_MAX, limiterFigures, rapportComplet, verifierRapport, type DonneesRapport } from "@/lib/audit/rapport";
 
 const complet = { synthese: "Synthèse.", nbObservations: 3, recommandations: [{ intitule: "R1", nbActions: 1 }], nbFigures: 2 };
 
@@ -111,5 +111,18 @@ describe("assemblerRapport", () => {
       { recommandation: "Agenda", intitule: "Mise en ligne", responsable: "Scolarité", echeance: "2027-03-01", indicateur: "En ligne" },
       { recommandation: "Plan de publication", intitule: "Calendrier", responsable: "Com", echeance: "2027-02-01", indicateur: "Publié" },
     ]);
+  });
+});
+
+describe("limiterFigures", () => {
+  it("aperçu : ne garde que les FIGURES_MAX premières figures, numérotées sans trou ni renvoi orphelin", () => {
+    const d = donnees();
+    d.observations[0].captures = Array.from({ length: FIGURES_MAX + 3 }, (_, i) => ({ id: `q${String(i).padStart(2, "0")}`, legende: "", capture_le: "2026-11-03", chemin: `x/${i}.png` }));
+    const m = assemblerRapport(limiterFigures(d, FIGURES_MAX));
+    expect(m.figures).toHaveLength(FIGURES_MAX);
+    expect(m.figures.map((f) => f.numero)).toEqual(Array.from({ length: FIGURES_MAX }, (_, i) => i + 1));
+    const renvois = [1, 2, 3].flatMap((n) => m.niveaux[n as 1 | 2 | 3].criteres.flatMap((c) => c.observations.flatMap((o) => o.figures)));
+    expect(Math.max(...renvois)).toBe(FIGURES_MAX);
+    expect(limiterFigures(donnees(), FIGURES_MAX)).toEqual(donnees());
   });
 });
