@@ -39,32 +39,53 @@ function noms(source: SourceNom, brut: string): NomReleve[] {
   return trouves;
 }
 
+const comparable = (texte: string) =>
+  espaces(sansAccents(texte).replace(/['’]/g, " ").replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\b(site officiel|officiel(le)?|bienvenue)\b/g, " "));
+
+/**
+ * Texte court qui n'a ni mot d'institution ni forme de sigle (« GPE CAMEROUN ») : il ne compte comme nom
+ * que si au moins deux sources le reprennent, jamais seul.
+ */
+function candidat(source: SourceNom, brut: string): { source: SourceNom; texte: string } | null {
+  const texte = nettoyer(brut.replace(/\([^)]*\)/g, " "));
+  const mots = texte.split(" ").length;
+  return texte.length >= 3 && mots <= 6 && !estSigle(texte) && !INSTITUTION.test(sansAccents(texte)) ? { source, texte } : null;
+}
+
 /** Relève, sur la page d'accueil, les façons dont le site nomme l'institution. */
 export function releverNoms(html: string): NomReleve[] {
   const doc = parse(html, { comment: false });
   const releves: NomReleve[] = [];
+  const candidats: { source: SourceNom; texte: string }[] = [];
+  const relever = (source: SourceNom, brut: string) => {
+    const trouves = noms(source, brut);
+    releves.push(...trouves);
+    const c = trouves.length === 0 ? candidat(source, brut) : null;
+    if (c) candidats.push(c);
+  };
 
-  for (const partie of (doc.querySelector("title")?.text ?? "").split(SEPARATEURS)) releves.push(...noms("titre", partie));
+  for (const partie of (doc.querySelector("title")?.text ?? "").split(SEPARATEURS)) relever("titre", partie);
 
   for (const selecteur of ['meta[property="og:site_name"]', 'meta[name="application-name"]']) {
     const contenu = doc.querySelector(selecteur)?.getAttribute("content");
-    if (contenu) releves.push(...noms("site", contenu));
+    if (contenu) relever("site", contenu);
   }
 
   const logo =
     doc.querySelectorAll("header img").find((i) => i.getAttribute("alt")?.trim()) ??
     doc.querySelectorAll("img").find((i) => /logo|embl[eè]me|armoiries|blason/i.test(`${i.getAttribute("alt") ?? ""} ${i.getAttribute("src") ?? ""} ${i.getAttribute("class") ?? ""}`) && i.getAttribute("alt")?.trim());
-  if (logo) releves.push(...noms("logo", logo.getAttribute("alt") ?? ""));
+  if (logo) relever("logo", logo.getAttribute("alt") ?? "");
 
   const pied = espaces(doc.querySelectorAll("footer").map((f) => f.text).join(" "));
   const droits = /(?:©|&copy;|copyright)\s*(?:\d{4}\s*(?:[-–]\s*\d{4})?\s*)?[,–-]?\s*(.+?)(?:\.\s|\.$|\||$)/i.exec(pied);
-  if (droits) releves.push(...noms("pied", droits[1]));
+  if (droits) relever("pied", droits[1]);
 
+  for (const c of candidats) {
+    const repris = candidats.some((autre) => autre.source !== c.source && comparable(autre.texte) === comparable(c.texte));
+    if (repris) releves.push({ source: c.source, texte: c.texte, sigle: false });
+  }
   return releves;
 }
-
-const comparable = (texte: string) =>
-  espaces(sansAccents(texte).replace(/['’]/g, " ").replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\b(site officiel|officiel(le)?|bienvenue)\b/g, " "));
 
 /** Juge la cohérence du nom : variantes, sigle seul ou écrit de plusieurs façons, nom constant — jamais interprété au-delà. */
 export function constatNom(releves: NomReleve[]): Constat {

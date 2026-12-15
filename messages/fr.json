@@ -1456,7 +1456,8 @@
       "images": {
         "decrites": "{total, plural, one {La seule image a} other {Les # images ont}} un texte alternatif.",
         "sans_texte": "{sansTexte, plural, one {# image} other {# images}} sur {total} sans texte alternatif : leur contenu échappe aux lecteurs d’écran et aux moteurs de recherche.",
-        "aucune": "La page d’accueil ne contient pas d’image."
+        "aucune": "La page d’accueil ne contient pas d’image.",
+        "alt_vide": "{decrites, plural, =0 {Aucune image n’est décrite} one {# image sur {total} est décrite} other {# images sur {total} sont décrites}} ; {vides, plural, one {# a un texte alternatif vide} other {# ont un texte alternatif vide}}. Un texte vide ne convient qu’aux images décoratives : à vérifier une par une (affiches, photos de personnes)."
       },
       "coordonnees": {
         "trouvees": "Depuis la page d’accueil, on trouve {moyens}.",
@@ -1465,6 +1466,7 @@
       "reseaux": {
         "valides": "Les liens vers {plateformes} répondent.",
         "vides": "Des icônes de réseaux ne mènent nulle part : {plateformes}.",
+        "vides_en_double": "Des icônes de réseaux ne mènent nulle part : {plateformes}. Pour {doublons}, un autre lien de la page, lui, mène bien à la page du réseau.",
         "casses": "Des liens de réseaux mènent à une page introuvable : {plateformes}.",
         "refuses": "Les liens vers {plateformes} n’ont pas pu être vérifiés : ces plateformes bloquent souvent les robots. À contrôler à la main.",
         "aucun": "La page d’accueil ne renvoie vers aucun réseau social."

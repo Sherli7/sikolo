@@ -22,7 +22,8 @@ const MOTS: Record<string, RegExp> = {
   debouches: /orientation|debouches?|insertion|carrieres?|\bemplois?\b(?!\s+du\s+temps)|\bstages?\b|alumni|careers?/,
   vie_etudiante: /vie[- ]etudiante|vie[- ](de|sur le)[- ]campus|associations? (etudiantes?|des etudiants)|logement|restauration|student life/,
   inscription: /inscriptions?|candidatures?|admissions?|concours|\bapply\b/,
-  bibliotheque: /bibliotheque|catalogue|mediatheque|library/,
+  // Pas « médiathèque » : sur les sites relevés, c'est une galerie de photos et de vidéos.
+  bibliotheque: /bibliotheque|catalogue|library/,
 };
 
 /** Faux amis : « Inscription à la newsletter » n'est pas une inscription en ligne, un catalogue de formations n'est pas une bibliothèque. */

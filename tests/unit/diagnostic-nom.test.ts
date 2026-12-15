@@ -54,4 +54,16 @@ describe("constatNom", () => {
     expect(juger(page({ titre: "Lycée technique de Garoua" }))).toMatchObject({ cle: "nom.une_source", appreciation: "a_noter", valeurs: { nom: "Lycée technique de Garoua", source: "titre" } });
     expect(juger(page({ titre: "Bienvenue" }))).toEqual({ aspect: "nom", cle: "nom.non_releve", appreciation: "non_verifie", critere: "coherence" });
   });
+
+  it("un nom en capitales repris par deux sources (titre et logo) est le nom de l'institution", () => {
+    const html = page({
+      titre: "GPE CAMEROUN – Ensemble, réinventons la formation",
+      corps: '<header><img src="/logo.png" alt="GPE CAMEROUN"></header>',
+    });
+    expect(juger(html)).toMatchObject({ cle: "nom.coherent", appreciation: "appui", valeurs: { nom: "GPE CAMEROUN", sources: "titre,logo" } });
+  });
+
+  it("une phrase en capitales vue une seule fois n'est pas prise pour un nom", () => {
+    expect(juger(page({ titre: "BIENVENUE SUR NOTRE SITE" }))).toMatchObject({ cle: "nom.non_releve" });
+  });
 });
