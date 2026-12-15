@@ -114,6 +114,9 @@ test("rapport : vérification, rédaction, annexes, aperçu, version finale, env
   await v1close.getByRole("button", { name: "Retirer de l’espace client" }).click();
   await v1close.getByRole("button", { name: "Confirmer le retrait" }).click();
   await expect(v1close).toContainText("Pas encore disponible pour le client.");
+  // Retrait annoncé et focus porté sur le bouton qui permet de remettre la version à disposition.
+  await expect(page.getByRole("status").filter({ hasText: "Version retirée de l’espace client." })).toBeVisible();
+  await expect(v1close.getByRole("button", { name: "Mettre à disposition du client" })).toBeFocused();
   await page.getByRole("navigation", { name: "Sections de la mission" }).getByRole("link", { name: "Suivi" }).click();
   await expect(page.getByRole("list", { name: "Journal" })).toContainText("Rapport : version 1 retirée de l’espace client");
 });

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ZoneAnnonce } from "@/components/espace/annonce";
 import { getTranslations } from "next-intl/server";
 import { Introuvable } from "@/components/espace/introuvable";
 import { OngletsMission } from "@/components/espace/onglets-mission";
@@ -78,7 +79,7 @@ export default async function RapportMission({ params }: { params: Promise<{ id:
   );
 
   return (
-    <>
+    <ZoneAnnonce>
       <p>
         <Link href="/espace/missions" className="font-semibold text-bleu-fonce underline">
           {t("missions.retour")}
@@ -133,6 +134,6 @@ export default async function RapportMission({ params }: { params: Promise<{ id:
           ),
         )}
       </div>
-    </>
+    </ZoneAnnonce>
   );
 }

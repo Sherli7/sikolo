@@ -118,7 +118,9 @@ export async function mettreADisposition(_etat: EtatAction, formData: FormData):
   if (!estUuid(rapport_id ?? "")) return { statut: "erreur", message: "serveur" };
   const supabase = await clientServeur();
   const { error } = await supabase.from("rapports_client").insert({ rapport_id });
-  if (error && codeDeRefus(error.message) !== "deja_disponible") return { statut: "erreur", message: codeDeRefus(error.message) };
+  // Déjà disponible : refus du déclencheur, ou clé unique quand deux demandes arrivent en même temps.
+  const deja = error && (error.code === "23505" || codeDeRefus(error.message) === "deja_disponible");
+  if (error && !deja) return { statut: "erreur", message: codeDeRefus(error.message) };
   refresh();
   return { statut: "succes", message: "disponible" };
 }
