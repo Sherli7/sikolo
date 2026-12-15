@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
-import { creerDemande } from "../../db/fabriques";
-import { creerMembre, seConnecter } from "../comptes";
+import { creerDemande, creerMissionDeTest } from "../../db/fabriques";
+import { creerMembre, seConnecter, seConnecterClient } from "../comptes";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 const INEXISTANTE = "00000000-0000-4000-8000-000000000000";
@@ -105,5 +105,15 @@ test("chaque page de l'espace, en administration puis en consultant", async ({ b
     `/espace/missions/${INEXISTANTE}/rapport`,
   ]) {
     await parcourir(pageConsultant, chemin);
+  }
+});
+
+test("pages de l'espace client", async ({ page }) => {
+  const consultant = await creerMembre({ role: "consultant" });
+  const { institution } = await creerMissionDeTest({ consultant: consultant.id });
+  const client = await creerMembre({ role: "client", institution, nom: "Client Accessibilité" });
+  await seConnecterClient(page, client);
+  for (const chemin of ["/espace/client", "/espace/client/mon-compte"]) {
+    await parcourir(page, chemin);
   }
 });

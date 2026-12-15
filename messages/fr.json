@@ -1651,5 +1651,20 @@
     "figure": "Figure {numero} : {legende}",
     "figureSansLegende": "Figure {numero}",
     "figureMeta": "Capture du {date}, {support}, niveau {niveau}."
+  },
+  "client": {
+    "titre": "Espace client",
+    "navigation": {
+      "libelle": "Espace client",
+      "missions": "Mes missions",
+      "monCompte": "Mon compte"
+    },
+    "accueil": {
+      "titre": "Vos missions"
+    },
+    "monCompte": {
+      "titre": "Mon compte",
+      "motDePasseTitre": "Changer de mot de passe"
+    }
   }
 }

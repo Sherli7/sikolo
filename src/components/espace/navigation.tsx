@@ -3,18 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import type { LienEspace } from "@/lib/espace/navigation";
+import { lienActif, type LienNavigation } from "@/lib/espace/navigation";
 import { cn } from "@/lib/utils";
 
 /** Liens de l'espace ; la page courante est signalée (aria-current). */
-export function NavigationEspace({ liens }: { liens: LienEspace[] }) {
-  const t = useTranslations("espace.navigation");
+export function NavigationEspace({ liens, espace = "espace.navigation" }: { liens: LienNavigation[]; espace?: "espace.navigation" | "client.navigation" }) {
+  const t = useTranslations(espace);
   const chemin = usePathname();
   return (
     <nav aria-label={t("libelle")}>
       <ul className="flex flex-wrap gap-x-1 gap-y-1">
-        {liens.map(({ href, cle }) => {
-          const actif = href === "/espace" ? chemin === "/espace" : chemin.startsWith(href);
+        {liens.map((lien) => {
+          const { href, cle } = lien;
+          const actif = lienActif(lien, chemin);
           return (
             <li key={href}>
               <Link

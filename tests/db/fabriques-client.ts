@@ -6,10 +6,10 @@ export const PDF_DE_TEST = new TextEncoder().encode("%PDF-1.4\n% rapport de test
 /** Date du jour à Douala, décalée de `decalage` jours (AAAA-MM-JJ). */
 export const jourDouala = (decalage = 0) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Douala" }).format(new Date(Date.now() + decalage * 86_400_000));
 
-async function ok<T>(p: PromiseLike<{ data: T; error: unknown }>): Promise<T> {
+async function ok<T = { id: string }>(p: PromiseLike<{ data: unknown; error: unknown }>): Promise<T> {
   const { data, error } = await p;
-  if (error) throw error instanceof Error ? error : new Error(JSON.stringify(error));
-  return data;
+  if (error || data === null) throw error instanceof Error ? error : new Error(JSON.stringify(error ?? "aucune donnée"));
+  return data as T;
 }
 
 export async function recommander(qui: MembreDeTest, mission: string, r: { intitule: string; effet: "faible" | "moyen" | "fort"; effort?: "faible" | "moyen" | "fort"; depend?: boolean; description?: string }) {
