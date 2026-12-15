@@ -108,3 +108,27 @@ export async function supprimerEnvoi(_etat: EtatAction, formData: FormData): Pro
   refresh();
   return { statut: "succes", message: "envoiRetire" };
 }
+
+/** Met une version finale à disposition du client ; une seconde demande (double clic) vaut succès. */
+export async function mettreADisposition(_etat: EtatAction, formData: FormData): Promise<EtatAction> {
+  await exigerMembre();
+  const { rapport_id } = versObjet(formData);
+  if (!estUuid(rapport_id ?? "")) return { statut: "erreur", message: "serveur" };
+  const supabase = await clientServeur();
+  const { error } = await supabase.from("rapports_client").insert({ rapport_id });
+  if (error && codeDeRefus(error.message) !== "deja_disponible") return { statut: "erreur", message: codeDeRefus(error.message) };
+  refresh();
+  return { statut: "succes", message: "disponible" };
+}
+
+/** Retire une version de l'espace du client (le fichier et la version restent). */
+export async function retirerMiseADisposition(_etat: EtatAction, formData: FormData): Promise<EtatAction> {
+  await exigerMembre();
+  const { id } = versObjet(formData);
+  if (!estUuid(id ?? "")) return { statut: "erreur", message: "serveur" };
+  const supabase = await clientServeur();
+  const { data, error } = await supabase.from("rapports_client").delete().eq("rapport_id", id).select("rapport_id");
+  if (error || !data?.length) return { statut: "erreur", message: codeDeRefus(error?.message) };
+  refresh();
+  return { statut: "succes", message: "retiree" };
+}

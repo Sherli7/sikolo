@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ETAT_REPOS, type EtatAction } from "@/lib/espace/etat";
 import { agirSurCompte, type Operation } from "./actions";
 
-type Props = { id: string; nom: string; role: "admin" | "consultant"; actif: boolean; enAttente: boolean };
+type Props = { id: string; nom: string; role: "admin" | "consultant" | "client"; actif: boolean; enAttente: boolean };
 
 /** Boutons d'une ligne de la liste des comptes, avec retour annoncé (alerte ou statut). */
 export function ActionsCompte({ id, nom, role, actif, enAttente }: Props) {
@@ -38,7 +38,8 @@ export function ActionsCompte({ id, nom, role, actif, enAttente }: Props) {
       </span>
       <div className="flex flex-wrap gap-2">
         {actif ? bouton("desactiver", t("actions.desactiver"), t("actions.confirmerDesactivation")) : bouton("reactiver", t("actions.reactiver"))}
-        {role === "consultant" ? bouton("role_admin", t("actions.passerAdmin")) : bouton("role_consultant", t("actions.passerConsultant"))}
+        {role === "consultant" && bouton("role_admin", t("actions.passerAdmin"))}
+        {role === "admin" && bouton("role_consultant", t("actions.passerConsultant"))}
         {enAttente && actif && bouton("renvoyer", t("actions.renvoyer"))}
       </div>
       {etat.statut === "erreur" && (

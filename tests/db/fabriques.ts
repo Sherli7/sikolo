@@ -58,6 +58,14 @@ export async function supprimerDonneesDeTest(): Promise<void> {
            or institution_id in (select id from public.institutions where nom like $2)`,
         [motifDemande, motifInstitution],
       );
+      // Comptes client rattachés aux institutions de test (profil puis compte Auth), avant les institutions.
+      if ((await pg.query("select 1 from information_schema.columns where table_name = 'profils' and column_name = 'institution_id'")).rowCount) {
+        const clients = await pg.query(
+          "delete from public.profils where institution_id in (select id from public.institutions where nom like $1) returning id",
+          [motifInstitution],
+        );
+        if (clients.rowCount) await pg.query("delete from auth.users where id = any($1::uuid[])", [clients.rows.map((r) => r.id)]);
+      }
       await pg.query("delete from public.institutions where nom like $1", [motifInstitution]);
     }
     await pg.query("delete from public.demandes where email like $1", [motifDemande]);

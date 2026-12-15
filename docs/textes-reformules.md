@@ -103,3 +103,6 @@ Les textes de `espace.audit.*` sont des **textes d'interface rédigés par nous 
 | `rapportPdf.methode.*` | § 2.4, méthode de l'audit : les trois niveaux et la séparation des quatre natures, résumés pour un lecteur de direction. Texte à valider |
 | `rapportPdf.*` (titres de sections, page de garde, pied de page) | Structure du rapport définie dans la conception de la phase 3 (§ 6.5). Libellés à valider |
 | `espace.rapport.*` | Libellés de l'onglet Rapport (rédaction, annexes, vérification, versions, envois), ajoutés. À valider |
+| `espace.utilisateurs` (rôle Client, institution, comptes clients) | Libellés de l'invitation des comptes client, ajoutés en phase 4. À valider |
+| `espace.missions.visibilite.*` | Case « Visible par le client » de la fiche mission et son aide, ajoutées en phase 4. À valider |
+| `espace.rapport.versions` (mise à disposition) | Mise à disposition et retrait d'une version dans l'espace client, ajoutés en phase 4. À valider |

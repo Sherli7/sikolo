@@ -14,11 +14,12 @@ const BLOCAGE = "876000h"; // environ cent ans : le compte ne peut plus se conne
 export async function inviter(_etat: EtatAction, formData: FormData): Promise<EtatAction> {
   const admin = await exigerAdmin();
   const entree = versObjet(formData);
-  const valeurs = { nom: entree.nom ?? "", email: entree.email ?? "", role: entree.role ?? "" };
+  const valeurs = { nom: entree.nom ?? "", email: entree.email ?? "", role: entree.role ?? "", institution_id: entree.institution_id ?? "" };
   const r = validerFormulaire(schemaInvitation, entree);
   if (!r.succes) return { statut: "erreur", erreurs: r.erreurs, valeurs };
 
   const resultat = await inviterMembre(r.donnees, admin.id, { admin: clientAdmin() });
+  if (!resultat.ok && resultat.erreur === "institution") return { statut: "erreur", erreurs: { institution_id: "institution_id" }, valeurs };
   if (!resultat.ok) return { statut: "erreur", message: resultat.erreur, valeurs };
   refresh();
   return { statut: "succes", valeurs: { email: r.donnees.email } };

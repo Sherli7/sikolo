@@ -4,9 +4,9 @@ import { urlDuSite } from "@/lib/site";
 // Pas de « server-only » ici : la commande d'amorçage (scripts/inviter-admin.mts) utilise aussi ce module.
 // Le client service_role est toujours fourni par l'appelant.
 
-export type EntreeInvitation = { nom: string; email: string; role: "admin" | "consultant" };
+export type EntreeInvitation = { nom: string; email: string; role: "admin" | "consultant" | "client"; institution_id?: string };
 
-export type ResultatInvitation = { ok: true } | { ok: false; erreur: "deja_membre" | "envoi" };
+export type ResultatInvitation = { ok: true } | { ok: false; erreur: "deja_membre" | "envoi" | "institution" };
 
 export function lienDeConfirmation(): string {
   return `${urlDuSite()}/espace/auth/confirmer`;
@@ -25,6 +25,11 @@ export async function inviterMembre(
   // Supabase renvoie l'invitation à un compte non encore activé au lieu de refuser : on vérifie d'abord les profils.
   const { data: existant } = await admin.from("profils").select("id").ilike("email", entree.email).maybeSingle();
   if (existant) return { ok: false, erreur: "deja_membre" };
+  // Un compte client exige une institution existante : vérifiée avant l'envoi de l'e-mail.
+  if (entree.role === "client") {
+    const { data: institution } = await admin.from("institutions").select("id").eq("id", entree.institution_id ?? "").maybeSingle();
+    if (!institution) return { ok: false, erreur: "institution" };
+  }
 
   const { data, error } = await admin.auth.admin.inviteUserByEmail(entree.email, { redirectTo: lienDeConfirmation() });
   if (error || !data.user) {
@@ -39,6 +44,7 @@ export async function inviterMembre(
     email: entree.email,
     role: entree.role,
     invite_par: invitePar,
+    institution_id: entree.role === "client" ? (entree.institution_id ?? null) : null,
   });
   if (erreurProfil) {
     console.error("Profil de l'invitation :", erreurProfil.code);

@@ -452,7 +452,8 @@
       "invitation": {
         "nom": "Saisissez un nom (2 caractères au moins).",
         "email": "Saisissez une adresse e-mail valide.",
-        "role": "Choisissez un rôle."
+        "role": "Choisissez un rôle.",
+        "institution_id": "Choisissez l’institution de ce compte client."
       },
       "monCompte": {
         "nom": "Saisissez un nom (2 caractères au moins)."
@@ -555,7 +556,8 @@
     },
     "roles": {
       "admin": "Administrateur",
-      "consultant": "Consultant"
+      "consultant": "Consultant",
+      "client": "Client"
     },
     "utilisateurs": {
       "titre": "Utilisateurs",
@@ -573,7 +575,8 @@
         "email": "Adresse e-mail",
         "role": "Rôle",
         "etat": "État",
-        "actions": "Actions"
+        "actions": "Actions",
+        "institution": "Institution"
       },
       "etats": {
         "actif": "Actif",
@@ -600,7 +603,11 @@
         "soi_meme": "Vous ne pouvez pas désactiver votre propre compte ni retirer votre propre rôle d’administrateur.",
         "dernier_admin": "Il doit rester au moins un administrateur actif.",
         "serveur": "L’opération n’a pas abouti. Réessayez dans un instant."
-      }
+      },
+      "institution": "Institution",
+      "institutionChoisir": "Choisir une institution",
+      "clientsTitre": "Comptes clients",
+      "clientsAucun": "Aucun compte client pour l’instant."
     },
     "monCompte": {
       "titre": "Mon compte",
@@ -638,7 +645,8 @@
       "observation_introuvable": "Une des observations cochées a été supprimée entre-temps. Rechargez la page.",
       "version_concurrente": "Une autre version vient d’être générée en même temps. Rechargez la page puis recommencez.",
       "rapport_incomplet": "Le rapport n’est pas complet : reprenez la liste de vérification.",
-      "rapport_fige": "Une version finale ne peut être ni modifiée ni supprimée."
+      "rapport_fige": "Une version finale ne peut être ni modifiée ni supprimée.",
+      "deja_disponible": "Cette version est déjà disponible pour le client."
     },
     "introuvable": {
       "titre": "Introuvable",
@@ -738,7 +746,7 @@
         "suppression": "Demande supprimée",
         "creation_note": "Note ajoutée",
         "modification_note": "Note modifiée",
-        "invitation": "Compte invité",
+        "invitation": "Compte invité ({role})",
         "changement_role": "Rôle : {avant} → {apres}",
         "desactivation": "Compte désactivé",
         "reactivation": "Compte réactivé",
@@ -780,7 +788,11 @@
         "suppression_action": "Action retirée du plan",
         "generation_rapport": "Rapport : version {version} générée",
         "creation_envoi": "Rapport : envoi de la version {version} noté",
-        "suppression_envoi": "Rapport : envoi de la version {version} retiré"
+        "suppression_envoi": "Rapport : envoi de la version {version} retiré",
+        "visibilite_client_oui": "Mission rendue visible par le client",
+        "visibilite_client_non": "Mission masquée au client",
+        "creation_mise_a_disposition": "Rapport : version {version} mise à disposition du client",
+        "suppression_mise_a_disposition": "Rapport : version {version} retirée de l’espace client"
       },
       "champs": {
         "nom": "nom",
@@ -995,6 +1007,13 @@
         "recommandations": "Recommandations",
         "planAction": "Plan d’action",
         "rapport": "Rapport"
+      },
+      "visibilite": {
+        "titre": "Espace client",
+        "case": "Visible par le client",
+        "aide": "Le client verra cette mission, son plan d’action et les versions du rapport mises à sa disposition. Il ne voit jamais les constats, les captures ni les notes.",
+        "enregistrer": "Enregistrer la visibilité",
+        "enregistree": "Visibilité enregistrée."
       }
     },
     "conversion": {
@@ -1317,7 +1336,16 @@
         "confirmerRetrait": "Confirmer le retrait",
         "avertissementRetrait": "L’envoi noté sera retiré ; le retrait est inscrit au journal.",
         "envoiNote": "Envoi noté.",
-        "envoiRetire": "Envoi retiré."
+        "envoiRetire": "Envoi retiré.",
+        "pasDisponible": "Pas encore disponible pour le client.",
+        "disponibleDepuis": "Disponible pour le client depuis le {date}.",
+        "mettreADisposition": "Mettre à disposition du client",
+        "retirerClient": "Retirer de l’espace client",
+        "confirmerRetraitClient": "Confirmer le retrait",
+        "avertissementRetraitClient": "Le client ne pourra plus télécharger cette version depuis son espace.",
+        "disponible": "Version mise à disposition du client.",
+        "retiree": "Version retirée de l’espace client.",
+        "missionInvisible": "La mission n’est pas visible par le client : cette version n’apparaîtra dans son espace qu’une fois la mission rendue visible (fiche de la mission)."
       }
     }
   },
