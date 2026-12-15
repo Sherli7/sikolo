@@ -106,3 +106,6 @@ Les textes de `espace.audit.*` sont des **textes d'interface rédigés par nous 
 | `espace.utilisateurs` (rôle Client, institution, comptes clients) | Libellés de l'invitation des comptes client, ajoutés en phase 4. À valider |
 | `espace.missions.visibilite.*` | Case « Visible par le client » de la fiche mission et son aide, ajoutées en phase 4. À valider |
 | `espace.rapport.versions` (mise à disposition) | Mise à disposition et retrait d'une version dans l'espace client, ajoutés en phase 4. À valider |
+| `client.titre`, `client.navigation.*`, `client.monCompte.*` | Espace client (phase 4) : « Espace client », « Mes missions », « Mon compte ». À valider |
+| `client.accueil.*` | Cartes des missions du client : état, période, avancement (« 1 action faite sur 2 », « 1 en retard »), rapports disponibles. À valider |
+| `client.mission.*`, `client.introuvableRetour` | Page d'une mission côté client : téléchargement des versions, plan d'action groupé, « Le plan d'action sera disponible avec le rapport. », « Suivi terminé le … ». À valider |

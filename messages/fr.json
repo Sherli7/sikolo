@@ -1651,5 +1651,53 @@
     "figure": "Figure {numero} : {legende}",
     "figureSansLegende": "Figure {numero}",
     "figureMeta": "Capture du {date}, {support}, niveau {niveau}."
+  },
+  "client": {
+    "titre": "Espace client",
+    "navigation": {
+      "libelle": "Espace client",
+      "missions": "Mes missions",
+      "monCompte": "Mon compte"
+    },
+    "accueil": {
+      "titre": "Vos missions",
+      "aucune": "Aucune mission n’est encore ouverte à votre institution.",
+      "voir": "Voir la mission",
+      "periode": "Du {debut} au {fin}",
+      "depuis": "Depuis le {debut}",
+      "avancement": "{faites, plural, one {# action faite} other {# actions faites}} sur {total}",
+      "enRetard": "{nombre} en retard",
+      "rapports": "{nombre, plural, =0 {Aucun rapport disponible} one {# rapport disponible} other {# rapports disponibles}}",
+      "planAvecRapport": "Plan d’action disponible avec le rapport."
+    },
+    "monCompte": {
+      "titre": "Mon compte",
+      "motDePasseTitre": "Changer de mot de passe"
+    },
+    "mission": {
+      "retour": "Vos missions",
+      "rapports": "Rapports",
+      "aucunRapport": "Aucun rapport n’est encore disponible.",
+      "telecharger": "Télécharger la version {version} (PDF)",
+      "versionMeta": "Mise à disposition le {date}, {taille} Ko.",
+      "lienIndisponible": "Le téléchargement n’est pas disponible pour l’instant. Rechargez la page.",
+      "plan": "Plan d’action",
+      "planPlusTard": "Le plan d’action sera disponible avec le rapport.",
+      "groupes": {
+        "seul": "Actions que le service peut conduire seul",
+        "direction": "Actions qui demandent une décision de la direction"
+      },
+      "colonnes": {
+        "action": "Action",
+        "responsable": "Responsable",
+        "echeance": "Échéance",
+        "indicateur": "Indicateur",
+        "statut": "Statut"
+      },
+      "aucuneAction": "Aucune action prévue.",
+      "enRetard": "En retard",
+      "suiviTermine": "Suivi terminé le {date}."
+    },
+    "introuvableRetour": "Retour à vos missions"
   }
 }
