@@ -25,7 +25,7 @@ export const rapportComplet = (points: PointVerification[]) => points.every((p) 
 export type CaptureRapport = { id: string; legende: string; capture_le: string; chemin: string };
 
 export type DonneesRapport = {
-  mission: { titre: string; institution: string; consultant: string | null };
+  mission: { titre: string; institution: string; sigle?: string; consultant: string | null };
   redaction: { contexte: string; synthese: string; conclusion: string };
   criteres: Critere[];
   /** Observations de la mission ; `captures` ne contient que les captures retenues en annexe. */

@@ -37,6 +37,8 @@ export default defineConfig({
         // Diagnostic express : seul le faux site local échappe au refus des adresses internes, et seulement ici.
         DIAGNOSTIC_HOTES_TEST: "127.0.0.1:3201",
         SIKOLO_E2E: "1",
+        // Phase 5 : premier jet par une IA simulée ; aucun appel au vrai service pendant les tests.
+        SIKOLO_IA_SIMULEE: "1",
       },
     },
     { command: "node tests/e2e/faux-site/serveur.mjs", url: "http://127.0.0.1:3201", reuseExistingServer: false },

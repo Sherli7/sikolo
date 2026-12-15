@@ -11,7 +11,7 @@ import { phaseDeLEtape, type Etape, type EtatMission } from "@/lib/espace/parcou
 import { membresAssignables, nomsDesProfils } from "@/lib/espace/profils";
 import { exigerMembre } from "@/lib/espace/session";
 import { clientServeur } from "@/lib/supabase/serveur";
-import { ClotureMission, ConsultantMission, DatesMission, ReouvertureMission, VisibiliteClient } from "./suivi-mission";
+import { AutorisationIa, ClotureMission, ConsultantMission, DatesMission, ReouvertureMission, VisibiliteClient } from "./suivi-mission";
 
 type Mission = {
   id: string;
@@ -27,6 +27,7 @@ type Mission = {
   demande_id: string | null;
   institution_id: string;
   visible_client: boolean;
+  ia_autorisee: boolean;
   institutions: { nom: string } | null;
 };
 
@@ -44,7 +45,7 @@ export default async function FicheMission({
   const supabase = await clientServeur();
   const { data } = await supabase
     .from("missions")
-    .select("id, titre, etape, etat, formule, consultant_id, date_debut, date_fin, motif_cloture, cloturee_le, demande_id, institution_id, visible_client, institutions(nom)")
+    .select("id, titre, etape, etat, formule, consultant_id, date_debut, date_fin, motif_cloture, cloturee_le, demande_id, institution_id, visible_client, ia_autorisee, institutions(nom)")
     .eq("id", id)
     .maybeSingle();
   if (!data) return <Introuvable />;
@@ -163,6 +164,12 @@ export default async function FicheMission({
             <h3 className="mb-2 text-lg font-semibold">{t("missions.visibilite.titre")}</h3>
             <VisibiliteClient id={m.id} visible={m.visible_client} />
           </div>
+          {estAdmin && (
+            <div className="border-t border-border pt-4">
+              <h3 className="mb-2 text-lg font-semibold">{t("missions.ia.titre")}</h3>
+              <AutorisationIa id={m.id} autorisee={m.ia_autorisee} />
+            </div>
+          )}
           <div className="border-t border-border pt-4">
             <h3 className="mb-2 text-lg font-semibold">{enCours ? t("missions.fiche.clore") : majuscule(t(`etatsMission.${m.etat}`))}</h3>
             {enCours ? <ClotureMission id={m.id} /> : estAdmin ? <ReouvertureMission id={m.id} /> : <p className="text-sm">{t("missions.fiche.close")}</p>}

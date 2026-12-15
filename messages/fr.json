@@ -646,7 +646,13 @@
       "version_concurrente": "Une autre version vient d’être générée en même temps. Rechargez la page puis recommencez.",
       "rapport_incomplet": "Le rapport n’est pas complet : reprenez la liste de vérification.",
       "rapport_fige": "Une version finale ne peut être ni modifiée ni supprimée.",
-      "deja_disponible": "Cette version est déjà disponible pour le client."
+      "deja_disponible": "Cette version est déjà disponible pour le client.",
+      "ia_non_autorisee": "L’IA n’est pas autorisée pour cette mission.",
+      "introuvable": "Cet élément est introuvable ou vous n’y avez pas accès. Rechargez la page.",
+      "ia_vide": "Ajoutez d’abord des constats ou des recommandations.",
+      "ia_refus": "Le service d’IA n’a pas voulu rédiger ce texte. Écrivez-le vous-même.",
+      "ia_indisponible": "Le service d’IA ne répond pas. Réessayez dans un instant.",
+      "ia_cle_absente": "Le service d’IA n’est pas configuré."
     },
     "introuvable": {
       "titre": "Introuvable",
@@ -791,6 +797,9 @@
         "suppression_envoi": "Rapport : envoi de la version {version} retiré",
         "visibilite_client_oui": "Mission rendue visible par le client",
         "visibilite_client_non": "Mission masquée au client",
+        "ia_autorisee_oui": "IA autorisée pour la mission",
+        "ia_autorisee_non": "IA retirée pour la mission",
+        "premier_jet": "Premier jet demandé ({champ})",
         "creation_mise_a_disposition": "Rapport : version {version} mise à disposition du client",
         "suppression_mise_a_disposition": "Rapport : version {version} retirée de l’espace client"
       },
@@ -825,6 +834,10 @@
         "accompagnement": "Pack accompagnement",
         "ia-responsable": "Pack intelligence artificielle responsable",
         "transformation": "Pack transformation"
+      },
+      "champsIa": {
+        "synthese": "synthèse",
+        "conclusion": "conclusion"
       }
     },
     "parcours": {
@@ -1014,6 +1027,13 @@
         "aide": "Le client verra cette mission, son plan d’action et les versions du rapport mises à sa disposition. Il ne voit jamais les constats, les captures ni les notes.",
         "enregistrer": "Enregistrer la visibilité",
         "enregistree": "Visibilité enregistrée."
+      },
+      "ia": {
+        "titre": "Intelligence artificielle",
+        "case": "Autoriser l’IA pour cette mission",
+        "aide": "À cocher seulement avec l’accord du client. Quand l’équipe demande un premier jet, le contexte, les constats et les recommandations sont envoyés au service d’IA : le nom et le sigle de l’institution y sont remplacés par « l’institution », et ni les captures ni les noms de l’équipe ou des responsables du plan d’action ne sont envoyés. Évitez d’écrire des noms de personnes dans les constats.",
+        "enregistrer": "Enregistrer l’autorisation",
+        "enregistree": "Autorisation enregistrée."
       }
     },
     "conversion": {
@@ -1346,6 +1366,18 @@
         "disponible": "Version mise à disposition du client.",
         "retiree": "Version retirée de l’espace client.",
         "missionInvisible": "La mission n’est pas visible par le client : cette version n’apparaîtra dans son espace qu’une fois la mission rendue visible (fiche de la mission)."
+      },
+      "ia": {
+        "proposer": {
+          "synthese": "Proposer un premier jet de la synthèse",
+          "conclusion": "Proposer un premier jet de la conclusion"
+        },
+        "enCours": "Rédaction du premier jet…",
+        "titre": "Proposition à relire",
+        "avertissement": "Texte proposé par l’IA à partir de vos constats : relisez-le et corrigez-le avant de l’enregistrer.",
+        "reprendre": "Reprendre dans le champ",
+        "ecarter": "Écarter",
+        "repris": "Texte repris dans le champ. Pensez à enregistrer."
       }
     }
   },

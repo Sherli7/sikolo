@@ -37,7 +37,7 @@ type LigneRecommandation = { id: string; intitule: string; description: string; 
 
 /** Toutes les données du rapport d'une mission, lues sous l'identité de l'utilisateur (RLS). Null si la mission n'est pas visible. */
 export async function chargerRapport(supabase: Client, missionId: string): Promise<ChargementRapport | null> {
-  const { data: mission } = await supabase.from("missions").select("id, titre, etat, consultant_id, institutions(nom)").eq("id", missionId).maybeSingle();
+  const { data: mission } = await supabase.from("missions").select("id, titre, etat, consultant_id, institutions(nom, sigle)").eq("id", missionId).maybeSingle();
   if (!mission) return null;
   const consultantId = mission.consultant_id as string | null;
 
@@ -56,8 +56,9 @@ export async function chargerRapport(supabase: Client, missionId: string): Promi
   const obs = (observations.data ?? []) as LigneObservation[];
   const recos = (recommandations.data ?? []) as LigneRecommandation[];
   const acts = (actions.data ?? []) as ActionListee[];
-  const institution = mission.institutions as unknown as { nom: string } | { nom: string }[] | null;
-  const nomInstitution = (Array.isArray(institution) ? institution[0]?.nom : institution?.nom) ?? "";
+  const institution = mission.institutions as unknown as { nom: string; sigle: string } | { nom: string; sigle: string }[] | null;
+  const fiche = Array.isArray(institution) ? institution[0] : institution;
+  const nomInstitution = fiche?.nom ?? "";
 
   const captures: CaptureMission[] = obs.flatMap((o) =>
     [...o.pieces_jointes]
@@ -66,7 +67,7 @@ export async function chargerRapport(supabase: Client, missionId: string): Promi
   );
 
   const donnees: DonneesRapport = {
-    mission: { titre: mission.titre as string, institution: nomInstitution, consultant: (consultant.data?.nom as string | undefined) ?? null },
+    mission: { titre: mission.titre as string, institution: nomInstitution, sigle: fiche?.sigle ?? "", consultant: (consultant.data?.nom as string | undefined) ?? null },
     redaction: { contexte: redaction.data?.contexte ?? "", synthese: redaction.data?.synthese ?? "", conclusion: redaction.data?.conclusion ?? "" },
     criteres: (criteres.data ?? []) as Critere[],
     observations: obs.map(({ pieces_jointes, ...o }) => ({

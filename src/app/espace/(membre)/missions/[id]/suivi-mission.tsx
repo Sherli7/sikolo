@@ -6,7 +6,7 @@ import { ChampTexte, ResumeErreurs } from "@/components/espace/formulaire";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { changerVisibiliteClient, clore, confierMission, enregistrerDates, rouvrir } from "@/lib/espace/actions-missions";
+import { changerAutorisationIa, changerVisibiliteClient, clore, confierMission, enregistrerDates, rouvrir } from "@/lib/espace/actions-missions";
 import { ETAT_REPOS, type EtatAction } from "@/lib/espace/etat";
 
 function Retour({ etat, succes }: { etat: EtatAction; succes?: string }) {
@@ -158,6 +158,34 @@ export function VisibiliteClient({ id, visible }: { id: string; visible: boolean
             {t("case")}
           </Label>
           <p id="aide-visible-client" className="mt-1 text-sm text-muted-foreground">
+            {t("aide")}
+          </p>
+        </div>
+      </div>
+      <div>
+        <Button type="submit" variant="outline" disabled={enCours}>
+          {t("enregistrer")}
+        </Button>
+      </div>
+      <Retour etat={etat} succes={t("enregistree")} />
+    </form>
+  );
+}
+
+/** Accord de l'administration (après accord du client) pour demander un premier jet à l'IA. */
+export function AutorisationIa({ id, autorisee }: { id: string; autorisee: boolean }) {
+  const t = useTranslations("espace.missions.ia");
+  const [etat, envoyer, enCours] = useActionState(changerAutorisationIa, ETAT_REPOS);
+  return (
+    <form action={envoyer} className="flex flex-col gap-3">
+      <input type="hidden" name="mission_id" value={id} />
+      <div className="flex items-start gap-2">
+        <input id="ia-autorisee" type="checkbox" name="autorisee" value="oui" defaultChecked={autorisee} aria-describedby="aide-ia-autorisee" className="mt-1 size-5 shrink-0" />
+        <div>
+          <Label htmlFor="ia-autorisee" className="text-base">
+            {t("case")}
+          </Label>
+          <p id="aide-ia-autorisee" className="mt-1 text-sm text-muted-foreground">
             {t("aide")}
           </p>
         </div>

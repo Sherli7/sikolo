@@ -150,6 +150,16 @@ Chaque version se télécharge depuis sa carte. L'agence envoie le PDF au client
 
 Pour que le client télécharge une version depuis son espace, cliquez « Mettre à disposition du client » sur sa carte. La carte indique alors « Disponible pour le client depuis le … ». « Retirer de l'espace client » annule cette mise à disposition. Une version n'apparaît chez le client que si la mission est aussi visible par lui (voir la section suivante).
 
+### Premier jet de la synthèse et de la conclusion par l'IA
+
+L'IA peut proposer un premier jet de la synthèse ou de la conclusion, à partir des constats et recommandations de la mission. C'est une proposition : rien n'est enregistré sans vous.
+
+1. **Accord (administratrice).** Dans la fiche de la mission, section « Intelligence artificielle », cochez « Autoriser l'IA pour cette mission » puis « Enregistrer l'autorisation ». Ne cochez qu'avec l'accord du client. Le journal note l'autorisation et son retrait.
+2. **Demande (équipe de la mission).** Dans l'onglet Rapport, sous Synthèse ou Conclusion, cliquez « Proposer un premier jet ». Le bouton n'apparaît que si l'IA est autorisée, la mission ouverte et le service configuré (clé `ANTHROPIC_API_KEY`). La demande est notée au journal, sans le texte.
+3. **Relecture.** La proposition s'affiche dans l'encadré « Proposition à relire ». « Reprendre dans le champ » la place dans la zone de texte, où vous la corrigez ; elle n'est enregistrée qu'avec « Enregistrer les textes ». « Écarter » la referme sans rien changer.
+
+**Ce qui est envoyé au service d'IA :** le contexte rédigé, les constats (texte, niveau, nature, critère, date) et les recommandations (intitulé, détail, effet, effort, dépendance à la direction) ; pour la conclusion, la synthèse déjà écrite. **Ce qui n'est jamais envoyé :** les captures, le nom de l'institution, les noms des personnes (équipe, responsables du plan d'action), les adresses. Évitez d'écrire des noms de personnes dans les constats.
+
 ## Espace client
 
 L'espace client permet à une institution de suivre l'avancement de son plan d'action et de télécharger ses rapports. Il est en lecture seule : seule l'agence met les statuts à jour.
