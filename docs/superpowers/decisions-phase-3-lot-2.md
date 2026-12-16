@@ -24,7 +24,6 @@ Branche `phase-3-lot-2`, plan `docs/superpowers/plans/2026-12-14-phase-3-lot-2-r
 4. **Journal trop bavard.** Il note « Recommandation modifiée » à chaque enregistrement, même quand seuls les liens changent ou que rien ne change.
 5. **Test e2e des paramètres instable.** Il échoue à chaque passage complet de la suite. La cause : il recharge la page avant la fin de l'enregistrement. Ce problème existait avant ce lot.
 
-## À valider par la commanditaire
+## Validé par la commanditaire
 
-- Les libellés des deux groupes et de la case « Dépend d'une décision de la direction ».
-- Les trois degrés (faible, moyen, fort) pour l'effet attendu et pour l'effort.
+Les libellés des deux groupes et de la case « Dépend d'une décision de la direction » sont validés le 15 décembre 2026 ; les trois degrés (faible, moyen, fort) le 16 décembre 2026.

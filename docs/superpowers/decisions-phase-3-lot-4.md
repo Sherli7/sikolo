@@ -30,7 +30,6 @@ Branche `phase-3-lot-4`, plan `docs/superpowers/plans/2026-12-15-phase-3-lot-4-r
 6. **Course réelle entre deux générations.** Elle n'est testée que de façon séquentielle ; le verrou en base la couvre.
 7. **Ligne du plan d'action.** Elle reste insécable dans le PDF ; une ligne très longue (indicateur de 500 caractères) pourrait déborder.
 
-## À valider par la commanditaire
+## Validé par la commanditaire
 
-- Les textes du rapport : titre, page de garde, mention de confidentialité, présentation de la méthode, intitulés des chapitres.
-- Les libellés de l'onglet Rapport : rédaction, annexes, vérification, versions et envois.
+Les textes du rapport et les libellés de l'onglet Rapport sont validés le 15 décembre 2026.

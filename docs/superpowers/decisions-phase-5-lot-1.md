@@ -12,10 +12,9 @@ Branche `phase-5-lot-1`, plan `docs/superpowers/plans/2026-12-15-phase-5-lot-1-s
 | Codes de refus `ia_non_autorisee` et `introuvable` reconnus partout, avec leur message. | Sans eux, le refus de la base devenait « L'opération n'a pas abouti ». | Un refus « introuvable » ailleurs affiche désormais « Cet élément est introuvable… ». |
 | Le texte proposé est limité à 6 000 caractères, coupé à une fin de paragraphe. | Limite des champs du rapport. | Fin d'un texte très long perdue. |
 
-## À valider par la commanditaire
+## Validé par la commanditaire
 
-- Les libellés de la case d'accord, des boutons, de l'encadré et des messages d'erreur (voir `docs/textes-reformules.md`).
-- La consigne donnée au modèle (`src/lib/ia/donnees.ts`).
+Les libellés sont validés le 16 décembre 2026. La consigne donnée au modèle est validée le même jour, après deux retouches : « institution » au lieu d'« institution académique », et les quatre natures définies comme dans l'aide de l'écran d'observation.
 
 ## Corrections après la relecture finale
 
