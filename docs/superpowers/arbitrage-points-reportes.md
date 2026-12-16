@@ -11,32 +11,32 @@ Règle suivie : tout ce qui touche un client ou l'accessibilité est corrigé ; 
 
 ## À corriger (24 points)
 
-| Lot | Point | Correction retenue |
-| --- | --- | --- |
-| Phase 2 | Messages `reserve_admin` et `champ_protege` sans traduction (aussi phase 4, lot 1, point 3 : clé brute affichée) | Ajouter les deux messages dans `messages/fr.json` |
-| Phase 2 | Jokers `%` et `_` non échappés dans la recherche d'adresse de `inviterMembre` | Échapper ces caractères |
-| Phase 2 | Deux administrateurs qui se désactivent l'un l'autre au même instant | Verrou en base sur la vérification du dernier administrateur |
-| Phase 2 | README : ne pas reprendre en ligne les limites d'authentification relevées en local | Compléter le README |
-| Phase 3, lot 1 | « Rouvrez-la d'abord » affiché à un consultant, qui ne peut pas rouvrir | Message adapté au rôle |
-| Phase 3, lot 1 | Journal « Capture retirée (niveau —) » après suppression d'une observation | Afficher le niveau, ou ne pas journaliser la capture emportée |
-| Phase 3, lot 1 | Accessibilité des formulaires d'observation : focus après suppression, messages de suppression absents, erreurs de capture seulement dans le résumé | Replacer le focus, afficher les messages, erreurs à côté des champs |
-| Phase 3, lot 1 | Pas de test de `schemaObservation` à 23 h 30 UTC | Ajouter le test avec horloge simulée |
-| Phase 3, lot 1 | Suggestions de support écrites en dur dans `constantes.ts` | Les déplacer dans `messages/fr.json` |
-| Phase 3, lot 2 | Focus et annonce perdus quand une recommandation change de groupe | Annonce de page et focus sur la carte déplacée |
-| Phase 3, lot 2 | Départage de deux recommandations ex aequo | Comparer les dates, puis l'identifiant |
-| Phase 3, lot 2 | Erreur sur les observations cochées seulement dans le résumé | Erreur aussi à côté du groupe de cases |
-| Phase 3, lots 3 et 4 | Refus `introuvable` affiché comme erreur générale | Message propre : « Cet élément a été supprimé entre-temps. Rechargez la page. » |
-| Phase 3, lot 3 | Requête sans statut qui remet une action à « À faire » | Statut obligatoire en modification |
-| Phase 3, lot 3 | Pas d'en-tête de ligne dans le tableau du plan d'action | Intitulé de l'action en en-tête de ligne, boutons nommés par l'action |
-| Phase 3, lot 4 | Image corrompue : la génération échoue sur la page d'erreur générale | Message dans le formulaire de génération |
-| Phase 3, lot 4 | Capture introuvable : figure imprimée sans image ni alerte | Signaler la capture manquante dans la vérification avant version finale |
-| Phase 3, lot 4 | Ligne du plan d'action insécable dans le PDF | Permettre la coupure d'une ligne très longue |
-| Phase 4, lot 1 | Deux mises à disposition simultanées : la seconde affiche une erreur | Traiter « déjà disponible » comme un succès |
-| Phase 4, lot 1 | Retrait de l'espace client sans annonce ni focus | Annonce et focus, comme pour la mise à disposition |
-| Phase 4, lot 2 | Lien de téléchargement client expiré après 10 minutes | Signer le lien au moment du clic |
-| Phase 4, lot 2 | Nom de l'institution absent du corps de l'accueil client | L'afficher sous « Vos missions » |
-| Phase 4, lot 2 | « 0 action faite sur 0 » sur une carte | Afficher « Aucune action prévue. » |
-| Phase 4, lot 2 | Liens « Voir la mission » identiques ; deux commentaires empilés dans `introuvable.tsx` | Lien décrit par le titre de la mission ; fusionner les commentaires |
+| Lot | Point | Correction retenue | Corrigé |
+| --- | --- | --- | --- |
+| Phase 2 | Messages `reserve_admin` et `champ_protege` sans traduction (aussi phase 4, lot 1, point 3 : clé brute affichée) | Ajouter les deux messages dans `messages/fr.json` | c0e910e |
+| Phase 2 | Jokers `%` et `_` non échappés dans la recherche d'adresse de `inviterMembre` | Échapper ces caractères | 7a48ad2 |
+| Phase 2 | Deux administrateurs qui se désactivent l'un l'autre au même instant | Verrou en base sur la vérification du dernier administrateur | 7a48ad2 (migration 20261218000001) |
+| Phase 2 | README : ne pas reprendre en ligne les limites d'authentification relevées en local | Compléter le README | 7a48ad2 |
+| Phase 3, lot 1 | « Rouvrez-la d'abord » affiché à un consultant, qui ne peut pas rouvrir | Message adapté au rôle | c0e910e (texte neutre, un seul pour tous les rôles) |
+| Phase 3, lot 1 | Journal « Capture retirée (niveau —) » après suppression d'une observation | Afficher le niveau, ou ne pas journaliser la capture emportée | b8f64f8 (capture emportée non journalisée) |
+| Phase 3, lot 1 | Accessibilité des formulaires d'observation : focus après suppression, messages de suppression absents, erreurs de capture seulement dans le résumé | Replacer le focus, afficher les messages, erreurs à côté des champs | 2a3424a |
+| Phase 3, lot 1 | Pas de test de `schemaObservation` à 23 h 30 UTC | Ajouter le test avec horloge simulée | 2a3424a (le test passait déjà) |
+| Phase 3, lot 1 | Suggestions de support écrites en dur dans `constantes.ts` | Les déplacer dans `messages/fr.json` | 2a3424a |
+| Phase 3, lot 2 | Focus et annonce perdus quand une recommandation change de groupe | Annonce de page et focus sur la carte déplacée | 9629db4 |
+| Phase 3, lot 2 | Départage de deux recommandations ex aequo | Comparer les dates, puis l'identifiant | 9629db4 |
+| Phase 3, lot 2 | Erreur sur les observations cochées seulement dans le résumé | Erreur aussi à côté du groupe de cases | 9629db4 |
+| Phase 3, lots 3 et 4 | Refus `introuvable` affiché comme erreur générale | Message propre : « Cet élément a été supprimé entre-temps. Rechargez la page. » | lot 1 de la phase 5 (texte qui couvre aussi un élément hors périmètre, à valider) |
+| Phase 3, lot 3 | Requête sans statut qui remet une action à « À faire » | Statut obligatoire en modification | 7134d93 |
+| Phase 3, lot 3 | Pas d'en-tête de ligne dans le tableau du plan d'action | Intitulé de l'action en en-tête de ligne, boutons nommés par l'action | 7134d93 |
+| Phase 3, lot 4 | Image corrompue : la génération échoue sur la page d'erreur générale | Message dans le formulaire de génération | 9f20e76 |
+| Phase 3, lot 4 | Capture introuvable : figure imprimée sans image ni alerte | Signaler la capture manquante dans la vérification avant version finale | 9f20e76 (refus de la version finale) |
+| Phase 3, lot 4 | Ligne du plan d'action insécable dans le PDF | Permettre la coupure d'une ligne très longue | 9f20e76 (test ajouté ; aucune coupure fautive aux longueurs permises, PDF inchangé) |
+| Phase 4, lot 1 | Deux mises à disposition simultanées : la seconde affiche une erreur | Traiter « déjà disponible » comme un succès | f0c1cd4 |
+| Phase 4, lot 1 | Retrait de l'espace client sans annonce ni focus | Annonce et focus, comme pour la mise à disposition | f0c1cd4 |
+| Phase 4, lot 2 | Lien de téléchargement client expiré après 10 minutes | Signer le lien au moment du clic | 176f9c6 |
+| Phase 4, lot 2 | Nom de l'institution absent du corps de l'accueil client | L'afficher sous « Vos missions » | 176f9c6 |
+| Phase 4, lot 2 | « 0 action faite sur 0 » sur une carte | Afficher « Aucune action prévue. » | 176f9c6 |
+| Phase 4, lot 2 | Liens « Voir la mission » identiques ; deux commentaires empilés dans `introuvable.tsx` | Lien décrit par le titre de la mission ; fusionner les commentaires | 176f9c6 |
 
 ## Acceptés (17 points)
 

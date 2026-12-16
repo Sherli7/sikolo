@@ -126,6 +126,8 @@ test("une requête forgée de changement de rôle d'un client affiche un message
   await seConnecter(page, admin);
   await page.goto("/espace/utilisateurs");
   const ligne = page.getByRole("region", { name: "Équipe" }).getByRole("row").filter({ hasText: consultant.email });
+  // Page hydratée d'abord : sinon le clic soumet le formulaire sans JavaScript, ou React remet l'identifiant d'origine.
+  await page.waitForLoadState("networkidle");
   // Le formulaire de la ligne est rejoué sur le compte client.
   await ligne.locator('input[name="id"]').evaluate((e, id) => ((e as HTMLInputElement).value = id), client.id);
   await ligne.getByRole("button", { name: "Passer administrateur" }).click();
