@@ -16,6 +16,17 @@ function Test-Docker {
   return $LASTEXITCODE -eq 0
 }
 
+# 0. Dépendances : installées au premier lancement (dossier node_modules absent ou incomplet).
+if (-not (Test-Path "node_modules\.bin\next.cmd")) {
+  Write-Host "Installation des dépendances (première fois : quelques minutes)..."
+  npm install
+  if ($LASTEXITCODE -ne 0) { Write-Host "L'installation des dépendances a échoué (voir le message ci-dessus)." -ForegroundColor Red; exit 1 }
+}
+if (-not (Test-Path ".env.local")) {
+  Write-Host "Le fichier .env.local manque : copie .env.example en .env.local et complète-le, puis relance le script." -ForegroundColor Red
+  exit 1
+}
+
 # 1. Docker Desktop
 if (-not (Test-Docker)) {
   Write-Host "Démarrage de Docker Desktop..."

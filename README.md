@@ -19,6 +19,8 @@ npx supabase db reset       # applique les migrations et les données initiales
 npm run dev                 # http://localhost:3000
 ```
 
+Ensuite, au quotidien : `npm run demarrer` ouvre Docker Desktop, démarre la base et lance l'application. Il installe les dépendances s'il en manque, et s'arrête avec un message si `.env.local` n'existe pas encore.
+
 ## Commandes
 
 | Commande | Rôle |
