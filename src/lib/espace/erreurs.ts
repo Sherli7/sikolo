@@ -21,6 +21,7 @@ export const CODES_REFUS = [
   "ia_non_autorisee",
   "capture_manquante",
   "image_illisible",
+  "stockage_indisponible",
   // En dernier : « observation_introuvable » doit être reconnu avant lui.
   "introuvable",
 ] as const;

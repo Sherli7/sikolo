@@ -13,7 +13,7 @@ export function Retour({ etat, succes }: { etat: EtatAction; succes?: string }) 
   if (etat.statut === "erreur" && !etat.erreurs) {
     return (
       <p role="alert" className="text-sm text-destructive">
-        {t(`refus.${etat.message ?? "serveur"}`)}
+        {t(`refus.${etat.message ?? "serveur"}`, etat.parametres)}
       </p>
     );
   }

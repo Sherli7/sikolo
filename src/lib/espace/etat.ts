@@ -5,6 +5,8 @@ export type EtatAction = {
   erreurs?: Record<string, string>;
   /** Clé d'un message global (erreur serveur, refus…), propre à chaque formulaire. */
   message?: string;
+  /** Valeurs à insérer dans ce message (figures en cause, par exemple). */
+  parametres?: Record<string, string | number>;
   /** Saisie renvoyée pour la réafficher après une erreur (jamais de mot de passe). */
   valeurs?: Record<string, string>;
 };

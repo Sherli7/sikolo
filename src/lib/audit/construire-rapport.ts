@@ -8,7 +8,7 @@ import type { ImageRapport, Traduire } from "./pdf/document-rapport";
 import { preparerImagePdf } from "./pdf/image-pdf";
 import { rendreRapportPdf } from "./pdf/rendre";
 import type { ActionListee } from "./plan-action";
-import { assemblerRapport, FIGURES_MAX, limiterFigures, verifierRapport, type DonneesRapport, type ModeleRapport, type PointVerification } from "./rapport";
+import { assemblerRapport, etatTelechargement, FIGURES_MAX, limiterFigures, verifierRapport, type DonneesRapport, type FigureRapport, type ModeleRapport, type PointVerification } from "./rapport";
 import type { Intensite } from "./recommandations";
 
 type Client = Awaited<ReturnType<typeof clientServeur>>;
@@ -89,31 +89,32 @@ export async function chargerRapport(supabase: Client, missionId: string): Promi
 }
 
 /**
- * Télécharge les captures retenues (bucket privé, sous RLS) pour les figures du modèle. Une capture absente
- * du stockage ou illisible est comptée, et sa figure imprimée sans image.
+ * Télécharge les captures retenues (bucket privé, sous RLS) pour les figures du modèle. Les figures dont la
+ * capture est absente du stockage ou illisible sont relevées, et imprimées sans image dans l'aperçu.
  */
-async function imagesDesFigures(supabase: Client, modele: ModeleRapport): Promise<{ images: Map<string, ImageRapport>; manquantes: number; illisibles: number }> {
+async function imagesDesFigures(supabase: Client, modele: ModeleRapport): Promise<Omit<RapportConstruit, "pdf"> & { images: Map<string, ImageRapport> }> {
   const images = new Map<string, ImageRapport>();
-  let manquantes = 0;
-  let illisibles = 0;
+  const manquantes: FigureRapport[] = [];
+  const illisibles: FigureRapport[] = [];
+  let indisponible = false;
   await Promise.all(
     modele.figures.map(async (f) => {
-      const { data } = await supabase.storage.from("audit").download(f.chemin);
-      if (!data) {
-        manquantes += 1;
-        return;
-      }
+      const { data, error } = await supabase.storage.from("audit").download(f.chemin);
+      const etat = etatTelechargement(data ? null : ((error as { status?: number } | null) ?? {}));
+      if (etat === "manquante") manquantes.push(f);
+      if (etat === "indisponible") indisponible = true;
+      if (!data) return;
       try {
         images.set(f.captureId, await preparerImagePdf(Buffer.from(await data.arrayBuffer())));
       } catch {
-        illisibles += 1;
+        illisibles.push(f);
       }
     }),
   );
-  return { images, manquantes, illisibles };
+  return { images, manquantes, illisibles, indisponible };
 }
 
-export type RapportConstruit = { pdf: Buffer; manquantes: number; illisibles: number };
+export type RapportConstruit = { pdf: Buffer; manquantes: FigureRapport[]; illisibles: FigureRapport[]; indisponible: boolean };
 
 /**
  * Rend le rapport d'une mission en PDF : aperçu (« PROJET ») ou version finale numérotée. Les captures
@@ -123,7 +124,8 @@ export async function construireRapport(supabase: Client, chargement: Chargement
   // L'aperçu reste sous le plafond de figures, même quand la liste de vérification signale un dépassement.
   const modele = assemblerRapport(options.projet ? limiterFigures(chargement.donnees, FIGURES_MAX) : chargement.donnees);
   const t = (await getTranslations({ locale: LOCALE, namespace: "rapportPdf" })) as unknown as Traduire;
-  const { images, manquantes, illisibles } = await imagesDesFigures(supabase, modele);
-  if (!options.projet && (manquantes || illisibles)) return { pdf: Buffer.alloc(0), manquantes, illisibles };
-  return { pdf: await rendreRapportPdf(modele, { ...options, images }, t), manquantes, illisibles };
+  const { images, ...defauts } = await imagesDesFigures(supabase, modele);
+  const enDefaut = defauts.indisponible || defauts.manquantes.length > 0 || defauts.illisibles.length > 0;
+  if (!options.projet && enDefaut) return { pdf: Buffer.alloc(0), ...defauts };
+  return { pdf: await rendreRapportPdf(modele, { ...options, images }, t), ...defauts };
 }
