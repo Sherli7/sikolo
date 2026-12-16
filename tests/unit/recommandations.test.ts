@@ -41,6 +41,16 @@ describe("classerRecommandations", () => {
     expect(classerRecommandations(liste).seul.map((x) => x.id)).toEqual(["plus-tot", "plus-tard", "a-meme-instant", "b-meme-instant"]);
   });
 
+  it("ex aequo dans la même milliseconde : départage à la microseconde, comme la base", () => {
+    const base = r("x", "fort", "faible", false, 1);
+    const liste = [
+      { ...base, id: "a-plus-tard", created_at: "2026-12-01T10:00:00.123456+00:00" },
+      { ...base, id: "b-plus-tot", created_at: "2026-12-01T10:00:00.123455+00:00" },
+      { ...base, id: "c-sans-micro", created_at: "2026-12-01T10:00:00.123+00:00" },
+    ];
+    expect(classerRecommandations(liste).seul.map((x) => x.id)).toEqual(["c-sans-micro", "b-plus-tot", "a-plus-tard"]);
+  });
+
   it("renvoie toujours les deux groupes, même vides, sans modifier la liste reçue", () => {
     expect(classerRecommandations([])).toEqual({ seul: [], direction: [] });
     const liste = [r("b", "faible", "fort", false, 2), r("a", "fort", "faible", false, 1)];

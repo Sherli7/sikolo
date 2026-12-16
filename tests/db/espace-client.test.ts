@@ -113,6 +113,20 @@ describe("espace client : lecture par fonctions dédiées", () => {
     expect((await c2.client.storage.from("rapports").createSignedUrl(vAutre.chemin, 60)).error).toBeNull();
   });
 
+  it("client_plan départage des recommandations au même instant par l'identifiant, comme l'équipe et le PDF", async () => {
+    const ids = (await sql(
+      `insert into public.recommandations (mission_id, intitule, effet_attendu, effort, created_at)
+       select $1, 'Ex aequo ' || g, 'fort', 'faible', '2026-12-01 10:00:00.123456+00' from generate_series(1, 4) g returning id`,
+      [mautre],
+    )).rows.map((r) => r.id as string);
+    try {
+      const plan = (await c2.client.rpc("client_plan", { p_mission: mautre })).data as Plan;
+      expect(plan.map((r) => r.id)).toEqual([...ids].sort());
+    } finally {
+      await sql("delete from public.recommandations where id = any($1::uuid[])", [ids]);
+    }
+  });
+
   it("mission close : actions_en_retard = 0 et en_retard faux partout", async () => {
     await sql("update public.missions set etat = 'terminee', cloturee_le = now() where id = $1", [mv]);
     try {

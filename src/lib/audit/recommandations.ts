@@ -21,14 +21,21 @@ type Classable = Pick<RecommandationListee, "id" | "effet_attendu" | "effort" | 
 const RANG_EFFET: Record<Intensite, number> = { fort: 0, moyen: 1, faible: 2 };
 const RANG_EFFORT: Record<Intensite, number> = { faible: 0, moyen: 1, fort: 2 };
 
+/** Microsecondes au-delà de la milliseconde (la base les garde, Date.parse les perd) : « .123456 » → 456. */
+const microsecondes = (instant: string) => Number((/\.(\d+)/.exec(instant)?.[1] ?? "").padEnd(6, "0").slice(3, 6));
+
 /**
  * Classement de la méthode : les actions que le service conduit seul passent avant celles qui demandent
  * une décision de la direction ; dans chaque groupe, l'effet le plus fort, puis l'effort le plus faible,
- * puis la plus ancienne (instants comparés, puis identifiant). Pas de classement manuel.
+ * puis la plus ancienne (instants comparés à la microseconde, puis identifiant, comme client_plan). Pas de classement manuel.
  */
 export function classerRecommandations<T extends Classable>(liste: T[]): { seul: T[]; direction: T[] } {
   const ordre = (x: T, y: T) =>
-    RANG_EFFET[x.effet_attendu] - RANG_EFFET[y.effet_attendu] || RANG_EFFORT[x.effort] - RANG_EFFORT[y.effort] || Date.parse(x.created_at) - Date.parse(y.created_at) || x.id.localeCompare(y.id);
+    RANG_EFFET[x.effet_attendu] - RANG_EFFET[y.effet_attendu] ||
+    RANG_EFFORT[x.effort] - RANG_EFFORT[y.effort] ||
+    Date.parse(x.created_at) - Date.parse(y.created_at) ||
+    microsecondes(x.created_at) - microsecondes(y.created_at) ||
+    (x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
   const triee = [...liste].sort(ordre);
   return { seul: triee.filter((r) => !r.depend_direction), direction: triee.filter((r) => r.depend_direction) };
 }
