@@ -1538,6 +1538,7 @@
         "port": "Seules les adresses web habituelles sont acceptées, sans numéro de port.",
         "identifiants": "L’adresse ne doit contenir ni identifiant ni mot de passe.",
         "adresse_invalide": "Cette adresse n’est pas valide.",
+        "introuvable": "L’adresse de ce site n’a pas pu être trouvée. Vérifiez-la, ou réessayez dans un instant.",
         "inaccessible": "Le site n’a pas pu être lu : il n’a pas répondu à temps ou refuse les visites automatiques. Vérifiez l’adresse, ou réessayez plus tard.",
         "pas_html": "Cette adresse ne mène pas à une page web.",
         "trop_essais": "Vous avez fait plusieurs analyses en peu de temps. Réessayez dans une heure.",

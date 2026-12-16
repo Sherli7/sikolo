@@ -13,7 +13,7 @@ export type ResultatDiagnostic =
   | { statut: "ok"; adresse: string; analyseLe: string; constats: Constat[]; projection: ElementCible[] }
   | {
       statut: "erreur";
-      message: "adresse_invalide" | "inaccessible" | "pas_html" | "trop_essais" | "serveur";
+      message: "adresse_invalide" | "introuvable" | "inaccessible" | "pas_html" | "trop_essais" | "serveur";
       champ?: "adresse";
       detail?: ErreurAdresse;
     };
@@ -53,6 +53,7 @@ async function analyser(saisie: string, dep: Dependances): Promise<ResultatDiagn
 
   const fin = Date.now() + BUDGET_TOTAL_MS;
   const accueil = await dep.lire(adresse.url, { delaiMs: DELAI_ACCUEIL_MS, tailleMax: TAILLE_MAX, hotesAutorises: dep.hotesAutorises });
+  if (!accueil.ok && accueil.raison === "dns") return { statut: "erreur", message: "introuvable" };
   if (!accueil.ok || accueil.statut >= 400) return { statut: "erreur", message: "inaccessible" };
   if (!/text\/html|application\/xhtml\+xml/i.test(accueil.typeContenu)) return { statut: "erreur", message: "pas_html" };
 
