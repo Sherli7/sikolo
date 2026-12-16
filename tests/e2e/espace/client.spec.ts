@@ -176,6 +176,14 @@ test("téléchargement signé au clic, institution affichée, plan vide et liens
   await page2.goto(adresse);
   await expect(page2.getByRole("heading", { level: 1, name: "Introuvable" })).toBeVisible();
 
+  // Un membre de l'équipe (consultant) n'obtient pas le fichier par cette adresse : il est renvoyé vers son espace.
+  const pageEquipe = await (await browser.newContext()).newPage();
+  await seConnecter(pageEquipe, a);
+  const parEquipe = await pageEquipe.request.get(adresse, { maxRedirects: 0 });
+  expect(parEquipe.status()).toBeGreaterThanOrEqual(300);
+  expect(parEquipe.status()).toBeLessThan(400);
+  expect(parEquipe.headers()["location"]).toMatch(/\/espace$/);
+
   // Retirée par l'équipe, la version n'est plus servie : retour sur la page de la mission, avec un message.
   await avecPostgresLocal((pg) => pg.query("delete from public.rapports_client where rapport_id = $1", [v1.id]));
   const apresRetrait = await page.request.get(adresse, { maxRedirects: 0 });
