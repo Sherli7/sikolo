@@ -21,7 +21,6 @@ Branche `phase-3-lot-3`, plan `docs/superpowers/plans/2026-12-14-phase-3-lot-3-p
 3. **Pas d'en-tête de ligne dans le tableau.** L'intitulé de l'action est une cellule ordinaire ; un lecteur d'écran n'annonce pas l'action en parcourant les colonnes Statut ou Gestes, et les boutons portent le même nom sur chaque ligne.
 4. **Test du déplacement d'une action.** Le refus vient des droits sur les colonnes ; la branche `champ_protege` du déclencheur n'est pas exercée par un test.
 
-## À valider par la commanditaire
+## Validé par la commanditaire
 
-- Les statuts « À faire », « En cours », « Faite », « Abandonnée » et la mention « En retard ».
-- Les aides des champs Responsable et Indicateur, et l'en-tête de colonne « Gestes ».
+Les statuts et la mention « En retard » sont validés le 15 décembre 2026 ; les aides des champs Responsable et Indicateur et l'en-tête « Gestes » le 16 décembre 2026.

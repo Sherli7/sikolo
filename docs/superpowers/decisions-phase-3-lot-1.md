@@ -34,7 +34,6 @@ Branche `phase-3-lot-1`, plan `docs/superpowers/plans/2026-12-14-phase-3-lot-1-o
 10. Les suggestions de support sont écrites en dur dans `src/lib/audit/constantes.ts`, plutôt que dans `messages/fr.json`.
 11. Le test e2e des paramètres est instable : il recharge la page avant la fin de l'enregistrement. Ce problème existait avant ce lot.
 
-## À valider par la commanditaire
+## Validé par la commanditaire
 
-- La grille de départ : 22 critères, voir `docs/textes-reformules.md`, section « Outil d'audit ».
-- Les libellés des natures et leur phrase d'aide.
+La grille de départ (22 critères) est validée le 15 décembre 2026 ; les libellés des natures et leur phrase d'aide le 16 décembre 2026.

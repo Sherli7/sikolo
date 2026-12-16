@@ -24,8 +24,6 @@ Branche `phase-4-lot-1`, plan `docs/superpowers/plans/2026-12-15-phase-4-lot-1-c
 3. **Requête forgée de changement de rôle d'un client** : le message affiché est la clé de traduction brute.
 4. **Fonctions `mission_ouverte` / `mission_fermee`** : un compte client qui connaît l'identifiant d'une mission peut savoir si elle existe et si elle est close. **À fermer au lot 2**, avec l'ouverture de l'espace client.
 
-## À valider par la commanditaire
+## Validé par la commanditaire
 
-- Libellés de l'invitation d'un client (rôle « Client », « Institution », « Comptes clients »).
-- Case « Visible par le client » et son aide.
-- Mise à disposition : « Mettre à disposition du client », « Disponible pour le client depuis le … », « Retirer de l’espace client », et l'avertissement de mission non visible.
+Les libellés de l'invitation d'un client, la case « Visible par le client » et les textes de mise à disposition sont validés le 15 décembre 2026.
