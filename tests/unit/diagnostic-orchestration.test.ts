@@ -62,6 +62,11 @@ describe("diagnostiquer", () => {
     expect(await diagnostiquer("exemple.cm", dep2)).toEqual({ statut: "erreur", message: "inaccessible" });
   });
 
+  it("une adresse que le DNS ne trouve pas est « introuvable », sans constat", async () => {
+    const { dep } = dependances({ ok: false, raison: "dns" });
+    expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "introuvable" });
+  });
+
   it("une adresse qui n'est pas une page web est signalée", async () => {
     const { dep } = dependances(page(200, "image/png"));
     expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "pas_html" });
