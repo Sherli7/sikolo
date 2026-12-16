@@ -1748,7 +1748,8 @@
       },
       "aucuneAction": "Aucune action prévue.",
       "enRetard": "En retard",
-      "suiviTermine": "Suivi terminé le {date}."
+      "suiviTermine": "Suivi terminé le {date}.",
+      "versionIndisponible": "Cette version n’est plus disponible. Les versions que vous pouvez télécharger sont listées ci-dessous."
     },
     "introuvableRetour": "Retour à vos missions"
   }

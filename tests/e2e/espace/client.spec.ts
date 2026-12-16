@@ -166,16 +166,23 @@ test("téléchargement signé au clic, institution affichée, plan vide et liens
   expect(reponse.status()).toBe(200);
   expect(reponse.headers()["content-type"]).toContain("application/pdf");
 
-  // Un autre client n'obtient pas le PDF.
+  // Un autre client n'obtient pas le PDF : il est renvoyé vers une page « Introuvable ».
   const autre = await creerMissionDeTest({ consultant: a.id });
   const c2 = await creerMembre({ role: "client", institution: autre.institution });
   const page2 = await (await browser.newContext()).newPage();
   await seConnecterClient(page2, c2);
   const refus = await page2.request.get(adresse, { maxRedirects: 0 });
-  expect(refus.status()).toBe(404);
+  expect(refus.status()).toBe(303);
+  await page2.goto(adresse);
+  await expect(page2.getByRole("heading", { level: 1, name: "Introuvable" })).toBeVisible();
 
-  // Retirée par l'équipe, la version n'est plus servie à la même adresse.
+  // Retirée par l'équipe, la version n'est plus servie : retour sur la page de la mission, avec un message.
   await avecPostgresLocal((pg) => pg.query("delete from public.rapports_client where rapport_id = $1", [v1.id]));
   const apresRetrait = await page.request.get(adresse, { maxRedirects: 0 });
-  expect(apresRetrait.status()).toBe(404);
+  expect(apresRetrait.status()).toBe(303);
+  expect(apresRetrait.headers()["content-type"] ?? "").not.toContain("application/pdf");
+  await page.goto(adresse);
+  await expect(page).toHaveURL(new RegExp(`/espace/client/missions/${mission}\\?version=indisponible$`));
+  await expect(page.getByRole("heading", { level: 1, name: "Audit du site public" })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "plus disponible" })).toHaveText("Cette version n’est plus disponible. Les versions que vous pouvez télécharger sont listées ci-dessous.");
 });
