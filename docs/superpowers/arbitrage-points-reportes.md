@@ -25,7 +25,7 @@ Règle suivie : tout ce qui touche un client ou l'accessibilité est corrigé ; 
 | Phase 3, lot 2 | Focus et annonce perdus quand une recommandation change de groupe | Annonce de page et focus sur la carte déplacée | 9629db4 |
 | Phase 3, lot 2 | Départage de deux recommandations ex aequo | Comparer les dates, puis l'identifiant | 9629db4 |
 | Phase 3, lot 2 | Erreur sur les observations cochées seulement dans le résumé | Erreur aussi à côté du groupe de cases | 9629db4 |
-| Phase 3, lots 3 et 4 | Refus `introuvable` affiché comme erreur générale | Message propre : « Cet élément a été supprimé entre-temps. Rechargez la page. » | lot 1 de la phase 5 (texte qui couvre aussi un élément hors périmètre, à valider) |
+| Phase 3, lots 3 et 4 | Refus `introuvable` affiché comme erreur générale | Message propre : « Cet élément a été supprimé entre-temps. Rechargez la page. » | lot 1 de la phase 5 (texte qui couvre aussi un élément hors périmètre, validé le 16 décembre 2026) |
 | Phase 3, lot 3 | Requête sans statut qui remet une action à « À faire » | Statut obligatoire en modification | 7134d93 |
 | Phase 3, lot 3 | Pas d'en-tête de ligne dans le tableau du plan d'action | Intitulé de l'action en en-tête de ligne, boutons nommés par l'action | 7134d93 |
 | Phase 3, lot 4 | Image corrompue : la génération échoue sur la page d'erreur générale | Message dans le formulaire de génération | 9f20e76 |

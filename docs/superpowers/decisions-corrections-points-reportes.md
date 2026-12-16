@@ -10,11 +10,10 @@ Lot exécuté le 15 décembre 2026 sur la branche `corrections-points-reportes`,
 - **Focus après suppression** : sur le titre de la section pour une observation, sur « Joindre » pour une capture, sur « Modifier » pour une recommandation déplacée, sur « Mettre à disposition » après un retrait.
 - **Plan d'action** : le bouton « Modifier » reprend la clé existante « Modifier l'action « … » ». « Supprimer » est aussi nommé par l'action.
 - **Rapport** : une capture manquante ou illisible n'empêche pas l'aperçu ; elle bloque la version finale avec un message. Les lignes longues du plan d'action se coupaient déjà correctement : test ajouté, PDF inchangé.
-- **Téléchargement client** : signé au clic, valable 60 secondes. Une version retirée ou d'une autre institution renvoie la page introuvable générale (statut 404) : une route ne peut pas afficher celle de l'espace.
+- **Téléchargement client** : signé au clic, valable 60 secondes. Une version retirée ramène le client sur la page de sa mission, qui le signale ; celle d'une autre institution mène à « Introuvable » (corrigé après relecture).
 - **Tests déjà verts** : le test de l'heure de Douala à 23 h 30 UTC et celui des lignes longues du PDF passaient avant toute modification. Ils sont gardés comme garde-fous.
 
 ## Ce qui reste
 
-- Les nouveaux textes sont « À valider » dans `docs/textes-reformules.md`.
-- Le texte du refus `introuvable` (phase 5) diffère de celui de l'arbitrage ; à trancher à la relecture.
+- Les nouveaux textes de `docs/textes-reformules.md` sont validés le 16 décembre 2026, y compris le texte du refus `introuvable` (phase 5), gardé tel quel.
 - Les 17 points acceptés et les 2 points de mise en ligne ne changent pas.
