@@ -73,17 +73,17 @@ export default async function RecommandationsMission({ params }: { params: Promi
       {!ouvert && <p className="mt-3 rounded-lg border-2 border-beige-fonce bg-white p-3 font-semibold">{t("audit.lectureSeule")}</p>}
       <ZoneAnnonce>
         {ouvert && (
-        <section aria-labelledby="nouvelle-recommandation" className="mt-6 rounded-lg border border-dashed border-border p-4">
-          <h2 id="nouvelle-recommandation" className="text-xl font-semibold">
-            {t("recommandations.nouvelle")}
-          </h2>
-          <AjoutRecommandation missionId={id} observations={observations} />
-        </section>
-      )}
-      <div className="mt-8 flex flex-col gap-10">
-        {groupe("seul", seul)}
-        {groupe("direction", direction)}
-      </div>
+          <section aria-labelledby="nouvelle-recommandation" className="mt-6 rounded-lg border border-dashed border-border p-4">
+            <h2 id="nouvelle-recommandation" className="text-xl font-semibold">
+              {t("recommandations.nouvelle")}
+            </h2>
+            <AjoutRecommandation missionId={id} observations={observations} />
+          </section>
+        )}
+        <div className="mt-8 flex flex-col gap-10">
+          {groupe("seul", seul)}
+          {groupe("direction", direction)}
+        </div>
       </ZoneAnnonce>
     </>
   );

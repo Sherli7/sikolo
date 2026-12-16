@@ -8,8 +8,7 @@ const Contexte = createContext<Annoncer>(() => {});
 
 /** Place le focus sur l'élément, en le rendant focalisable s'il ne l'est pas (titre de section, par exemple). */
 function focaliser(el: HTMLElement) {
-  if (!el.matches("a[href], button, input, select, textarea, [tabindex]"))
-    el.setAttribute("tabindex", "-1");
+  if (!el.matches("a[href], button, input, select, textarea, [tabindex]")) el.setAttribute("tabindex", "-1");
   el.focus();
 }
 
@@ -44,14 +43,7 @@ export function ZoneAnnonce({ children }: { children: React.ReactNode }) {
   return (
     <Contexte value={annoncer}>
       {children}
-      <p
-        role="status"
-        className={
-          texte
-            ? "fixed bottom-4 left-4 z-40 max-w-sm rounded-md border border-border bg-white px-4 py-3 text-sm shadow-md"
-            : "sr-only"
-        }
-      >
+      <p role="status" className={texte ? "fixed bottom-4 left-4 z-40 max-w-sm rounded-md border border-border bg-white px-4 py-3 text-sm shadow-md" : "sr-only"}>
         {texte}
       </p>
     </Contexte>
