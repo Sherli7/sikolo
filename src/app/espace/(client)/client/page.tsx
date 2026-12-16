@@ -7,13 +7,14 @@ import { clientServeur } from "@/lib/supabase/serveur";
 import { periode } from "./periode";
 
 export default async function PageAccueilClient() {
-  await exigerClient();
+  const client = await exigerClient();
   const t = await getTranslations({ locale: LOCALE, namespace: "client.accueil" });
   const etats = await getTranslations({ locale: LOCALE, namespace: "espace.etatsMission" });
   const missions = await lireMissions(await clientServeur());
   return (
     <>
       <h1 className="font-titre text-3xl font-semibold">{t("titre")}</h1>
+      <p className="mt-2 text-lg">{client.institution}</p>
       {missions.length === 0 ? (
         <p className="mt-6">{t("aucune")}</p>
       ) : (
@@ -31,7 +32,9 @@ export default async function PageAccueilClient() {
                     {dates && <span>, {dates.charAt(0).toLowerCase() + dates.slice(1)}</span>}
                   </p>
                   <ul className="mt-3 space-y-1">
-                    {m.plan_disponible ? (
+                    {m.plan_disponible && !m.actions_total ? (
+                      <li>{t("aucuneAction")}</li>
+                    ) : m.plan_disponible ? (
                       <li>
                         {t("avancement", { faites: m.actions_faites ?? 0, total: m.actions_total ?? 0 })}
                         {(m.actions_en_retard ?? 0) > 0 && <span className="font-semibold">, {t("enRetard", { nombre: m.actions_en_retard ?? 0 })}</span>}
@@ -43,7 +46,7 @@ export default async function PageAccueilClient() {
                   </ul>
                   <p className="mt-4">
                     <Link href={`/espace/client/missions/${m.id}`} className="font-semibold text-bleu-fonce underline">
-                      {t("voir")}
+                      {t.rich("voirNom", { titre: m.titre, cache: (texte) => <span className="sr-only">{texte}</span> })}
                     </Link>
                   </p>
                 </article>

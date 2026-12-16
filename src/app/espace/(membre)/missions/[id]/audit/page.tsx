@@ -9,6 +9,7 @@ import { estUuid } from "@/lib/espace/format";
 import { exigerMembre } from "@/lib/espace/session";
 import { clientServeur } from "@/lib/supabase/serveur";
 import type { CaptureAffichee } from "./captures";
+import { ZoneAnnonce } from "@/components/espace/annonce";
 import { CarteObservation } from "./carte-observation";
 import { AjoutObservation } from "./formulaire-observation";
 
@@ -120,7 +121,9 @@ export default async function AuditMission({ params }: { params: Promise<{ id: s
       <OngletsMission id={id} actif="audit" />
       <p className="mt-6">{t("audit.intro")}</p>
       {!ouvert && <p className="mt-3 rounded-lg border-2 border-beige-fonce bg-white p-3 font-semibold">{t("audit.lectureSeule")}</p>}
-      <div className="mt-8 flex flex-col gap-12">{NIVEAUX.map(blocNiveau)}</div>
+      <ZoneAnnonce>
+        <div className="mt-8 flex flex-col gap-12">{NIVEAUX.map(blocNiveau)}</div>
+      </ZoneAnnonce>
     </>
   );
 }

@@ -25,13 +25,38 @@ export function Retour({ etat, succes }: { etat: EtatAction; succes?: string }) 
 }
 
 /** Suppression en deux temps : le bouton demande, un second bouton confirme (ou on annule). */
-export function SuppressionConfirmee({ action, id, libelle, confirmer, avertissement }: { action: Action; id: string; libelle: string; confirmer: string; avertissement?: string }) {
+/**
+ * `apresSuppression` : appelé quand la suppression réussit, même si ce bouton a disparu de la page rafraîchie
+ * (pour annoncer le message et replacer le focus ailleurs).
+ */
+export function SuppressionConfirmee({
+  action,
+  id,
+  libelle,
+  confirmer,
+  avertissement,
+  apresSuppression,
+  nom,
+}: {
+  action: Action;
+  id: string;
+  libelle: string;
+  confirmer: string;
+  avertissement?: string;
+  apresSuppression?: (message: string | undefined) => void;
+  /** Nom accessible du bouton quand plusieurs boutons identiques se suivent (une ligne de tableau, par exemple). */
+  nom?: string;
+}) {
   const t = useTranslations("espace.audit");
   const [demandee, setDemandee] = useState(false);
-  const [etat, envoyer, enCours] = useActionState(action, ETAT_REPOS);
+  const [etat, envoyer, enCours] = useActionState<EtatAction, FormData>(async (precedent, donnees) => {
+    const resultat = await action(precedent, donnees);
+    if (resultat.statut === "succes") apresSuppression?.(resultat.message);
+    return resultat;
+  }, ETAT_REPOS);
   if (!demandee) {
     return (
-      <Button type="button" variant="outline" onClick={() => setDemandee(true)}>
+      <Button type="button" variant="outline" onClick={() => setDemandee(true)} aria-label={nom}>
         {libelle}
       </Button>
     );

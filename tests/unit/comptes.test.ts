@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { inviterMembre } from "@/lib/espace/comptes";
+import { echapperMotif, inviterMembre } from "@/lib/espace/comptes";
 
 type Simulation = {
   invitation?: { data: { user: { id: string } | null }; error: { code?: string; status?: number } | null };
@@ -20,7 +20,7 @@ function clientSimule(s: Simulation) {
   const select = vi.fn(() => ({ ilike, eq }));
   const from = vi.fn(() => ({ insert, select }));
   const admin = { auth: { admin: { inviteUserByEmail, deleteUser } }, from } as unknown as SupabaseClient;
-  return { admin, inviteUserByEmail, deleteUser, insert, from };
+  return { admin, inviteUserByEmail, deleteUser, insert, from, ilike };
 }
 
 const ENTREE = { nom: "Consultante Test", email: "c@exemple.org", role: "consultant" as const };
@@ -63,6 +63,13 @@ describe("inviterMembre", () => {
     const r = await inviterMembre({ nom: "Directrice X", email: "x@exemple.org", role: "client", institution_id: "6f1c2b9e-2a43-4c1e-9b7a-1f0d3e5a7c21" }, null, { admin: c.admin });
     expect(r).toEqual({ ok: false, erreur: "envoi" });
     expect(c.deleteUser).toHaveBeenCalledWith("u-1");
+  });
+
+  it("la recherche d'un profil existant traite % et _ comme des caractères ordinaires", async () => {
+    expect(echapperMotif("a_b%c\\d@x.org")).toBe("a\\_b\\%c\\\\d@x.org");
+    const c = clientSimule({});
+    await inviterMembre({ ...ENTREE, email: "prenom_nom@exemple.org" }, "admin-1", { admin: c.admin });
+    expect(c.ilike).toHaveBeenCalledWith("email", "prenom\\_nom@exemple.org");
   });
 
   it("refuse une adresse déjà présente", async () => {

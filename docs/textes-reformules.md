@@ -113,3 +113,8 @@ Les textes de `espace.audit.*` sont des **textes d'interface rédigés par nous 
 | `espace.rapport.ia.*` | Boutons « Proposer un premier jet de la synthèse / de la conclusion », encadré « Proposition à relire », avertissement, « Reprendre dans le champ », « Écarter », ajoutés en phase 5. À valider |
 | `espace.refus.ia_*`, `espace.refus.introuvable` | Messages d'erreur du premier jet (accord absent, rien à résumer, refus ou panne du service, service non configuré) et refus « introuvable », ajoutés en phase 5. À valider |
 | `espace.journal.actions.ia_autorisee_*`, `premier_jet`, `espace.journal.champsIa.*` | Lignes du journal : autorisation, retrait, « Premier jet demandé (synthèse) ». À valider |
+| `espace.refus.mission_close` | Refus sur une mission close, un seul texte pour tous les rôles : « Cette mission est close. Seule l'administration peut la rouvrir, depuis la fiche de la mission. » Lot de corrections du 15 décembre 2026. À valider |
+| `espace.audit.supports` | Les 11 suggestions de support d'une observation, sorties du code vers les traductions (textes inchangés). À valider |
+| `espace.planAction.supprimerNom` | Nom accessible du bouton de suppression d'une action : « Supprimer l'action « … » ». À valider |
+| `espace.refus.capture_manquante`, `espace.refus.image_illisible` | Refus de la version finale : « Une capture retenue pour le rapport est introuvable / ne peut pas être lue. Retirez-la du rapport ou déposez-la de nouveau. » À valider |
+| `client.accueil.aucuneAction`, `client.accueil.voirNom` | Accueil du client : « Aucune action prévue. » ; lien « Voir la mission », complété pour les lecteurs d'écran par le titre de la mission. À valider |

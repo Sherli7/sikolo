@@ -19,6 +19,8 @@ export const CODES_REFUS = [
   "rapport_fige",
   "deja_disponible",
   "ia_non_autorisee",
+  "capture_manquante",
+  "image_illisible",
   // En dernier : « observation_introuvable » doit être reconnu avant lui.
   "introuvable",
 ] as const;

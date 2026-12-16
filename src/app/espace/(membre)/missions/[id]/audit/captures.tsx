@@ -12,6 +12,7 @@ import { reduireImage } from "@/lib/audit/reduire-image";
 import { ETAT_REPOS } from "@/lib/espace/etat";
 import { formaterDate } from "@/lib/espace/format";
 import { Retour, SuppressionConfirmee } from "@/components/espace/audit-commun";
+import { useAnnonce } from "@/components/espace/annonce";
 
 export type CaptureAffichee = { id: string; url: string | null; legende: string; capture_le: string };
 
@@ -26,6 +27,11 @@ export function Captures({ observationId, observeLe, pieces, ouvert }: { observa
   const [etat, envoyer, enCours] = useActionState(ajouterCapture, ETAT_REPOS);
   const formulaire = useRef<HTMLFormElement>(null);
   const prefixe = `capture-${observationId}-`;
+  const annoncer = useAnnonce();
+  const joindre = useRef<HTMLButtonElement>(null);
+  const zone = useRef<HTMLDivElement>(null);
+  // Après un retrait : le bouton « Joindre », ou le titre des captures si le maximum était atteint.
+  const apresRetrait = () => annoncer(messages("capture_supprimee"), () => joindre.current ?? zone.current?.querySelector("h5") ?? null);
 
   useEffect(() => {
     if (etat.statut === "succes") formulaire.current?.reset();
@@ -51,7 +57,7 @@ export function Captures({ observationId, observeLe, pieces, ouvert }: { observa
   const erreurFichier = etat.erreurs?.fichier;
 
   return (
-    <div className="mt-4 border-t border-border pt-3">
+    <div ref={zone} className="mt-4 border-t border-border pt-3">
       <h5 className="font-medium">{t("titre")}</h5>
       {pieces.length > 0 && (
         <ul className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-3">
@@ -75,7 +81,7 @@ export function Captures({ observationId, observeLe, pieces, ouvert }: { observa
                     <span className="text-muted-foreground">{formaterDate(p.capture_le)}</span>
                   </figcaption>
                 </figure>
-                {ouvert && <SuppressionConfirmee action={supprimerCapture} id={p.id} libelle={t("retirer")} confirmer={t("confirmerRetrait")} />}
+                {ouvert && <SuppressionConfirmee action={supprimerCapture} id={p.id} libelle={t("retirer")} confirmer={t("confirmerRetrait")} apresSuppression={apresRetrait} />}
               </li>
             );
           })}
@@ -116,17 +122,27 @@ export function Captures({ observationId, observeLe, pieces, ouvert }: { observa
                 <Label htmlFor={`${prefixe}champ-legende`} className="text-base">
                   {t("legende")}
                 </Label>
-                <Input id={`${prefixe}champ-legende`} name="legende" maxLength={300} defaultValue={v.legende} aria-invalid={etat.erreurs?.legende ? true : undefined} className="mt-2 h-11 bg-white text-base md:text-base" />
+                <Input id={`${prefixe}champ-legende`} name="legende" maxLength={300} defaultValue={v.legende} aria-invalid={etat.erreurs?.legende ? true : undefined} aria-describedby={etat.erreurs?.legende ? `${prefixe}erreur-legende` : undefined} className="mt-2 h-11 bg-white text-base md:text-base" />
+                {etat.erreurs?.legende && (
+                  <p id={`${prefixe}erreur-legende`} className="mt-1 text-sm text-destructive">
+                    {erreurs("legende")}
+                  </p>
+                )}
               </div>
               <div>
                 <Label htmlFor={`${prefixe}champ-capture_le`} className="text-base">
                   {t("capture_le")}
                 </Label>
-                <Input id={`${prefixe}champ-capture_le`} name="capture_le" type="date" max={aujourdhuiADouala(new Date())} defaultValue={v.capture_le} aria-invalid={etat.erreurs?.capture_le ? true : undefined} className="mt-2 h-11 bg-white text-base md:text-base" />
+                <Input id={`${prefixe}champ-capture_le`} name="capture_le" type="date" max={aujourdhuiADouala(new Date())} defaultValue={v.capture_le} aria-invalid={etat.erreurs?.capture_le ? true : undefined} aria-describedby={etat.erreurs?.capture_le ? `${prefixe}erreur-capture_le` : undefined} className="mt-2 h-11 bg-white text-base md:text-base" />
+                {etat.erreurs?.capture_le && (
+                  <p id={`${prefixe}erreur-capture_le`} className="mt-1 text-sm text-destructive">
+                    {erreurs("capture_le")}
+                  </p>
+                )}
               </div>
             </div>
             <div>
-              <Button type="submit" variant="outline" disabled={enCours}>
+              <Button ref={joindre} type="submit" variant="outline" disabled={enCours}>
                 {enCours ? t("envoi") : t("joindre")}
               </Button>
             </div>

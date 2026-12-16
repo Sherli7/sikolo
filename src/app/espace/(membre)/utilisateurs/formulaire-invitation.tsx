@@ -7,9 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { ETAT_REPOS, type EtatAction } from "@/lib/espace/etat";
 import { inviter } from "./actions";
+import { useMessageCompte } from "./message-compte";
 
 export function FormulaireInvitation({ institutions }: { institutions: { id: string; nom: string }[] }) {
   const t = useTranslations("espace.utilisateurs");
+  const messageCompte = useMessageCompte();
   const roles = useTranslations("espace.roles");
   const erreurs = useTranslations("espace.erreurs.invitation");
   const [etat, envoyer, enCours] = useActionState<EtatAction, FormData>(inviter, ETAT_REPOS);
@@ -33,7 +35,7 @@ export function FormulaireInvitation({ institutions }: { institutions: { id: str
         etat={etat}
         formulaire="invitation"
         ordre={["nom", "email", "role", "institution_id"]}
-        messageGlobal={etat.message ? t(`messages.${etat.message}`) : undefined}
+        messageGlobal={etat.message ? messageCompte(etat.message) : undefined}
       />
       <div className="grid gap-5 md:grid-cols-3">
         <ChampTexte nom="nom" libelle={t("nom")} autoComplete="off" required etat={etat} formulaire="invitation" defaultValue={v.nom ?? ""} />

@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useEffect, useEffectEvent, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useAnnonce } from "@/components/espace/annonce";
 import { Retour } from "@/components/espace/audit-commun";
 import { ChampTexte, ResumeErreurs } from "@/components/espace/formulaire";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { enregistrerRecommandation } from "@/lib/audit/actions-recommandations";
 import { NIVEAUX, type Nature, type Niveau } from "@/lib/audit/constantes";
 import { extrait, NIVEAUX_EFFET, type RecommandationListee } from "@/lib/audit/recommandations";
-import { ETAT_REPOS } from "@/lib/espace/etat";
+import { ETAT_REPOS, type EtatAction } from "@/lib/espace/etat";
 import { formaterDate } from "@/lib/espace/format";
 
 export type ObservationACocher = { id: string; niveau: Niveau; observe_le: string; nature: Nature; constat: string };
@@ -31,13 +32,14 @@ export function FormulaireRecommandation({ missionId, recommandation, observatio
   const t = useTranslations("espace.recommandations");
   const tAudit = useTranslations("espace.audit");
   const erreurs = useTranslations("espace.erreurs.recommandation");
-  const [etat, envoyer, enCours] = useActionState(enregistrerRecommandation, ETAT_REPOS);
+  // Rappel appelé dès la réponse : si la recommandation change de groupe, ce formulaire disparaît avec sa carte
+  // avant qu'un effet ait pu le faire.
+  const [etat, envoyer, enCours] = useActionState<EtatAction, FormData>(async (precedent, donnees) => {
+    const resultat = await enregistrerRecommandation(precedent, donnees);
+    if (resultat.statut === "succes") onFini(resultat.message ?? "enregistree");
+    return resultat;
+  }, ETAT_REPOS);
   const formulaire = useRef<HTMLFormElement>(null);
-
-  const termine = useEffectEvent((message: string) => onFini(message));
-  useEffect(() => {
-    if (etat.statut === "succes") termine(etat.message ?? "enregistree");
-  }, [etat]);
   useEffect(() => {
     formulaire.current?.querySelector<HTMLInputElement>(`#${CSS.escape(`${prefixe}champ-intitule`)}`)?.focus();
   }, [prefixe]);
@@ -118,7 +120,7 @@ export function FormulaireRecommandation({ missionId, recommandation, observatio
           {t("champs.dependAide")}
         </p>
       </div>
-      <fieldset id={`${prefixe}champ-observations`}>
+      <fieldset id={`${prefixe}champ-observations`} aria-describedby={etat.erreurs?.observations ? `${prefixe}erreur-observations` : undefined}>
         <legend className="font-medium">{t("champs.observations")}</legend>
         <p className="mt-1 text-sm text-muted-foreground">{t("champs.observationsAide")}</p>
         {observations.length === 0 ? (
@@ -142,6 +144,11 @@ export function FormulaireRecommandation({ missionId, recommandation, observatio
             </fieldset>
           ))
         )}
+        {etat.erreurs?.observations && (
+          <p id={`${prefixe}erreur-observations`} className="mt-2 text-sm text-destructive">
+            {erreurs("observations")}
+          </p>
+        )}
       </fieldset>
       <div className="flex flex-wrap gap-2">
         <Button type="submit" disabled={enCours}>
@@ -160,12 +167,12 @@ export function FormulaireRecommandation({ missionId, recommandation, observatio
 export function AjoutRecommandation({ missionId, observations }: { missionId: string; observations: ObservationACocher[] }) {
   const t = useTranslations("espace.recommandations");
   const [ouvert, setOuvert] = useState(false);
-  const [annonce, setAnnonce] = useState("");
+  const annoncer = useAnnonce();
   const bouton = useRef<HTMLButtonElement>(null);
+  // Le bouton n'est réaffiché qu'au rendu suivant : la zone d'annonce le cherche jusqu'à ce qu'il apparaisse.
   const fermer = (message?: string) => {
     setOuvert(false);
-    setAnnonce(message ? t(`messages.${message}`) : "");
-    requestAnimationFrame(() => bouton.current?.focus());
+    annoncer(message ? t(`messages.${message}`) : "", () => bouton.current);
   };
   return (
     <div className="mt-3">
@@ -176,9 +183,6 @@ export function AjoutRecommandation({ missionId, observations }: { missionId: st
           {t("ajouter")}
         </Button>
       )}
-      <p role="status" className="mt-2 text-sm">
-        {annonce}
-      </p>
     </div>
   );
 }

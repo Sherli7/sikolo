@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useEffectEvent, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useAnnonce } from "@/components/espace/annonce";
 import { Retour, SuppressionConfirmee } from "@/components/espace/audit-commun";
 import { ChampTexte, ResumeErreurs } from "@/components/espace/formulaire";
 import { Button } from "@/components/ui/button";
@@ -59,6 +60,8 @@ function FormulaireEnvoi({ rapportId, onFini }: { rapportId: string; onFini: (no
 function MiseADisposition({ version: v, peutPublier }: { version: VersionListee; peutPublier: boolean }) {
   const t = useTranslations("espace.rapport.versions");
   const [etat, envoyer, enCours] = useActionState(mettreADisposition, ETAT_REPOS);
+  const annoncer = useAnnonce();
+  const idBouton = `disposer-${v.id}`;
   return (
     <div className="mt-3 flex flex-col gap-2 border-t border-border pt-3">
       <p className="font-medium">{v.disponibleDepuis ? t("disponibleDepuis", { date: formaterDateHeure(v.disponibleDepuis) }) : t("pasDisponible")}</p>
@@ -70,11 +73,12 @@ function MiseADisposition({ version: v, peutPublier }: { version: VersionListee;
             libelle={t("retirerClient")}
             confirmer={t("confirmerRetraitClient")}
             avertissement={t("avertissementRetraitClient")}
+            apresSuppression={() => annoncer(t("retiree"), () => document.getElementById(idBouton))}
           />
         ) : (
           <form action={envoyer}>
             <input type="hidden" name="rapport_id" value={v.id} />
-            <Button type="submit" variant="outline" disabled={enCours}>
+            <Button id={idBouton} type="submit" variant="outline" disabled={enCours}>
               {t("mettreADisposition")}
             </Button>
           </form>

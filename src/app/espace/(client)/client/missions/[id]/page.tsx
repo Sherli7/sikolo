@@ -51,13 +51,9 @@ export default async function PageMissionClient({ params }: { params: Promise<{ 
           <ul className="mt-3 space-y-3">
             {rapports.map((r) => (
               <li key={r.id} className="rounded-lg border border-border bg-white p-4">
-                {r.url ? (
-                  <a href={r.url} className="font-semibold text-bleu-fonce underline">
-                    {t("telecharger", { version: r.version })}
-                  </a>
-                ) : (
-                  <p>{t("lienIndisponible")}</p>
-                )}
+                <a href={`/espace/client/missions/${id}/rapports/${r.id}`} className="font-semibold text-bleu-fonce underline">
+                  {t("telecharger", { version: r.version })}
+                </a>
                 <p className="mt-1 text-sm">{t("versionMeta", { date: formaterDate(r.disponible_le), taille: Math.max(1, Math.round(r.taille / 1024)) })}</p>
               </li>
             ))}

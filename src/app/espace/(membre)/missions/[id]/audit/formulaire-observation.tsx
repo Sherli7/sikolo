@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { creerObservation, modifierObservation } from "@/lib/audit/actions";
-import { aujourdhuiADouala, NATURES, SUPPORTS_SUGGERES, type Niveau } from "@/lib/audit/constantes";
+import { aujourdhuiADouala, NATURES, type Niveau } from "@/lib/audit/constantes";
 import type { ObservationListee } from "@/lib/audit/grille";
 import { ETAT_REPOS } from "@/lib/espace/etat";
 import { Retour } from "@/components/espace/audit-commun";
@@ -100,7 +100,7 @@ export function FormulaireObservation({ missionId, niveau, critereId, observatio
 
       <ChampTexte nom="support" libelle={t("champs.support")} aide={t("champs.supportAide")} etat={etat} formulaire="observation" prefixe={prefixe} defaultValue={v.support} list={`${prefixe}supports`} maxLength={100} autoComplete="off" />
       <datalist id={`${prefixe}supports`}>
-        {SUPPORTS_SUGGERES.map((s) => (
+        {(t.raw("supports") as string[]).map((s) => (
           <option key={s} value={s} />
         ))}
       </datalist>

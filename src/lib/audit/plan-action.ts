@@ -24,6 +24,9 @@ export const schemaAction = z.object({
   statut: z.enum(STATUTS_ACTION).default("a_faire"),
 });
 
+/** En modification, le statut est exigé : une requête sans statut ne remet pas l'action « À faire ». */
+export const schemaModificationAction = schemaAction.extend({ statut: z.enum(STATUTS_ACTION) });
+
 /** Échéance passée (avant le jour donné, au format AAAA-MM-JJ) sur une action ni faite ni abandonnée. */
 export function estEnRetard(action: Pick<ActionListee, "echeance" | "statut">, aujourdhui: string): boolean {
   return action.statut !== "faite" && action.statut !== "abandonnee" && action.echeance < aujourdhui;

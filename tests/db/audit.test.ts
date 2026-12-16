@@ -117,6 +117,25 @@ describe("audit : grille et observations", () => {
     expect((await b.client.from("pieces_jointes").insert({ ...piece(12), observation_id: id })).error).not.toBeNull();
   });
 
+  it("journal : une capture retirée seule est notée avec son niveau ; emportée avec son observation, elle ne l'est pas", async () => {
+    const piece = (obs: string) => ({ observation_id: obs, chemin_stockage: `missions/${mission}/observations/${obs}/${crypto.randomUUID()}.png`, type_mime: "image/png", taille: 100 });
+    const journal = async (capture: string) =>
+      (await a.client.from("journal_activite").select("action, details").eq("entite", "capture").eq("entite_id", capture).order("id")).data ?? [];
+
+    const obs1 = (await observer(a, { niveau: 1 })).data!.id;
+    const seule = (await a.client.from("pieces_jointes").insert(piece(obs1)).select("id").single()).data!.id;
+    await a.client.from("pieces_jointes").delete().eq("id", seule);
+    expect(await journal(seule)).toEqual([
+      { action: "ajout_capture", details: { niveau: 1 } },
+      { action: "suppression_capture", details: { niveau: 1 } },
+    ]);
+
+    const obs2 = (await observer(a, { niveau: 2 })).data!.id;
+    const emportee = (await a.client.from("pieces_jointes").insert(piece(obs2)).select("id").single()).data!.id;
+    await a.client.from("observations").delete().eq("id", obs2);
+    expect((await journal(emportee)).map((l) => l.action)).toEqual(["ajout_capture"]);
+  });
+
   it("journal : création, modification et suppression d'observation inscrites en portée mission, sans le constat", async () => {
     const id = (await observer(a, { niveau: 3, constat: "Constat secret du journal." })).data!.id;
     await a.client.from("observations").update({ constat: "Autre constat secret." }).eq("id", id);

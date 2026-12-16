@@ -17,7 +17,9 @@ export function LigneAction({ action: a, recommandation, enRetard, ouvert, enEdi
   return (
     <tr>
       <td className={CELLULE}>{recommandation}</td>
-      <td className={`${CELLULE} font-medium`}>{a.intitule}</td>
+      <th scope="row" className={`${CELLULE} text-left font-medium`}>
+        {a.intitule}
+      </th>
       <td className={CELLULE}>{a.responsable}</td>
       <td className={`${CELLULE} whitespace-nowrap`}>
         {formaterDate(a.echeance)}
@@ -28,10 +30,10 @@ export function LigneAction({ action: a, recommandation, enRetard, ouvert, enEdi
       {ouvert && (
         <td className={CELLULE}>
           <div className="flex flex-col items-start gap-2">
-            <Button id={`modifier-${a.id}`} type="button" variant="outline" size="sm" onClick={onModifier} aria-expanded={enEdition} aria-controls="edition-action">
+            <Button id={`modifier-${a.id}`} type="button" variant="outline" size="sm" onClick={onModifier} aria-expanded={enEdition} aria-controls="edition-action" aria-label={t("edition", { intitule: a.intitule })}>
               {t("modifier")}
             </Button>
-            <SuppressionConfirmee action={supprimerAction} id={a.id} libelle={t("supprimer")} confirmer={t("confirmer")} avertissement={t("avertissement")} />
+            <SuppressionConfirmee action={supprimerAction} id={a.id} libelle={t("supprimer")} confirmer={t("confirmer")} avertissement={t("avertissement")} nom={t("supprimerNom", { intitule: a.intitule })} />
             <p role="status" className="text-sm">
               {annonce}
             </p>

@@ -632,7 +632,7 @@
       "champ_protege": "Ce champ ne peut pas être modifié ici.",
       "transition_interdite": "Ce changement de statut n’est pas permis.",
       "deja_convertie": "Cette demande a déjà été convertie en mission.",
-      "mission_close": "Cette mission est close : rouvrez-la d’abord.",
+      "mission_close": "Cette mission est close. Seule l’administration peut la rouvrir, depuis la fiche de la mission.",
       "motif_obligatoire": "Indiquez le motif.",
       "formule_protegee": "Cette formule ne peut pas être supprimée.",
       "serveur": "L’opération n’a pas abouti. Réessayez dans un instant.",
@@ -652,7 +652,9 @@
       "ia_vide": "Ajoutez d’abord des constats ou des recommandations.",
       "ia_refus": "Le service d’IA n’a pas voulu rédiger ce texte. Écrivez-le vous-même.",
       "ia_indisponible": "Le service d’IA ne répond pas. Réessayez dans un instant.",
-      "ia_cle_absente": "Le service d’IA n’est pas configuré."
+      "ia_cle_absente": "Le service d’IA n’est pas configuré.",
+      "capture_manquante": "Une capture retenue pour le rapport est introuvable. Retirez-la du rapport ou déposez-la de nouveau.",
+      "image_illisible": "Une capture retenue pour le rapport ne peut pas être lue. Retirez-la du rapport ou déposez-la de nouveau."
     },
     "introuvable": {
       "titre": "Introuvable",
@@ -1186,7 +1188,20 @@
         "retirer": "Retirer la capture",
         "confirmerRetrait": "Confirmer le retrait",
         "maximum": "Dix captures au plus par observation : retirez-en une pour en joindre une autre."
-      }
+      },
+      "supports": [
+        "Site web",
+        "Facebook",
+        "WhatsApp",
+        "LinkedIn",
+        "YouTube",
+        "X",
+        "Instagram",
+        "TikTok",
+        "Document",
+        "Entretien",
+        "Questionnaire"
+      ]
     },
     "recommandations": {
       "intro": "Les recommandations sont classées automatiquement : d’abord ce que le service peut conduire seul, puis ce qui demande une décision de la direction. Dans chaque groupe, l’effet le plus fort passe en premier, puis l’effort le plus faible.",
@@ -1277,6 +1292,7 @@
       "edition": "Modifier l’action « {intitule} »",
       "annuler": "Annuler",
       "supprimer": "Supprimer l’action",
+      "supprimerNom": "Supprimer l’action « {intitule} »",
       "confirmer": "Confirmer la suppression",
       "avertissement": "L’action sera supprimée définitivement.",
       "messages": {
@@ -1694,13 +1710,14 @@
     "accueil": {
       "titre": "Vos missions",
       "aucune": "Aucune mission n’est encore ouverte à votre institution.",
-      "voir": "Voir la mission",
+      "voirNom": "Voir la mission<cache> « {titre} »</cache>",
       "periode": "Du {debut} au {fin}",
       "depuis": "Depuis le {debut}",
       "avancement": "{faites, plural, one {# action faite} other {# actions faites}} sur {total}",
       "enRetard": "{nombre} en retard",
       "rapports": "{nombre, plural, =0 {Aucun rapport disponible} one {# rapport disponible} other {# rapports disponibles}}",
-      "planAvecRapport": "Plan d’action disponible avec le rapport."
+      "planAvecRapport": "Plan d’action disponible avec le rapport.",
+      "aucuneAction": "Aucune action prévue."
     },
     "monCompte": {
       "titre": "Mon compte",
@@ -1712,7 +1729,6 @@
       "aucunRapport": "Aucun rapport n’est encore disponible.",
       "telecharger": "Télécharger la version {version} (PDF)",
       "versionMeta": "Mise à disposition le {date}, {taille} Ko.",
-      "lienIndisponible": "Le téléchargement n’est pas disponible pour l’instant. Rechargez la page.",
       "plan": "Plan d’action",
       "planPlusTard": "Le plan d’action sera disponible avec le rapport.",
       "groupes": {

@@ -12,6 +12,10 @@ function toutesLesValeurs(objet: unknown): string[] {
 }
 
 describe("messages/fr.json", () => {
+  it("le refus mission_close ne demande pas de rouvrir une mission que seul l'administration peut rouvrir", () => {
+    expect(fr.espace.refus.mission_close).toBe("Cette mission est close. Seule l’administration peut la rouvrir, depuis la fiche de la mission.");
+  });
+
   it("reprend le slogan du mémoire mot pour mot", () => {
     expect(fr.marque.slogan).toBe("Le savoir au service de la transformation");
   });

@@ -114,6 +114,55 @@ test("rapport : vérification, rédaction, annexes, aperçu, version finale, env
   await v1close.getByRole("button", { name: "Retirer de l’espace client" }).click();
   await v1close.getByRole("button", { name: "Confirmer le retrait" }).click();
   await expect(v1close).toContainText("Pas encore disponible pour le client.");
+  // Retrait annoncé et focus porté sur le bouton qui permet de remettre la version à disposition.
+  await expect(page.getByRole("status").filter({ hasText: "Version retirée de l’espace client." })).toBeVisible();
+  await expect(v1close.getByRole("button", { name: "Mettre à disposition du client" })).toBeFocused();
   await page.getByRole("navigation", { name: "Sections de la mission" }).getByRole("link", { name: "Suivi" }).click();
   await expect(page.getByRole("list", { name: "Journal" })).toContainText("Rapport : version 1 retirée de l’espace client");
+});
+
+test("version finale refusée avec un message clair si une capture retenue est introuvable ou illisible", async ({ browser }) => {
+  test.setTimeout(240_000);
+  const a = await creerMembre({ role: "consultant", nom: "Consultante Figures" });
+  const { mission } = await creerMissionDeTest({ consultant: a.id });
+  const jour = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Douala" }).format(new Date());
+  const obs = (await a.client.from("observations").insert({ mission_id: mission, niveau: 2, observe_le: jour, nature: "fait_observe", support: "Site web", constat: "Dernière actualité le 10 août." }).select("id").single()).data!;
+  const capture = async (octets: Buffer, legende: string) => {
+    const chemin = `missions/${mission}/observations/${obs.id}/${randomUUID()}.png`;
+    expect((await a.client.storage.from("audit").upload(chemin, octets, { contentType: "image/png" })).error).toBeNull();
+    const id = (await a.client.from("pieces_jointes").insert({ observation_id: obs.id, chemin_stockage: chemin, legende, capture_le: jour, type_mime: "image/png", taille: octets.length }).select("id").single()).data!.id as string;
+    expect((await a.client.from("pieces_jointes").update({ dans_rapport: true }).eq("id", id)).error).toBeNull();
+    return { id, chemin };
+  };
+  const manquante = await capture(PNG, "Capture effacée");
+  expect((await a.client.storage.from("audit").remove([manquante.chemin])).error).toBeNull();
+  const illisible = await capture(Buffer.from("ceci n'est pas une image"), "Capture abîmée");
+  const reco = await a.client.rpc("enregistrer_recommandation", { p_id: null, p_mission: mission, p_intitule: "Publier un calendrier", p_description: "", p_effet: "fort", p_effort: "faible", p_depend: false, p_observations: [obs.id] });
+  expect((await a.client.from("actions").insert({ recommandation_id: reco.data, intitule: "Rédiger le calendrier", responsable: "Chargée de communication", echeance: "2027-01-15", indicateur: "Une publication par semaine" })).error).toBeNull();
+
+  const page = await (await browser.newContext()).newPage();
+  await seConnecter(page, a);
+  await page.goto(`/espace/missions/${mission}/rapport`);
+  await page.getByLabel("Synthèse").fill("La communication est irrégulière.");
+  await page.getByRole("button", { name: "Enregistrer les textes" }).click();
+  await expect(page.getByText("Textes enregistrés.")).toBeVisible();
+
+  const generer = async () => {
+    await page.getByRole("button", { name: "Générer la version finale" }).click();
+    await page.getByRole("button", { name: "Confirmer la génération" }).click();
+  };
+  await generer();
+  await expect(page.getByRole("alert").filter({ hasText: "Une capture" })).toHaveText("Une capture retenue pour le rapport est introuvable. Retirez-la du rapport ou déposez-la de nouveau.", { timeout: 60_000 });
+
+  // Retirée du rapport, la capture manquante ne bloque plus ; reste l'image illisible.
+  expect((await a.client.from("pieces_jointes").update({ dans_rapport: false }).eq("id", manquante.id)).error).toBeNull();
+  await page.reload();
+  await generer();
+  await expect(page.getByRole("alert").filter({ hasText: "Une capture" })).toHaveText("Une capture retenue pour le rapport ne peut pas être lue. Retirez-la du rapport ou déposez-la de nouveau.", { timeout: 60_000 });
+  expect((await a.client.from("rapports").select("id").eq("mission_id", mission)).data).toHaveLength(0);
+
+  expect((await a.client.from("pieces_jointes").update({ dans_rapport: false }).eq("id", illisible.id)).error).toBeNull();
+  await page.reload();
+  await generer();
+  await expect(page.getByRole("heading", { name: "Version 1" })).toBeVisible({ timeout: 60_000 });
 });

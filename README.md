@@ -52,6 +52,8 @@ Les paramètres (coordonnées, réseaux, tarifs, affichage des tarifs) s'appliqu
 
 En ligne, avant d'inviter de vraies personnes : brancher un service d'envoi d'e-mails (SMTP, par exemple Resend) et un domaine vérifié dans les réglages Auth du projet Supabase, désactiver les inscriptions libres, reprendre les modèles d'e-mails de `supabase/templates/` et autoriser l'adresse `https://<domaine>/espace/auth/confirmer` dans les URL de redirection.
 
+Les limites d'authentification de `supabase/config.jsonc` (`auth.rate_limit` : 1 000 connexions et 1 000 vérifications par 5 minutes, 200 e-mails par heure) sont relevées pour les tests locaux. Ne les recopiez pas en ligne : gardez les valeurs par défaut de Supabase (Authentication → Rate Limits), et ne relevez que le nombre d'e-mails par heure, selon le service d'envoi.
+
 ## Textes
 
 Tous les textes du site sont dans `messages/fr.json`. Ceux qui ne sont pas repris mot pour mot du mémoire sont listés dans [`docs/textes-reformules.md`](docs/textes-reformules.md).

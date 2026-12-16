@@ -117,3 +117,22 @@ test("invitation d'un compte client rattaché à une institution", async ({ page
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
 });
+
+test("une requête forgée de changement de rôle d'un client affiche un message lisible", async ({ page }) => {
+  const admin = await creerMembre({ role: "admin", nom: "Admin Vigilante" });
+  const consultant = await creerMembre({ role: "consultant", nom: "Consultant Cible" });
+  const { institution } = await creerMissionDeTest({ consultant: consultant.id });
+  const client = await creerMembre({ role: "client", nom: "Client Forgé", institution });
+  await seConnecter(page, admin);
+  await page.goto("/espace/utilisateurs");
+  const ligne = page.getByRole("region", { name: "Équipe" }).getByRole("row").filter({ hasText: consultant.email });
+  // Page hydratée d'abord : sinon le clic soumet le formulaire sans JavaScript, ou React remet l'identifiant d'origine.
+  await page.waitForLoadState("networkidle");
+  // Le formulaire de la ligne est rejoué sur le compte client.
+  await ligne.locator('input[name="id"]').evaluate((e, id) => ((e as HTMLInputElement).value = id), client.id);
+  await ligne.getByRole("button", { name: "Passer administrateur" }).click();
+  const alerte = ligne.getByRole("alert");
+  await expect(alerte).toBeVisible();
+  await expect(alerte).not.toContainText("messages.");
+  await expect(alerte).not.toContainText("_");
+});
