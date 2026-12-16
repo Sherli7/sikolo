@@ -95,7 +95,7 @@ describe("diagnostiquer", () => {
     const r = await diagnostiquer("exemple.cm", { ...dep, lire: async (url: URL, options: OptionsLecture) => (appels.lectures.push(`${options.methode ?? "GET"} ${url.href}`), lire(url, options)) });
     expect(appels.lectures).toEqual(expect.arrayContaining(["GET https://exemple.cm/feed/", "GET https://exemple.cm/sitemap.xml"]));
     if (r.statut !== "ok") throw new Error(r.statut);
-    expect(r.constats.find((c) => c.aspect === "actualisation")).toMatchObject({ cle: "actualisation.publications_recentes", valeurs: { date: "30/11/2026", n: 1 } });
+    expect(r.constats.find((c) => c.aspect === "actualisation")).toMatchObject({ cle: "actualisation.publications_rares", appreciation: "a_noter", valeurs: { date: "30/11/2026", n: 1 } });
   });
 
   it("un flux en erreur 404 n'est pas lu comme un flux", async () => {

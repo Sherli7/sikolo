@@ -29,8 +29,9 @@ export function Resultat({ resultat, refTitre }: Props) {
 
   const texte = (c: Constat) => {
     const valeurs: Record<string, string | number> = { ...c.valeurs };
-    if (typeof valeurs.plateformes === "string") {
-      valeurs.plateformes = liste.format(valeurs.plateformes.split(",").map((code) => t(`plateformes.${code}`)));
+    for (const cle of ["plateformes", "doublons"]) {
+      const v = valeurs[cle];
+      if (typeof v === "string") valeurs[cle] = liste.format(v.split(",").map((code) => t(`plateformes.${code}`)));
     }
     if (typeof valeurs.moyens === "string") valeurs.moyens = liste.format(valeurs.moyens.split(",").map((code) => t(`moyens.${code}`)));
     if (typeof valeurs.sources === "string") valeurs.sources = liste.format(valeurs.sources.split(",").map((code) => t(`sources.${code}`)));

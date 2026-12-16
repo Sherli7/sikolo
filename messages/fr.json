@@ -1472,7 +1472,8 @@
       "images": {
         "decrites": "{total, plural, one {La seule image a} other {Les # images ont}} un texte alternatif.",
         "sans_texte": "{sansTexte, plural, one {# image} other {# images}} sur {total} sans texte alternatif : leur contenu échappe aux lecteurs d’écran et aux moteurs de recherche.",
-        "aucune": "La page d’accueil ne contient pas d’image."
+        "aucune": "La page d’accueil ne contient pas d’image.",
+        "alt_vide": "{decrites, plural, =0 {Aucune image n’est décrite} one {# image sur {total} est décrite} other {# images sur {total} sont décrites}} ; {vides, plural, one {# a un texte alternatif vide} other {# ont un texte alternatif vide}}. Un texte vide ne convient qu’aux images décoratives : à vérifier une par une (affiches, photos de personnes)."
       },
       "coordonnees": {
         "trouvees": "Depuis la page d’accueil, on trouve {moyens}.",
@@ -1481,6 +1482,7 @@
       "reseaux": {
         "valides": "Les liens vers {plateformes} répondent.",
         "vides": "Des icônes de réseaux ne mènent nulle part : {plateformes}.",
+        "vides_en_double": "Des icônes de réseaux ne mènent nulle part : {plateformes}. Pour {doublons}, un autre lien de la page, lui, mène bien à la page du réseau.",
         "casses": "Des liens de réseaux mènent à une page introuvable : {plateformes}.",
         "refuses": "Les liens vers {plateformes} n’ont pas pu être vérifiés : ces plateformes bloquent souvent les robots. À contrôler à la main.",
         "aucun": "La page d’accueil ne renvoie vers aucun réseau social."
@@ -1501,6 +1503,7 @@
       "contenu_javascript": "La page affiche son contenu par JavaScript : nous n’avons pas pu le lire. Ce point se vérifie à la main.",
       "actualisation": {
         "publications_recentes": "Dernière publication du flux d’actualités le {date} ; {n, plural, one {# publication} other {# publications}} dans le flux ces trois derniers mois.",
+        "publications_rares": "Dernière publication du flux d’actualités le {date}, mais {n, plural, one {une seule publication} other {seulement # publications}} ces trois derniers mois : le rythme reste faible.",
         "publications_anciennes": "Dernière publication du flux d’actualités le {date}, il y a plus de trois mois : le site paraît peu renouvelé.",
         "modification_recente": "Dernière modification déclarée par le plan du site le {date}, il y a moins de trois mois.",
         "modification_ancienne": "Dernière modification déclarée par le plan du site le {date}, il y a plus de trois mois : le site paraît peu renouvelé.",
@@ -1595,7 +1598,7 @@
         "logo": "Logo ou emblème",
         "langues": "Langue déclarée et version anglaise",
         "presentation": "Présentation de l’institution",
-        "composantes": "Composantes : facultés, écoles, instituts",
+        "composantes": "Composantes ou départements : facultés, écoles, pôles",
         "formations": "Formations",
         "actualites": "Actualités",
         "date_recente": "Actualité de moins de trois mois",
@@ -1603,9 +1606,9 @@
         "recherche": "Recherche dans le site",
         "plan_du_site": "Plan du site",
         "contact_acces": "Contact et plan d’accès",
-        "international": "Accueil international",
+        "international": "Ouverture internationale et partenariats",
         "debouches": "Débouchés et orientation",
-        "vie_etudiante": "Vie étudiante",
+        "vie_etudiante": "Vie des étudiants ou des apprenants",
         "inscription": "Inscription en ligne",
         "bibliotheque": "Bibliothèque en ligne",
         "reseaux": "Réseaux sociaux"

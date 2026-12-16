@@ -70,8 +70,14 @@ export function etablirConstats({ urlSaisie, lecture, extraits: e, reseaux, inte
     for (const aspect of ["images", "coordonnees", "reseaux", "liens"] as const) ajouter(aspect, "contenu_javascript", "non_verifie");
   } else {
     if (e.images.total === 0) ajouter("images", "images.aucune", "a_noter");
-    else if (e.images.sansTexte === 0) ajouter("images", "images.decrites", "appui", { total: e.images.total });
-    else ajouter("images", "images.sans_texte", "limite", { sansTexte: e.images.sansTexte, total: e.images.total });
+    else if (e.images.sansTexte === 0 && e.images.vides === 0) ajouter("images", "images.decrites", "appui", { total: e.images.total });
+    else {
+      if (e.images.sansTexte > 0) ajouter("images", "images.sans_texte", "limite", { sansTexte: e.images.sansTexte, total: e.images.total });
+      if (e.images.vides > 0) {
+        const decrites = e.images.total - e.images.sansTexte - e.images.vides;
+        ajouter("images", "images.alt_vide", "a_noter", { vides: e.images.vides, total: e.images.total, decrites });
+      }
+    }
 
     const moyens = (["email", "telephone", "page"] as const).filter((m) => e.contact[m]);
     if (moyens.length > 0) ajouter("coordonnees", "coordonnees.trouvees", "appui", { moyens: moyens.join(",") });
@@ -84,7 +90,10 @@ export function etablirConstats({ urlSaisie, lecture, extraits: e, reseaux, inte
     const casses = parEtat((href, vide) => !vide && etatDe(href) === "casse");
     const refuses = parEtat((href, vide) => !vide && ["refuse", "delai"].includes(etatDe(href)));
     const valides = parEtat((href, vide) => !vide && etatDe(href) === "ok");
-    if (vides) ajouter("reseaux", "reseaux.vides", "limite", { plateformes: vides });
+    // Une icône vide et un autre lien valide vers le même réseau : deux liens différents, à nommer comme tels.
+    const doublons = plateformes(e.reseaux.filter((r) => r.vide && e.reseaux.some((x) => !x.vide && x.plateforme === r.plateforme)).map((r) => r.plateforme));
+    if (vides && doublons) ajouter("reseaux", "reseaux.vides_en_double", "limite", { plateformes: vides, doublons });
+    else if (vides) ajouter("reseaux", "reseaux.vides", "limite", { plateformes: vides });
     if (casses) ajouter("reseaux", "reseaux.casses", "limite", { plateformes: casses });
     if (refuses) ajouter("reseaux", "reseaux.refuses", "non_verifie", { plateformes: refuses });
     if (valides) ajouter("reseaux", "reseaux.valides", "appui", { plateformes: valides });

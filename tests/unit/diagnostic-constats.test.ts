@@ -95,4 +95,26 @@ describe("etablirConstats", () => {
     }
     expect(chemin(d.constats, "temps.mesure")).toContain("mesuré depuis l’Europe");
   });
+
+  it("un texte alternatif vide compte comme une image sans description, à noter", () => {
+    const c = constatsDe("lacunaire");
+    expect(c.find((x) => x.cle === "images.alt_vide")).toMatchObject({ appreciation: "a_noter", valeurs: { vides: 1, total: 4, decrites: 1 } });
+    expect(cles(c)).not.toContain("images.decrites");
+  });
+
+  it("une icône vide et un lien qui fonctionne vers le même réseau sont décrits comme deux liens distincts", () => {
+    const html = exemple("complet").replace("</body>", '<a href="#"><i class="fab fa-linkedin"></i></a></body>');
+    const extraits = extraire(html, BASE);
+    const c = etablirConstats({
+      urlSaisie: BASE,
+      lecture: lecture(html),
+      extraits,
+      reseaux: extraits.reseaux.filter((r) => !r.vide).map((r) => ({ url: r.href, etat: "ok" as const })),
+      internes: extraits.liensInternes.map((u) => ({ url: u.href, etat: "ok" as const })),
+    });
+    expect(c.find((x) => x.cle === "reseaux.vides_en_double")).toMatchObject({ appreciation: "limite", valeurs: { plateformes: "linkedin", doublons: "linkedin" } });
+    expect(cles(c)).not.toContain("reseaux.vides");
+    expect(fr.diagnostic.constats.reseaux.vides_en_double).toContain("{doublons}");
+  });
 });
+

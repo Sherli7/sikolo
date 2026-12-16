@@ -93,4 +93,20 @@ describe("projeter", () => {
     expect(projection(page('<time datetime="2026-08-10">hier</time>')).find((e) => e.cle === "date_recente")?.valeurs).toEqual({ date: "10/08/2026" });
     expect(projection(page("<p>10/08/2026</p><p>Colloque du 12/05/2027</p>")).find((e) => e.cle === "date_recente")?.valeurs).toEqual({ date: "10/08/2026" });
   });
+
+  it("une médiathèque (galerie de médias) n'est pas prise pour une bibliothèque", () => {
+    const html = `<html lang="fr"><head><title>Programme X</title></head><body>${"Texte de présentation. ".repeat(12)}<nav><a href="/mediatheque">Médiathèque</a><a href="/e-campus">E-Campus</a></nav></body></html>`;
+    const p = projeter({ html, base: new URL("https://www.programme-x.cm/"), constats: [], maintenant: new Date("2026-12-14T10:00:00Z") });
+    expect(marquage(p, "bibliotheque")).toBe("non_releve");
+  });
+
+  it("relève les équivalents d'un programme de formation : départements, partenaires étrangers, auditeurs", () => {
+    const html = `<html lang="fr"><head><title>Programme X</title></head><body>${"Texte de présentation. ".repeat(12)}<nav>
+      <a href="/pole-management">Pôle management public</a>
+      <a href="/partenaires">Nos partenaires étrangers</a>
+      <a href="/auditeurs">Nos auditeurs</a></nav></body></html>`;
+    const p = projeter({ html, base: new URL("https://www.programme-x.cm/"), constats: [], maintenant: new Date("2026-12-14T10:00:00Z") });
+    for (const cle of ["composantes", "international", "vie_etudiante"]) expect(marquage(p, cle), cle).toBe("present");
+  });
 });
+

@@ -13,16 +13,18 @@ const MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "
 /** Mots-clés cherchés dans les liens et les titres de la page (texte sans accents, en minuscules). */
 const MOTS: Record<string, RegExp> = {
   presentation: /presentation|a propos|about|mot du (recteur|directeur|president)|historique|qui sommes[- ]nous/,
-  composantes: /\bfacultes?\b|\becoles?\b|\binstituts?\b|departements?|etablissements|composantes|faculties|schools/,
+  // Élargis aux structures qui ne sont pas des universités (programmes de formation, centres) : pôles, filiales, antennes.
+  composantes: /\bfacultes?\b|\becoles?\b|\binstituts?\b|departements?|etablissements|composantes|\bpoles?\b|antennes?|faculties|schools/,
   formations: /\bformations?\b|filieres?|\bprogrammes?\b|\bcycles?\b|\blicences?\b|\bmasters?\b|diplomes?|\bprograms?\b|\bcourses\b/,
   actualites: /actualites?|\bactus?\b|\bnews\b|agenda|evenements?|\bcommuniques?\b/,
   plan_du_site: /plan[- ]du[- ]site|sitemap/,
   acces: /plan d.acces|localisation|nous trouver|acces au campus|itineraire|how to find/,
-  international: /international|cooperation|partenariats?|\benglish\b/,
+  international: /international|cooperation|partenariats?|partenaires (etrangers|internationaux)|mobilite|\benglish\b/,
   debouches: /orientation|debouches?|insertion|carrieres?|\bemplois?\b(?!\s+du\s+temps)|\bstages?\b|alumni|careers?/,
-  vie_etudiante: /vie[- ]etudiante|vie[- ](de|sur le)[- ]campus|associations? (etudiantes?|des etudiants)|logement|restauration|student life/,
+  vie_etudiante: /vie[- ]etudiante|vie[- ](de|sur le)[- ]campus|associations? (etudiantes?|des etudiants)|logement|restauration|\bauditeurs?\b|\bapprenants?\b|\bparticipants?\b|\bstagiaires?\b|student life/,
   inscription: /inscriptions?|candidatures?|admissions?|concours|\bapply\b/,
-  bibliotheque: /bibliotheque|catalogue|mediatheque|library/,
+  // Pas « médiathèque » : sur les sites relevés, c'est une galerie de photos et de vidéos.
+  bibliotheque: /bibliotheque|catalogue|library/,
 };
 
 /** Faux amis : « Inscription à la newsletter » n'est pas une inscription en ligne, un catalogue de formations n'est pas une bibliothèque. */

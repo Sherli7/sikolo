@@ -8,7 +8,7 @@ export type Extraits = {
   langue: string | null;
   versionsLinguistiques: number;
   viewport: boolean;
-  images: { total: number; sansTexte: number };
+  images: { total: number; sansTexte: number; vides: number };
   contact: { email: boolean; telephone: boolean; page: boolean };
   reseaux: { plateforme: Plateforme; href: string; vide: boolean }[];
   liensInternes: URL[];
@@ -103,7 +103,12 @@ export function extraire(html: string, base: URL): Extraits {
     langue: doc.querySelector("html")?.getAttribute("lang")?.trim() || null,
     versionsLinguistiques: hreflangs.size > 0 ? hreflangs.size : lienDeLangue ? 2 : 0,
     viewport: doc.querySelectorAll('meta[name="viewport" i]').some((m) => /width\s*=/.test(m.getAttribute("content") ?? "")),
-    images: { total: images.length, sansTexte: images.filter((i) => i.getAttribute("alt") === undefined).length },
+    images: {
+      total: images.length,
+      sansTexte: images.filter((i) => i.getAttribute("alt") === undefined).length,
+      // Un alt="" se lit comme « image décorative » : il ne décrit rien.
+      vides: images.filter((i) => i.getAttribute("alt")?.trim() === "").length,
+    },
     contact: {
       email: liens.some((a) => /^mailto:/i.test(a.getAttribute("href") ?? "")),
       telephone: liens.some((a) => /^tel:/i.test(a.getAttribute("href") ?? "")),

@@ -3,6 +3,8 @@ import type { Constat } from "./constats";
 
 const JOUR_MS = 86_400_000;
 const FRAICHEUR_JOURS = 90;
+/** En dessous de ce nombre de publications sur la période, le rythme est « à noter », pas un appui. */
+const PUBLICATIONS_MIN = 3;
 const DOUALA_MS = 3_600_000; // UTC+1, sans heure d'été
 
 /** Où lire la fréquence de mise à jour : le flux déclaré par l'accueil (sinon /feed/, celui de WordPress), puis le plan du site. */
@@ -65,9 +67,11 @@ export function constatActualisation({ flux, plan, maintenant }: { flux: string 
   const publiees = flux ? publications(flux, limite) : [];
   const derniere = plusRecente(publiees);
   if (derniere) {
-    return derniere.getTime() >= seuil
-      ? constat("publications_recentes", "appui", { date: jjmmaaaa(derniere), n: publiees.filter((d) => d.getTime() >= seuil).length })
-      : constat("publications_anciennes", "limite", { date: jjmmaaaa(derniere) });
+    if (derniere.getTime() < seuil) return constat("publications_anciennes", "limite", { date: jjmmaaaa(derniere) });
+    const n = publiees.filter((d) => d.getTime() >= seuil).length;
+    return n >= PUBLICATIONS_MIN
+      ? constat("publications_recentes", "appui", { date: jjmmaaaa(derniere), n })
+      : constat("publications_rares", "a_noter", { date: jjmmaaaa(derniere), n });
   }
   const modifiee = plusRecente(plan ? modifications(plan, limite) : []);
   if (modifiee) {
