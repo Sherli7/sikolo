@@ -134,6 +134,22 @@ test("après une suppression, le message est annoncé et le focus replacé ; err
   await expect(page.getByRole("status").filter({ hasText: "Capture retirée." })).toBeVisible();
   await expect(carte.getByRole("button", { name: "Joindre la capture" })).toBeFocused();
 
+  // Le même message, une seconde fois de suite, est de nouveau annoncé : la zone se vide puis se remplit.
+  await page.evaluate(() => {
+    const zone = [...document.querySelectorAll('[role="status"]')].find((e) => e.textContent === "Capture retirée.")!;
+    const vus: string[] = [];
+    new MutationObserver(() => vus.push(zone.textContent ?? "")).observe(zone, { childList: true, characterData: true, subtree: true });
+    (window as unknown as { vus: string[] }).vus = vus;
+  });
+  await carte.getByLabel("Fichier (PNG ou JPEG)").setInputFiles({ name: "capture.png", mimeType: "image/png", buffer: PNG });
+  await carte.getByLabel("Date de la capture").fill("2026-12-01");
+  await carte.getByRole("button", { name: "Joindre la capture" }).click();
+  await expect(carte.getByRole("img")).toHaveCount(1);
+  await carte.getByRole("button", { name: "Retirer la capture" }).click();
+  await carte.getByRole("button", { name: "Confirmer le retrait" }).click();
+  await expect(carte.getByRole("img")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { vus: string[] }).vus)).toEqual(expect.arrayContaining(["", "Capture retirée."]));
+
   // Observation supprimée : message annoncé, focus sur le titre de sa section.
   await carte.getByRole("button", { name: "Supprimer l’observation" }).click();
   await carte.getByRole("button", { name: "Confirmer la suppression" }).click();

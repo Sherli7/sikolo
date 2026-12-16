@@ -55,6 +55,8 @@ test("recommandations : classement, liens, modification, suppression, mission cl
   await verifierAccessibilite(page);
   await remplir(ajout, { intitule: "Rédiger un plan de publication", effet: "Fort", effort: "Moyen", constat: /Dernière actualité le 10 août/ });
   await expect(seul.getByRole("heading", { level: 3 })).toHaveText(["Rédiger un plan de publication"]);
+  // Après une création, le focus revient sur « Ajouter une recommandation ».
+  await expect(ajout.getByRole("button", { name: "Ajouter une recommandation" })).toBeFocused();
 
   await ajout.getByRole("button", { name: "Ajouter une recommandation" }).click();
   await remplir(ajout, { intitule: "Récupérer les accès du compte Facebook", effet: "Fort", effort: "Faible", direction: true, constat: /codes du compte Facebook/ });

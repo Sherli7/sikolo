@@ -21,7 +21,9 @@ function focaliser(el: HTMLElement) {
 export function ZoneAnnonce({ children }: { children: React.ReactNode }) {
   const [texte, setTexte] = useState("");
   const annoncer = useCallback<Annoncer>((message, cible) => {
-    setTexte(message);
+    // Vidée puis remplie à l'image suivante : un message identique au précédent est ainsi relu.
+    setTexte("");
+    requestAnimationFrame(() => setTexte(message));
     if (!cible) return;
     // La cible peut apparaître puis être remplacée (carte recréée dans un autre groupe) : le focus la suit
     // pendant 3 secondes, sauf si la personne l'a déjà porté ailleurs.

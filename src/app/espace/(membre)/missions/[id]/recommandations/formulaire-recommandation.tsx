@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useAnnonce } from "@/components/espace/annonce";
 import { Retour } from "@/components/espace/audit-commun";
 import { ChampTexte, ResumeErreurs } from "@/components/espace/formulaire";
 import { Button } from "@/components/ui/button";
@@ -166,12 +167,12 @@ export function FormulaireRecommandation({ missionId, recommandation, observatio
 export function AjoutRecommandation({ missionId, observations }: { missionId: string; observations: ObservationACocher[] }) {
   const t = useTranslations("espace.recommandations");
   const [ouvert, setOuvert] = useState(false);
-  const [annonce, setAnnonce] = useState("");
+  const annoncer = useAnnonce();
   const bouton = useRef<HTMLButtonElement>(null);
+  // Le bouton n'est réaffiché qu'au rendu suivant : la zone d'annonce le cherche jusqu'à ce qu'il apparaisse.
   const fermer = (message?: string) => {
     setOuvert(false);
-    setAnnonce(message ? t(`messages.${message}`) : "");
-    requestAnimationFrame(() => bouton.current?.focus());
+    annoncer(message ? t(`messages.${message}`) : "", () => bouton.current);
   };
   return (
     <div className="mt-3">
@@ -182,9 +183,6 @@ export function AjoutRecommandation({ missionId, observations }: { missionId: st
           {t("ajouter")}
         </Button>
       )}
-      <p role="status" className="mt-2 text-sm">
-        {annonce}
-      </p>
     </div>
   );
 }
