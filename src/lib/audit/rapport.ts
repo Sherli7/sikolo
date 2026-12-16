@@ -132,3 +132,17 @@ export function assemblerRapport(d: DonneesRapport): ModeleRapport {
     figures,
   };
 }
+
+/** Téléchargement d'une capture : fichier absent (le stockage répond 400 ou 404) ou panne passagère du stockage. */
+export function etatTelechargement(erreur: { status?: number } | null): "ok" | "manquante" | "indisponible" {
+  if (!erreur) return "ok";
+  return erreur.status === 400 || erreur.status === 404 ? "manquante" : "indisponible";
+}
+
+/** Figures en cause, par numéro croissant, avec leur légende quand elle existe : « 3, 7 « Page d’accueil » ». */
+export function designerFigures(figures: { numero: number; legende: string }[]): string {
+  return [...figures]
+    .sort((a, b) => a.numero - b.numero)
+    .map((f) => (f.legende.trim() ? `${f.numero} « ${f.legende.trim()} »` : String(f.numero)))
+    .join(", ");
+}

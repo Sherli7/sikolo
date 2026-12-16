@@ -152,13 +152,13 @@ test("version finale refusée avec un message clair si une capture retenue est i
     await page.getByRole("button", { name: "Confirmer la génération" }).click();
   };
   await generer();
-  await expect(page.getByRole("alert").filter({ hasText: "Une capture" })).toHaveText("Une capture retenue pour le rapport est introuvable. Retirez-la du rapport ou déposez-la de nouveau.", { timeout: 60_000 });
+  await expect(page.getByRole("alert").filter({ hasText: "Une capture" })).toHaveText(/^Une capture retenue pour le rapport est introuvable \(figure \d « Capture effacée »\)\. Retirez-la du rapport ou déposez-la de nouveau\.$/, { timeout: 60_000 });
 
   // Retirée du rapport, la capture manquante ne bloque plus ; reste l'image illisible.
   expect((await a.client.from("pieces_jointes").update({ dans_rapport: false }).eq("id", manquante.id)).error).toBeNull();
   await page.reload();
   await generer();
-  await expect(page.getByRole("alert").filter({ hasText: "Une capture" })).toHaveText("Une capture retenue pour le rapport ne peut pas être lue. Retirez-la du rapport ou déposez-la de nouveau.", { timeout: 60_000 });
+  await expect(page.getByRole("alert").filter({ hasText: "Une capture" })).toHaveText("Une capture retenue pour le rapport ne peut pas être lue (figure 1 « Capture abîmée »). Retirez-la du rapport ou déposez-la de nouveau.", { timeout: 60_000 });
   expect((await a.client.from("rapports").select("id").eq("mission_id", mission)).data).toHaveLength(0);
 
   expect((await a.client.from("pieces_jointes").update({ dans_rapport: false }).eq("id", illisible.id)).error).toBeNull();

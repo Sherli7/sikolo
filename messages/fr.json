@@ -653,8 +653,9 @@
       "ia_refus": "Le service d’IA n’a pas voulu rédiger ce texte. Écrivez-le vous-même.",
       "ia_indisponible": "Le service d’IA ne répond pas. Réessayez dans un instant.",
       "ia_cle_absente": "Le service d’IA n’est pas configuré.",
-      "capture_manquante": "Une capture retenue pour le rapport est introuvable. Retirez-la du rapport ou déposez-la de nouveau.",
-      "image_illisible": "Une capture retenue pour le rapport ne peut pas être lue. Retirez-la du rapport ou déposez-la de nouveau."
+      "capture_manquante": "{nombre, plural, one {Une capture retenue pour le rapport est introuvable (figure {figures}). Retirez-la du rapport ou déposez-la de nouveau.} other {# captures retenues pour le rapport sont introuvables (figures {figures}). Retirez-les du rapport ou déposez-les de nouveau.}}",
+      "image_illisible": "{nombre, plural, one {Une capture retenue pour le rapport ne peut pas être lue (figure {figures}). Retirez-la du rapport ou déposez-la de nouveau.} other {# captures retenues pour le rapport ne peuvent pas être lues (figures {figures}). Retirez-les du rapport ou déposez-les de nouveau.}}",
+      "stockage_indisponible": "Le stockage des captures ne répond pas. Réessayez dans un instant."
     },
     "introuvable": {
       "titre": "Introuvable",
@@ -1747,7 +1748,8 @@
       },
       "aucuneAction": "Aucune action prévue.",
       "enRetard": "En retard",
-      "suiviTermine": "Suivi terminé le {date}."
+      "suiviTermine": "Suivi terminé le {date}.",
+      "versionIndisponible": "Cette version n’est plus disponible. Les versions que vous pouvez télécharger sont listées ci-dessous."
     },
     "introuvableRetour": "Retour à vos missions"
   }

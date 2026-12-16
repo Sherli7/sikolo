@@ -11,7 +11,7 @@ import { clientServeur } from "@/lib/supabase/serveur";
 import { validerFormulaire, versObjet } from "@/lib/validation/espace";
 import { aujourdhuiADouala } from "./constantes";
 import { chargerRapport, construireRapport } from "./construire-rapport";
-import { rapportComplet } from "./rapport";
+import { designerFigures, rapportComplet } from "./rapport";
 
 const texte = z.string().max(6000).default("");
 const schemaRedaction = z.object({ contexte: texte, synthese: texte, conclusion: texte });
@@ -69,9 +69,11 @@ export async function genererVersionFinale(_etat: EtatAction, formData: FormData
 
   const { data: derniere } = await supabase.from("rapports").select("version").eq("mission_id", mission_id).order("version", { ascending: false }).limit(1).maybeSingle();
   const version = ((derniere?.version as number | undefined) ?? 0) + 1;
-  const { pdf, manquantes, illisibles } = await construireRapport(supabase, chargement, { projet: false, version, genereLe: aujourdhuiADouala(new Date()) });
-  if (manquantes) return { statut: "erreur", message: "capture_manquante" };
-  if (illisibles) return { statut: "erreur", message: "image_illisible" };
+  const { pdf, manquantes, illisibles, indisponible } = await construireRapport(supabase, chargement, { projet: false, version, genereLe: aujourdhuiADouala(new Date()) });
+  if (indisponible) return { statut: "erreur", message: "stockage_indisponible" };
+  for (const [message, figures] of [["capture_manquante", manquantes], ["image_illisible", illisibles]] as const) {
+    if (figures.length) return { statut: "erreur", message, parametres: { nombre: figures.length, figures: designerFigures(figures) } };
+  }
 
   const chemin = `missions/${mission_id}/${randomUUID()}.pdf`;
   const depot = await supabase.storage.from("rapports").upload(chemin, pdf, { contentType: "application/pdf", upsert: false });

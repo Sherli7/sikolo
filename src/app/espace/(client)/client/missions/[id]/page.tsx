@@ -8,9 +8,11 @@ import { exigerClient } from "@/lib/espace/session";
 import { clientServeur } from "@/lib/supabase/serveur";
 import { periode } from "../../periode";
 
-export default async function PageMissionClient({ params }: { params: Promise<{ id: string }> }) {
+export default async function PageMissionClient({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ version?: string }> }) {
   await exigerClient();
   const { id } = await params;
+  // Renvoi du lien de téléchargement d'une version retirée entre-temps.
+  const versionIndisponible = (await searchParams).version === "indisponible";
   const tc = await getTranslations({ locale: LOCALE, namespace: "client" });
   const retour = { href: "/espace/client", libelle: tc("introuvableRetour") };
   if (!estUuid(id)) return <Introuvable retour={retour} />;
@@ -45,6 +47,11 @@ export default async function PageMissionClient({ params }: { params: Promise<{ 
         <h2 id="titre-rapports" className="text-2xl font-semibold">
           {t("rapports")}
         </h2>
+        {versionIndisponible && (
+          <p role="alert" className="mt-3 rounded-lg border-2 border-beige-fonce bg-white p-3 font-semibold">
+            {t("versionIndisponible")}
+          </p>
+        )}
         {rapports.length === 0 ? (
           <p className="mt-3">{t("aucunRapport")}</p>
         ) : (

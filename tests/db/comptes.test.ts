@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { avecPostgresLocal, clientAnonyme } from "./client";
-import { creerMembre, supprimerMembresDeTest, type MembreDeTest } from "./comptes";
+import { echapperMotif } from "@/lib/espace/comptes";
+import { clientService, creerMembre, supprimerMembresDeTest, type MembreDeTest } from "./comptes";
 
 describe("profils, droits et journal", () => {
   let adminA: MembreDeTest;
@@ -139,5 +140,21 @@ describe("profils, droits et journal", () => {
       p_details: {},
     });
     expect(appel.error).not.toBeNull();
+  });
+});
+
+describe("recherche d'une adresse existante (invitation), par PostgREST", () => {
+  it("une adresse avec « _ » est retrouvée, sans casse ; le « _ » échappé ne vaut plus n'importe quel caractère", async () => {
+    const m = await creerMembre({ role: "consultant", nom: "Prénom Nom" });
+    const adresse = m.email.replace("@", "-prenom_nom@");
+    await avecPostgresLocal((pg) => pg.query("update public.profils set email = $1 where id = $2", [adresse, m.id]));
+    const chercher = async (motif: string) => (await clientService().from("profils").select("id").ilike("email", motif)).data ?? [];
+
+    expect(await chercher(echapperMotif(adresse.toUpperCase()))).toEqual([{ id: m.id }]);
+    const voisine = adresse.replace("prenom_nom", "prenomxnom");
+    // Sans échappement, « prenom_nom » retrouverait aussi « prenomxnom » : l'échappement l'empêche.
+    await avecPostgresLocal((pg) => pg.query("update public.profils set email = $1 where id = $2", [voisine, m.id]));
+    expect(await chercher(adresse)).toEqual([{ id: m.id }]);
+    expect(await chercher(echapperMotif(adresse))).toEqual([]);
   });
 });

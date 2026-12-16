@@ -126,3 +126,19 @@ describe("limiterFigures", () => {
     expect(limiterFigures(donnees(), FIGURES_MAX)).toEqual(donnees());
   });
 });
+
+describe("captures du rapport en défaut", () => {
+  it("un fichier absent (400 ou 404) est manquant ; toute autre erreur est une panne du stockage", async () => {
+    const { etatTelechargement } = await import("@/lib/audit/rapport");
+    expect(etatTelechargement(null)).toBe("ok");
+    expect(etatTelechargement({ status: 400 })).toBe("manquante");
+    expect(etatTelechargement({ status: 404 })).toBe("manquante");
+    expect(etatTelechargement({ status: 503 })).toBe("indisponible");
+    expect(etatTelechargement({})).toBe("indisponible");
+  });
+
+  it("nomme les figures en cause par leur numéro et leur légende", async () => {
+    const { designerFigures } = await import("@/lib/audit/rapport");
+    expect(designerFigures([{ numero: 7, legende: "Page d’accueil" }, { numero: 3, legende: "  " }])).toBe("3, 7 « Page d’accueil »");
+  });
+});

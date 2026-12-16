@@ -13,7 +13,7 @@ export function Retour({ etat, succes }: { etat: EtatAction; succes?: string }) 
   if (etat.statut === "erreur" && !etat.erreurs) {
     return (
       <p role="alert" className="text-sm text-destructive">
-        {t(`refus.${etat.message ?? "serveur"}`)}
+        {t(`refus.${etat.message ?? "serveur"}`, etat.parametres)}
       </p>
     );
   }
@@ -24,29 +24,13 @@ export function Retour({ etat, succes }: { etat: EtatAction; succes?: string }) 
   );
 }
 
-/** Suppression en deux temps : le bouton demande, un second bouton confirme (ou on annule). */
 /**
+ * Suppression en deux temps : le bouton demande, un second bouton confirme (ou on annule).
  * `apresSuppression` : appelé quand la suppression réussit, même si ce bouton a disparu de la page rafraîchie
- * (pour annoncer le message et replacer le focus ailleurs).
+ * (pour annoncer le message et replacer le focus ailleurs). `nom` : nom accessible du bouton quand plusieurs
+ * boutons identiques se suivent (une ligne de tableau, par exemple).
  */
-export function SuppressionConfirmee({
-  action,
-  id,
-  libelle,
-  confirmer,
-  avertissement,
-  apresSuppression,
-  nom,
-}: {
-  action: Action;
-  id: string;
-  libelle: string;
-  confirmer: string;
-  avertissement?: string;
-  apresSuppression?: (message: string | undefined) => void;
-  /** Nom accessible du bouton quand plusieurs boutons identiques se suivent (une ligne de tableau, par exemple). */
-  nom?: string;
-}) {
+export function SuppressionConfirmee({ action, id, libelle, confirmer, avertissement, apresSuppression, nom }: { action: Action; id: string; libelle: string; confirmer: string; avertissement?: string; apresSuppression?: (message: string | undefined) => void; nom?: string }) {
   const t = useTranslations("espace.audit");
   const [demandee, setDemandee] = useState(false);
   const [etat, envoyer, enCours] = useActionState<EtatAction, FormData>(async (precedent, donnees) => {
