@@ -67,6 +67,22 @@ describe("diagnostiquer", () => {
     expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "introuvable" });
   });
 
+  it("un DNS lent a droit à un deuxième essai", async () => {
+    const { dep } = dependances(page(200));
+    let essais = 0;
+    const lire = async (url: URL, options: OptionsLecture): Promise<Lecture> => {
+      if (url.href === "https://exemple.cm/" && ++essais === 1) return { ok: false, raison: "dns_delai" };
+      return dep.lire(url, options);
+    };
+    expect(await diagnostiquer("exemple.cm", { ...dep, lire })).toMatchObject({ statut: "ok" });
+  });
+
+  it("un DNS toujours lent au deuxième essai donne « introuvable », sans troisième essai", async () => {
+    const { dep, appels } = dependances({ ok: false, raison: "dns_delai" });
+    expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "introuvable" });
+    expect(appels.lectures).toHaveLength(2);
+  });
+
   it("une adresse qui n'est pas une page web est signalée", async () => {
     const { dep } = dependances(page(200, "image/png"));
     expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "pas_html" });

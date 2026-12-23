@@ -1,7 +1,7 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { hotesDeTest, lireSansDanger } from "@/lib/diagnostic/lecture";
+import { hotesDeTest, lireSansDanger, type Resoudre } from "@/lib/diagnostic/lecture";
 
 let serveur: Server;
 let hote: string;
@@ -104,11 +104,23 @@ describe("lireSansDanger", () => {
     expect(r).toMatchObject({ ok: true, statut: 200, corps: "" });
   });
 
+  // Résolution DNS simulée : ces tests ne dépendent pas du réseau du poste.
+  const refus = (code: string) =>
+    ((_nom: string, _options: unknown, rappel: (e: Error) => void) => rappel(Object.assign(new Error(code), { code }))) as unknown as Resoudre;
+  const muette = (() => {}) as unknown as Resoudre;
+  const adresse = new URL("https://exemple.invalid/");
+
   it("signale un nom de domaine introuvable", async () => {
-    expect(await lireSansDanger(new URL("https://nexiste-pas.invalid/"), { delaiMs: 3000, tailleMax: 1000 })).toEqual({
-      ok: false,
-      raison: "dns",
-    });
+    expect(await lireSansDanger(adresse, { delaiMs: 3000, tailleMax: 1000 }, refus("ENOTFOUND"))).toEqual({ ok: false, raison: "dns" });
+  });
+
+  it("distingue une panne passagère du DNS d'un domaine inexistant", async () => {
+    expect(await lireSansDanger(adresse, { delaiMs: 3000, tailleMax: 1000 }, refus("EAI_AGAIN"))).toEqual({ ok: false, raison: "dns_delai" });
+  });
+
+  it("distingue un DNS trop lent d'un site trop lent", async () => {
+    expect(await lireSansDanger(adresse, { delaiMs: 50, tailleMax: 1000 }, muette)).toEqual({ ok: false, raison: "dns_delai" });
+    expect(await lireSansDanger(url("/lente"), { ...options(), delaiMs: 200 })).toEqual({ ok: false, raison: "delai" });
   });
 });
 

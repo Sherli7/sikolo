@@ -1,17 +1,21 @@
-import { lookup as resoudre, type LookupAddress } from "node:dns";
+import { lookup as resoudreSysteme, type LookupAddress } from "node:dns";
 import { request as requeteHttp, type IncomingMessage } from "node:http";
 import { request as requeteHttps } from "node:https";
 import { isIP, type LookupFunction } from "node:net";
 import { normaliserAdresse } from "./adresse";
 import { estIpInterdite } from "./ip";
 
-export type RaisonEchec = "interdite" | "dns" | "delai" | "trop_lourd" | "redirections" | "connexion";
+/** dns : domaine inexistant ; dns_delai : le DNS est en panne ou trop lent, on ne sait rien du domaine. */
+export type RaisonEchec = "interdite" | "dns" | "dns_delai" | "delai" | "trop_lourd" | "redirections" | "connexion";
 
 export type Lecture =
   | { ok: true; urlFinale: URL; statut: number; typeContenu: string; corps: string; octets: number; dureeMs: number; redirections: URL[] }
   | { ok: false; raison: RaisonEchec };
 
 export type OptionsLecture = { delaiMs: number; tailleMax: number; methode?: "GET" | "HEAD"; hotesAutorises?: string[] };
+
+/** Résolution DNS du système, remplaçable dans les tests. */
+export type Resoudre = typeof resoudreSysteme;
 
 const REDIRECTIONS_MAX = 5;
 
@@ -36,7 +40,7 @@ class Echec extends Error {
 }
 
 /** Résolution DNS qui refuse toute IP interne : la connexion se fait à l'IP vérifiée, sans seconde résolution. */
-const resolutionVerifiee: LookupFunction = (nom, options, rappel) => {
+const resolutionVerifiee = (resoudre: Resoudre): LookupFunction => (nom, options, rappel) => {
   resoudre(nom, { all: true, family: options.family }, (erreur, adresses: LookupAddress[]) => {
     if (erreur) return rappel(erreur, "", 0);
     if (adresses.length === 0 || adresses.some((a) => estIpInterdite(a.address))) {
@@ -61,12 +65,20 @@ function decoder(octets: Buffer, typeContenu: string): string {
   }
 }
 
-function unSaut(url: URL, methode: "GET" | "HEAD", autorise: boolean, restantMs: number, tailleMax: number) {
+function unSaut(url: URL, methode: "GET" | "HEAD", autorise: boolean, restantMs: number, tailleMax: number, resoudre: Resoudre) {
   return new Promise<{ reponse: IncomingMessage; corps: Buffer; dureeMs: number }>((tenir, rompre) => {
     const nom = url.hostname.replace(/^\[|\]$/g, "");
     if (!autorise && isIP(nom) && estIpInterdite(nom)) return rompre(new Echec("interdite"));
 
     let fini = false;
+    let resolutionEnCours = false;
+    const resolution: LookupFunction = (hote, options, rappel) => {
+      resolutionEnCours = true;
+      resolutionVerifiee(resoudre)(hote, options, (...reponse) => {
+        resolutionEnCours = false;
+        rappel(...reponse);
+      });
+    };
     const regler = (action: () => void) => {
       if (fini) return;
       fini = true;
@@ -77,18 +89,20 @@ function unSaut(url: URL, methode: "GET" | "HEAD", autorise: boolean, restantMs:
     const requete = (url.protocol === "https:" ? requeteHttps : requeteHttp)(url, {
       method: methode,
       headers: { "User-Agent": agentUtilisateur(), Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5" },
-      ...(autorise ? {} : { lookup: resolutionVerifiee }),
+      ...(autorise ? {} : { lookup: resolution }),
     });
     const minuterie = setTimeout(() => {
+      const raison = resolutionEnCours ? "dns_delai" : "delai";
       requete.destroy();
-      regler(() => rompre(new Echec("delai")));
+      regler(() => rompre(new Echec(raison)));
     }, restantMs);
 
     requete.on("error", (e: NodeJS.ErrnoException) =>
       regler(() => {
         if (e instanceof Echec) return rompre(e);
         if (e.code === "SIKOLO_INTERDITE") return rompre(new Echec("interdite"));
-        if (e.code === "ENOTFOUND" || e.code === "EAI_AGAIN") return rompre(new Echec("dns"));
+        if (e.code === "ENOTFOUND") return rompre(new Echec("dns"));
+        if (e.code === "EAI_AGAIN") return rompre(new Echec("dns_delai"));
         rompre(new Echec("connexion"));
       }),
     );
@@ -120,7 +134,7 @@ function unSaut(url: URL, methode: "GET" | "HEAD", autorise: boolean, restantMs:
  * Lit une adresse sans jamais atteindre une machine interne : IP vérifiée avant connexion, redirections revérifiées,
  * délai, taille et nombre de redirections bornés.
  */
-export async function lireSansDanger(url: URL, options: OptionsLecture): Promise<Lecture> {
+export async function lireSansDanger(url: URL, options: OptionsLecture, resoudre: Resoudre = resoudreSysteme): Promise<Lecture> {
   const { delaiMs, tailleMax, methode = "GET", hotesAutorises = [] } = options;
   const fin = Date.now() + delaiMs;
   const redirections: URL[] = [];
@@ -130,7 +144,7 @@ export async function lireSansDanger(url: URL, options: OptionsLecture): Promise
     for (;;) {
       const restant = fin - Date.now();
       if (restant <= 0) return { ok: false, raison: "delai" };
-      const { reponse, corps, dureeMs } = await unSaut(courante, methode, hotesAutorises.includes(courante.host), restant, tailleMax);
+      const { reponse, corps, dureeMs } = await unSaut(courante, methode, hotesAutorises.includes(courante.host), restant, tailleMax, resoudre);
       const statut = reponse.statusCode ?? 0;
       const location = reponse.headers.location;
 
