@@ -11,7 +11,7 @@ const PAGE_DE_CONNEXION = /\/login|\/accounts\/login|authwall/i;
 export function etatDeLecture(l: Lecture): EtatLien {
   if (!l.ok) {
     if (l.raison === "dns") return "casse";
-    if (l.raison === "delai" || l.raison === "connexion") return "delai";
+    if (l.raison === "delai" || l.raison === "dns_delai" || l.raison === "connexion") return "delai";
     if (l.raison === "trop_lourd") return "ok";
     return "refuse";
   }

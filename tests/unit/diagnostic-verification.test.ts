@@ -13,6 +13,7 @@ describe("etatDeLecture", () => {
     [reussie(404), "casse"],
     [reussie(410), "casse"],
     [{ ok: false, raison: "dns" } as Lecture, "casse"],
+    [{ ok: false, raison: "dns_delai" } as Lecture, "delai"],
     [reussie(401), "refuse"],
     [reussie(403), "refuse"],
     [reussie(429), "refuse"],
