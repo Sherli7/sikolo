@@ -52,8 +52,12 @@ async function analyser(saisie: string, dep: Dependances): Promise<ResultatDiagn
   if (permis === null) return { statut: "erreur", message: "serveur" };
 
   const fin = Date.now() + BUDGET_TOTAL_MS;
-  const accueil = await dep.lire(adresse.url, { delaiMs: DELAI_ACCUEIL_MS, tailleMax: TAILLE_MAX, hotesAutorises: dep.hotesAutorises });
-  if (!accueil.ok && accueil.raison === "dns") return { statut: "erreur", message: "introuvable" };
+  const lireAccueil = () =>
+    dep.lire(adresse.url, { delaiMs: Math.min(DELAI_ACCUEIL_MS, fin - Date.now()), tailleMax: TAILLE_MAX, hotesAutorises: dep.hotesAutorises });
+  let accueil = await lireAccueil();
+  // Un DNS lent garde souvent la réponse en mémoire : le deuxième essai aboutit là où le premier a expiré.
+  if (!accueil.ok && accueil.raison === "dns_delai") accueil = await lireAccueil();
+  if (!accueil.ok && (accueil.raison === "dns" || accueil.raison === "dns_delai")) return { statut: "erreur", message: "introuvable" };
   if (!accueil.ok || accueil.statut >= 400) return { statut: "erreur", message: "inaccessible" };
   if (!/text\/html|application\/xhtml\+xml/i.test(accueil.typeContenu)) return { statut: "erreur", message: "pas_html" };
 
