@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { avecPostgresLocal } from "./client";
+import { avecPostgresLocal, clientAnonyme } from "./client";
 import { creerDemande, supprimerDonneesDeTest as supprimerDemandesDeTest } from "./fabriques";
 import { creerMembre, supprimerMembresDeTest, type MembreDeTest } from "./comptes";
 
@@ -93,6 +93,34 @@ describe("demandes : périmètre, transitions, notes, purge", () => {
     const { data: trace } = await admin.client.from("journal_activite").select("action, details").eq("entite_id", sansSuite).eq("action", "suppression");
     expect(trace).toHaveLength(1);
     expect(JSON.stringify(trace)).not.toMatch(/Personne Test|@exemple\.org/);
+  });
+
+  it("suppression automatique : seulement les demandes sans suite depuis 12 mois, avec leurs notes et une trace anonyme", async () => {
+    const ilYa = async (duree: string) =>
+      (await avecPostgresLocal((pg) => pg.query("select (now() - $1::interval)::text as d", [duree]))).rows[0].d as string;
+    const echue = await creerDemande({ statut: "sans_suite", statutLe: await ilYa("12 months 1 day") });
+    const recente = await creerDemande({ statut: "sans_suite", statutLe: await ilYa("11 months") });
+    const nonClassee = await creerDemande({ statut: "nouvelle", statutLe: await ilYa("3 years") });
+    const convertie = await creerDemande({ statut: "convertie", statutLe: await ilYa("3 years") });
+    await admin.client.from("notes_internes").insert({ demande_id: echue, contenu: "Contact : Personne Test" });
+
+    await avecPostgresLocal((pg) => pg.query("select public.supprimer_demandes_echues()"));
+
+    const toutes = [echue, recente, nonClassee, convertie];
+    const { rows } = await avecPostgresLocal((pg) => pg.query("select id from public.demandes where id = any($1::uuid[])", [toutes]));
+    expect(rows.map((r) => r.id).sort()).toEqual([recente, nonClassee, convertie].sort());
+    const notes = await avecPostgresLocal((pg) => pg.query("select count(*)::int as n from public.notes_internes where demande_id = $1", [echue]));
+    expect(notes.rows[0].n).toBe(0);
+    const { data: trace } = await admin.client.from("journal_activite").select("acteur_id, details").eq("entite_id", echue).eq("action", "suppression");
+    expect(trace).toEqual([{ acteur_id: null, details: { statut: "sans_suite" } }]);
+  });
+
+  it("la suppression automatique est programmée chaque nuit, et personne ne peut la lancer depuis l'API", async () => {
+    const { rows } = await avecPostgresLocal((pg) => pg.query("select schedule, command, active from cron.job where jobname = 'supprimer-demandes-echues'"));
+    expect(rows).toEqual([{ schedule: "0 2 * * *", command: "select public.supprimer_demandes_echues()", active: true }]);
+    for (const client of [clientAnonyme(), a.client, admin.client]) {
+      expect((await client.rpc("supprimer_demandes_echues")).error?.code).toBe("42501");
+    }
   });
 
   it("chacun ne modifie que ses propres notes", async () => {

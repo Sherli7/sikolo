@@ -66,7 +66,7 @@ Chaque demande du site arrive avec le statut « Nouvelle ». L'administrateur l'
 
 1. **Passer en qualification** : la demande est étudiée.
 2. **Convertir en mission** : la plateforme crée la mission à l'étape « Prise de contact », la rattache à une institution existante ou nouvelle, peut ajouter le demandeur comme contact, et classe la demande « Convertie ». La conversion ne se fait qu'une fois.
-3. **Classer sans suite** si la demande n'aboutit pas ; elle peut être rouverte. Après 12 mois sans suite, elle peut être supprimée définitivement, coordonnées et notes comprises.
+3. **Classer sans suite** si la demande n'aboutit pas ; elle peut être rouverte. Après 12 mois sans suite, elle est supprimée automatiquement et définitivement, coordonnées et notes comprises. Une demande qui n'est jamais classée n'est pas supprimée : pensez à classer celles qui n'aboutissent pas.
 
 Les **notes internes**, sur une demande ou une mission, ne sont visibles que par l'équipe, jamais par le client.
 
