@@ -1,5 +1,5 @@
 import { parse } from "node-html-parser";
-import type { Constat } from "./constats";
+import { TITRES_GENERIQUES, type Constat } from "./constats";
 
 export type SourceNom = "titre" | "site" | "logo" | "pied";
 export type NomReleve = { source: SourceNom; texte: string; sigle: boolean };
@@ -7,6 +7,8 @@ export type NomReleve = { source: SourceNom; texte: string; sigle: boolean };
 /** Mots qui font d'un relevé le nom d'une institution (comparés sans accents ni casse). */
 const INSTITUTION =
   /\b(universites?|universit(y|ies)|ecoles?|schools?|instituts?|institutes?|facultes?|facult(y|ies)|ministeres?|ministry|lycees?|colleges?|academies?|academy|centres?|centers?|agences?|agency|offices?|mairies?|communes?|conseils?|councils?|chambres?|hopitaux|hopital|hospital|fondations?|foundation|associations?|societes?|delegations?|directions?|prefectures?|regions?|assemblees?|polytechniques?|campus|cabinets?|tribunal|cours)\b/;
+/** Tournures d'une devise qui cite l'institution sans la nommer (« … c'est son université », « Votre université … »). */
+const DEVISE = /^(une?|an?)\s|\bc['’]est\b|\b(nous|vous|notre|nos|votre|vos|we|our|your)\b/;
 const SEPARATEURS = /\s+[|–—\-·•:»«]\s+|\s*\|\s*/;
 
 const sansAccents = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -28,13 +30,15 @@ function nettoyer(texte: string): string {
     .replace(/^[\s.,;:–-]+|[\s.,;:–-]+$/g, "");
 }
 
+const estNom = (texte: string) => INSTITUTION.test(sansAccents(texte)) && !DEVISE.test(sansAccents(texte));
+
 /** Un texte relevé donne un nom complet, un sigle (y compris entre parenthèses), ou rien. */
 function noms(source: SourceNom, brut: string): NomReleve[] {
   const trouves: NomReleve[] = [];
   const sigles = [...brut.matchAll(/\(([^)]+)\)/g)].map((m) => m[1].trim()).filter(estSigle);
   const texte = nettoyer(brut.replace(/\([^)]*\)/g, " "));
   if (estSigle(texte)) trouves.push({ source, texte, sigle: true });
-  else if (texte && INSTITUTION.test(sansAccents(texte))) trouves.push({ source, texte, sigle: false });
+  else if (estNom(texte)) trouves.push({ source, texte, sigle: false });
   for (const s of sigles) trouves.push({ source, texte: s, sigle: true });
   return trouves;
 }
@@ -49,7 +53,7 @@ const comparable = (texte: string) =>
 function candidat(source: SourceNom, brut: string): { source: SourceNom; texte: string } | null {
   const texte = nettoyer(brut.replace(/\([^)]*\)/g, " "));
   const mots = texte.split(" ").length;
-  return texte.length >= 3 && mots <= 6 && !estSigle(texte) && !INSTITUTION.test(sansAccents(texte)) ? { source, texte } : null;
+  return texte.length >= 3 && mots <= 6 && !TITRES_GENERIQUES.test(texte) && !estSigle(texte) && !INSTITUTION.test(sansAccents(texte)) ? { source, texte } : null;
 }
 
 /** Relève, sur la page d'accueil, les façons dont le site nomme l'institution. */

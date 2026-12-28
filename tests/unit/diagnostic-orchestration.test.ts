@@ -67,6 +67,41 @@ describe("diagnostiquer", () => {
     expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "introuvable" });
   });
 
+  it("laisse le temps à un site lent, et lit les actualités avant les liens", async () => {
+    const { dep, appels } = dependances(page(200));
+    const delais: number[] = [];
+    const lire = async (url: URL, options: OptionsLecture) => {
+      delais.push(options.delaiMs);
+      return dep.lire(url, options);
+    };
+    await diagnostiquer("exemple.cm", { ...dep, lire });
+    expect(delais[0]).toBeGreaterThan(11_000);
+    expect(delais[1]).toBeGreaterThan(5_900);
+    expect(appels.lectures[1]).toMatch(/^GET /);
+  });
+
+  it("un site suspendu ou en maintenance est signalé, sans constat", async () => {
+    const attente = [
+      page(200, "text/html", "<title>PlanetHoster - Suspendu</title><body>LE SITE INTERNET REVIENT DANS LES PLUS BREFS DÉLAIS.</body>"),
+      page(403, "text/html", "<title>Account Suspended</title><body>Contact your hosting provider.</body>"),
+      page(503, "text/html", "<title>Maintenance</title><body>Site en maintenance. Revenez dans une minute.</body>"),
+      page(503, "text/html", "<title>Maintenance</title><body>Briefly unavailable for scheduled maintenance. Check back in a minute.</body>"),
+    ];
+    for (const accueil of attente) {
+      const { dep, appels } = dependances(accueil);
+      expect(await diagnostiquer("exemple.cm", dep)).toEqual({ statut: "erreur", message: "suspendu" });
+      expect(appels.lectures).toHaveLength(1);
+    }
+  });
+
+  it("une vraie page qui parle de maintenance ou de suspension est analysée", async () => {
+    const longue = `<title>Institut de maintenance</title><body>${"Formation en maintenance industrielle, cours suspendus vendredi. ".repeat(8)}</body>`;
+    for (const corps of [longue, "<title>Institut de maintenance industrielle</title><body><div id=app></div></body>"]) {
+      const { dep } = dependances(page(200, "text/html", corps));
+      expect(await diagnostiquer("exemple.cm", dep)).toMatchObject({ statut: "ok" });
+    }
+  });
+
   it("un DNS lent a droit à un deuxième essai", async () => {
     const { dep } = dependances(page(200));
     let essais = 0;

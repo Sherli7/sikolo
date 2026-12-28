@@ -13,19 +13,27 @@ export type Extraits = {
   reseaux: { plateforme: Plateforme; href: string; vide: boolean }[];
   liensInternes: URL[];
   texteVisible: number;
+  /** Page d'attente de l'hébergeur ou du site : suspendu, en maintenance. */
+  enAttente: boolean;
 };
+
+/** En dessous, la page n'a presque pas de texte : vide, d'attente, ou affichée par JavaScript. */
+export const TEXTE_MINIMUM = 200;
+
+const ATTENTE = /\bsuspend(u|ue|ed)\b|\b(en|under|scheduled|mode) maintenance\b|\bmaintenance (en cours|mode)\b/i;
 
 const LIENS_INTERNES_MAX = 10;
 
-/** Indices d'une plateforme, dans l'adresse ou, pour une icône sans lien, dans sa classe, son titre ou son image. */
-const PLATEFORMES: [Plateforme, RegExp][] = [
-  ["facebook", /facebook\.com|fb\.com|\bfacebook\b/i],
-  ["instagram", /instagram\.com|\binstagram\b/i],
-  ["linkedin", /linkedin\.com|\blinkedin\b/i],
-  ["x", /twitter\.com|\bx\.com|\btwitter\b/i],
-  ["youtube", /youtube\.com|youtu\.be|\byoutube\b/i],
-  ["tiktok", /tiktok\.com|\btiktok\b/i],
-  ["whatsapp", /wa\.me|whatsapp\.com|\bwhatsapp\b/i],
+/** Domaines de chaque plateforme, et mot qui la désigne sur une icône sans lien (classe, titre ou image). */
+const PLATEFORMES: { plateforme: Plateforme; domaines: string[]; icone: RegExp }[] = [
+  { plateforme: "facebook", domaines: ["facebook.com", "fb.com", "fb.me"], icone: /facebook\.com|\bfacebook\b/i },
+  { plateforme: "instagram", domaines: ["instagram.com"], icone: /\binstagram\b/i },
+  { plateforme: "linkedin", domaines: ["linkedin.com"], icone: /\blinkedin\b/i },
+  { plateforme: "x", domaines: ["twitter.com", "x.com"], icone: /\bx\.com|\btwitter\b/i },
+  { plateforme: "youtube", domaines: ["youtube.com", "youtu.be"], icone: /\byoutube\b/i },
+  { plateforme: "tiktok", domaines: ["tiktok.com"], icone: /\btiktok\b/i },
+  // « WhatsApp Image 2025… » est le nom des photos reçues par WhatsApp, pas une icône.
+  { plateforme: "whatsapp", domaines: ["wa.me", "whatsapp.com"], icone: /\bwhatsapp\b(?![-_ ]*(image|video))/i },
 ];
 
 const LANGUES = /^(english|français|francais|en|fr|anglais)$/i;
@@ -44,14 +52,32 @@ function estVide(href: string | undefined): boolean {
   return h === "" || h === "#" || /^javascript:/i.test(h);
 }
 
-function plateformeDe(lien: HTMLElement, href: string): Plateforme | null {
-  const indices = estVide(href)
-    ? [lien.getAttribute("class"), lien.getAttribute("title"), lien.getAttribute("aria-label"), lien.text,
-       ...lien.querySelectorAll("img, svg, i").flatMap((i) => [i.getAttribute("alt"), i.getAttribute("src"), i.getAttribute("class")])]
-        .filter(Boolean)
-        .join(" ")
-    : href;
-  return PLATEFORMES.find(([, motif]) => motif.test(indices))?.[0] ?? null;
+function plateformeDuDomaine(hote: string): Plateforme | null {
+  return PLATEFORMES.find(({ domaines }) => domaines.some((d) => hote === d || hote.endsWith(`.${d}`)))?.plateforme ?? null;
+}
+
+/** Réseau social visé par un lien : reconnu à son domaine, jamais à un mot de l'adresse ; pour une icône sans lien, à son apparence. */
+function reseauDe(lien: HTMLElement, href: string, base: URL): { plateforme: Plateforme; href: string } | null {
+  if (estVide(href)) {
+    const indices = [lien.getAttribute("class"), lien.getAttribute("title"), lien.getAttribute("aria-label"), lien.text,
+      ...lien.querySelectorAll("img, svg, i").flatMap((i) => [i.getAttribute("alt"), i.getAttribute("src"), i.getAttribute("class")])]
+      .filter(Boolean)
+      .join(" ");
+    const plateforme = PLATEFORMES.find(({ icone }) => icone.test(indices))?.plateforme;
+    return plateforme ? { plateforme, href } : null;
+  }
+  // « www.facebook.com/x » sans protocole : le navigateur y voit une page du site ; gardé tel quel, il sera déclaré cassé.
+  const sansProtocole = /^[\w.-]+(?=\/|$)/.exec(href.trim())?.[0].toLowerCase();
+  const malEcrit = sansProtocole ? plateformeDuDomaine(sansProtocole) : null;
+  if (malEcrit) return { plateforme: malEcrit, href };
+  let url: URL;
+  try {
+    url = new URL(href, base);
+  } catch {
+    return null;
+  }
+  const plateforme = /^https?:$/.test(url.protocol) ? plateformeDuDomaine(url.hostname) : null;
+  return plateforme ? { plateforme, href: url.href } : null;
 }
 
 /** Relève dans le HTML de la page d'accueil ce que le diagnostic express sait constater. */
@@ -66,9 +92,9 @@ export function extraire(html: string, base: URL): Extraits {
   const reseaux: Extraits["reseaux"] = [];
   for (const a of liens) {
     const href = a.getAttribute("href") ?? "";
-    const plateforme = plateformeDe(a, href);
-    if (plateforme && !reseaux.some((r) => r.plateforme === plateforme && r.href === href)) {
-      reseaux.push({ plateforme, href, vide: estVide(href) });
+    const reseau = reseauDe(a, href, base);
+    if (reseau && !reseaux.some((r) => r.plateforme === reseau.plateforme && r.href === reseau.href)) {
+      reseaux.push({ ...reseau, vide: estVide(href) });
     }
   }
 
@@ -96,9 +122,11 @@ export function extraire(html: string, base: URL): Extraits {
 
   const corps = doc.querySelector("body") ?? doc;
   corps.querySelectorAll("script, style, noscript, template").forEach((el) => el.remove());
+  const titre = texte(doc.querySelector("title"));
+  const visible = texte(corps) ?? "";
 
   return {
-    titre: texte(doc.querySelector("title")),
+    titre,
     description: doc.querySelector('meta[name="description" i]')?.getAttribute("content")?.trim() || null,
     langue: doc.querySelector("html")?.getAttribute("lang")?.trim() || null,
     versionsLinguistiques: hreflangs.size > 0 ? hreflangs.size : lienDeLangue ? 2 : 0,
@@ -116,6 +144,7 @@ export function extraire(html: string, base: URL): Extraits {
     },
     reseaux,
     liensInternes,
-    texteVisible: corps.text.replace(/\s+/g, " ").trim().length,
+    texteVisible: visible.length,
+    enAttente: visible.length < TEXTE_MINIMUM && ATTENTE.test(`${titre ?? ""} ${visible}`),
   };
 }

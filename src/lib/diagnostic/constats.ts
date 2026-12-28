@@ -1,4 +1,4 @@
-import type { Extraits, Plateforme } from "./extraction";
+import { TEXTE_MINIMUM, type Extraits, type Plateforme } from "./extraction";
 import type { Lecture } from "./lecture";
 import type { LienVerifie } from "./verification";
 
@@ -20,9 +20,9 @@ export type EntreeConstats = {
   internes: LienVerifie[];
 };
 
-const TEXTE_MINIMUM = 200;
 const POIDS_MAX_KO = 500;
-const TITRES_GENERIQUES = /^(accueil|home|homepage|page d['’]accueil|bienvenue|welcome|index|untitled|document|sans titre)$/i;
+/** Titres passe-partout, qui ne nomment pas l'institution. */
+export const TITRES_GENERIQUES = /^(accueil|home|homepage|page d['’]accueil|bienvenue|welcome|index|untitled|document|sans titre)$/i;
 
 const CRITERES: Record<Aspect, Critere> = {
   connexion: "coherence_standards",
@@ -66,7 +66,7 @@ export function etablirConstats({ urlSaisie, lecture, extraits: e, reseaux, inte
   ajouter("telephone", e.viewport ? "telephone.adapte" : "telephone.non_adapte", e.viewport ? "appui" : "limite");
 
   if (e.texteVisible < TEXTE_MINIMUM) {
-    // Contenu affiché par JavaScript : ce qui dépend du contenu n'a pas pu être vu.
+    // Presque pas de texte, ou contenu affiché par JavaScript : ce qui dépend du contenu n'a pas pu être vu.
     for (const aspect of ["images", "coordonnees", "reseaux", "liens"] as const) ajouter(aspect, "contenu_javascript", "non_verifie");
   } else {
     if (e.images.total === 0) ajouter("images", "images.aucune", "a_noter");
