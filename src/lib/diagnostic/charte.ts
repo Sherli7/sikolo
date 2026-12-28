@@ -79,12 +79,47 @@ const estColoree = (c: string) => {
   return s >= 0.15 && l >= 0.08 && l <= 0.95;
 };
 
+const LONGUEUR_VALEUR = 500;
+const LONGUEUR_FACE = 2_000;
+const CSS_DE_LA_PAGE_MAX = 300_000;
+
+/**
+ * Règles CSS `{ sélecteur, corps }` en un seul passage, sans expression régulière sur le texte entier :
+ * une feuille piégée (300 Ko sans accolade, `url(url(…`) ne doit pas bloquer le serveur.
+ * Les blocs imbriqués (`@media x { a { … } }`) donnent la règle intérieure.
+ */
+function regles(texte: string): { selecteur: string; corps: string }[] {
+  const trouvees: { selecteur: string; corps: string }[] = [];
+  for (const morceau of texte.split("}")) {
+    const ouverture = morceau.lastIndexOf("{");
+    if (ouverture < 0) continue;
+    const avant = morceau.slice(0, ouverture);
+    const debut = Math.max(avant.lastIndexOf("{"), avant.lastIndexOf(";")) + 1;
+    trouvees.push({ selecteur: avant.slice(debut).trim(), corps: morceau.slice(ouverture + 1) });
+  }
+  return trouvees;
+}
+
+/** Déclarations `propriété: valeur` d'un corps de règle ; la valeur est tronquée à `max` caractères. */
+function declarations(corps: string, max = LONGUEUR_VALEUR): [string, string][] {
+  const trouvees: [string, string][] = [];
+  for (const d of corps.split(";")) {
+    const deuxPoints = d.indexOf(":");
+    if (deuxPoints < 0 || deuxPoints > 200) continue;
+    const propriete = d.slice(0, deuxPoints).trim().toLowerCase();
+    if (propriete.length > 64 || !/^[\w-]+$/.test(propriete)) continue;
+    trouvees.push([propriete, d.slice(deuxPoints + 1, deuxPoints + 1 + max).trim()]);
+  }
+  return trouvees;
+}
+
 /** Couleurs de la charte : `theme-color` d'abord, puis les plus fréquentes des propriétés de couleur. */
 export function couleursDe(css: string[], couleurTheme: string | null): { principale: string | null; secondaires: string[] } {
   const frequences = new Map<string, number>();
-  for (const texte of css) {
-    for (const [, propriete, valeur] of texte.matchAll(/([\w-]+)\s*:\s*([^;{}]+)/g)) {
-      if (!PROPRIETES_COULEUR.test(propriete)) continue;
+  for (const { corps } of css.flatMap(regles)) {
+    for (const [propriete, valeur] of declarations(corps)) {
+      // La palette par défaut de WordPress figure sur toutes ses pages : ce n'est pas la charte du site.
+      if (!PROPRIETES_COULEUR.test(propriete) || propriete.startsWith("--wp--preset--")) continue;
       for (const [jeton] of valeur.matchAll(/#[0-9a-f]{3,8}\b|(?:rgb|hsl)a?\([^)]*\)/gi)) {
         const c = lireCouleur(jeton);
         if (c && estColoree(c)) frequences.set(c, (frequences.get(c) ?? 0) + 1);
@@ -115,18 +150,19 @@ const generiqueDe = (valeur: string): "serif" | "sans-serif" => (/(^|[,\s])serif
 /** Police propre au site : nom, fichier à télécharger (ou feuille Google Fonts à lire d'abord) et famille générique de repli. */
 export function policeDe(css: string[], base: URL): { nom: string | null; fichier: URL | null; generique: "serif" | "sans-serif" } {
   const texte = css.join("\n");
-  const sansFaces = texte.replace(/@font-face\s*\{[^}]*\}/gi, "");
-  const declarations = [...sansFaces.matchAll(/([^{}]*)\{([^{}]*)\}/g)].flatMap(([, selecteur, corps]) =>
-    [...corps.matchAll(/font-family\s*:\s*([^;}]+)/gi)].map(([, valeur]) => ({ selecteur: selecteur.trim(), valeur })),
-  );
+  const toutes = regles(texte);
+  const estFace = (selecteur: string) => selecteur.toLowerCase() === "@font-face";
+  const usages = toutes
+    .filter((r) => !estFace(r.selecteur))
+    .flatMap(({ selecteur, corps }) => declarations(corps).filter(([p]) => p === "font-family").map(([, valeur]) => ({ selecteur, valeur })));
 
-  const duCorps = declarations.find(
+  const duCorps = usages.find(
     (d) => d.selecteur.split(",").some((s) => /^(body|html)$/i.test(s.trim())) && familles(d.valeur).some(estPropre),
   );
   let choisie = duCorps;
   if (!choisie) {
     const compte = new Map<string, { n: number; valeur: string }>();
-    for (const d of declarations) {
+    for (const d of usages) {
       const f = familles(d.valeur).find(estPropre);
       if (f) compte.set(f, { n: (compte.get(f)?.n ?? 0) + 1, valeur: compte.get(f)?.valeur ?? d.valeur });
     }
@@ -137,17 +173,23 @@ export function policeDe(css: string[], base: URL): { nom: string | null; fichie
   const nom = choisie ? (familles(choisie.valeur).find(estPropre) ?? null) : null;
   if (!nom) return { nom: null, fichier: null, generique };
 
-  const faces = [...texte.matchAll(/@font-face\s*\{([^}]*)\}/gi)]
-    .map(([, corps]) => corps)
-    .filter((corps) => familles(/font-family\s*:\s*([^;]+)/i.exec(corps)?.[1] ?? "")[0]?.toLowerCase() === nom.toLowerCase());
-  const normale = (corps: string) => !/font-weight\s*:/i.test(corps) || /font-weight\s*:\s*(400|normal)\b/i.test(corps);
-  const candidats = [...faces.filter(normale), ...faces.filter((f) => !normale(f))].flatMap((corps) =>
-    [...(/src\s*:\s*([^;]+)/i.exec(corps)?.[1] ?? "").matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)\s*(?:format\(\s*["']?([\w-]+)["']?\s*\))?/gi)].map(
-      ([, adresse, format]) => ({ adresse, format: (format ?? /\.(woff2|woff|ttf|otf)(\?|#|$)/i.exec(adresse)?.[1] ?? "").toLowerCase().replace("ttf", "truetype").replace("otf", "opentype") }),
-    ),
+  const faces = toutes
+    .filter((r) => estFace(r.selecteur))
+    .map((r) => new Map(declarations(r.corps.slice(0, LONGUEUR_FACE), LONGUEUR_FACE)))
+    .filter((d) => familles(d.get("font-family") ?? "")[0]?.toLowerCase() === nom.toLowerCase());
+  const candidats = faces.flatMap((d) =>
+    [...(d.get("src") ?? "").matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)\s*(?:format\(\s*["']?([\w-]+)["']?\s*\))?/gi)].map(([, adresse, format]) => ({
+      adresse,
+      format: (format ?? /\.(woff2|woff|ttf|otf)(\?|#|$)/i.exec(adresse)?.[1] ?? "").toLowerCase().replace("ttf", "truetype").replace("otf", "opentype"),
+      // Sous-ensemble latin d'abord (les polices découpées par alphabet listent souvent le cyrillique avant), puis graisse normale.
+      latin: couvreLatin(d.get("unicode-range")),
+      normale: !d.has("font-weight") || /^(400|normal)\b/i.test(d.get("font-weight") ?? ""),
+    })),
   );
   const rang = (f: string) => (ORDRE_FORMATS.indexOf(f) === -1 ? ORDRE_FORMATS.length : ORDRE_FORMATS.indexOf(f));
-  const meilleur = candidats.filter((c) => !c.adresse.startsWith("data:")).sort((a, b) => rang(a.format) - rang(b.format))[0];
+  const meilleur = candidats
+    .filter((c) => !c.adresse.startsWith("data:"))
+    .sort((a, b) => Number(b.latin) - Number(a.latin) || rang(a.format) - rang(b.format) || Number(b.normale) - Number(a.normale))[0];
   const google = /url\(\s*["']?(https:\/\/fonts\.googleapis\.com\/css[^"')]*)/i.exec(texte)?.[1] ?? /@import\s+["'](https:\/\/fonts\.googleapis\.com\/css[^"']*)/i.exec(texte)?.[1];
   let fichier: URL | null = null;
   try {
@@ -156,6 +198,18 @@ export function policeDe(css: string[], base: URL): { nom: string | null; fichie
     fichier = null;
   }
   return { nom, fichier: fichier && /^https?:$/.test(fichier.protocol) ? fichier : null, generique };
+}
+
+/** Vrai si la plage `unicode-range` (absente : tout) couvre les lettres latines de base. */
+function couvreLatin(plage: string | undefined): boolean {
+  if (!plage) return true;
+  return plage.split(",").some((r) => {
+    const m = /^\s*u\+([0-9a-f?]{1,6})(?:-([0-9a-f]{1,6}))?\s*$/i.exec(r);
+    if (!m) return false;
+    const debut = parseInt(m[1].replace(/\?/g, "0"), 16);
+    const fin = parseInt(m[2] ?? m[1].replace(/\?/g, "f"), 16);
+    return debut <= 0x41 && 0x7a <= fin;
+  });
 }
 
 function luminance(c: string): number {
@@ -194,6 +248,8 @@ export function sourcesCharte(html: string, base: URL): { feuilles: URL[]; logo:
     .filter((l) => (l.getAttribute("rel") ?? "").toLowerCase().split(/\s+/).includes("stylesheet"))
     .map((l) => adresse(l.getAttribute("href")))
     .filter((u): u is URL => u !== null)
+    // Les feuilles du cœur de WordPress et de ses extensions ne portent pas la charte du site : on lit celles du thème.
+    .filter((u) => !/\/wp-includes\/|\/wp-content\/plugins\//i.test(u.pathname))
     .slice(0, FEUILLES_MAX);
 
   const sansAccents = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -209,7 +265,9 @@ export function sourcesCharte(html: string, base: URL): { feuilles: URL[]; logo:
   const css = [
     ...doc.querySelectorAll("style").map((s) => s.text),
     ...doc.querySelectorAll("[style]").map((e) => `x{${e.getAttribute("style")}}`),
-  ].join("\n");
+  ]
+    .join("\n")
+    .slice(0, CSS_DE_LA_PAGE_MAX);
 
   return {
     feuilles,

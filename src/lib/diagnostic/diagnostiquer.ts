@@ -50,6 +50,18 @@ const LIENS_MAX = 20;
 const TAILLE_FEUILLE = 300_000;
 const TAILLE_POLICE = 300_000;
 const TAILLE_LOGO = 200_000;
+const CHARTE_VIDE: Charte = { principale: null, secondaires: [], police: { nom: null, dataUrl: null, generique: "sans-serif" }, logo: null };
+const CONTENU_VIDE: ContenuSite = { nom: null, description: null, menu: [], actualites: [], email: null, telephone: null };
+
+/** Textes repris pour l'aperçu ; une panne imprévue les ôte sans faire échouer le diagnostic. */
+function contenuSur(html: string, nom: string | null): ContenuSite {
+  try {
+    return contenuDuSite(html, nom);
+  } catch (erreur) {
+    console.error("Diagnostic express : textes du site non relevés.", erreur);
+    return CONTENU_VIDE;
+  }
+}
 
 /** Type → adresse → essai permis → lecture de l'accueil → extraction → liens et charte → constats et aperçu. */
 export async function diagnostiquer(saisie: string, typeSaisi: string, dep: Dependances): Promise<ResultatDiagnostic> {
@@ -105,11 +117,20 @@ async function analyser(saisie: string, type: TypeSite, dep: Dependances): Promi
     return lecture.ok && lecture.statut < 400 ? lecture.corps : null;
   };
   // Charte : feuilles de style (CSS seulement), puis police et logo, vérifiés sur leurs octets. Un échec n'ôte que la partie concernée.
-  const lireCss = async (url: URL) => {
+  // Les adresses tirées de la page passent les mêmes règles que celle du visiteur : ports usuels, sans identifiants.
+  const sure = (url: URL | null) => {
+    if (!url) return null;
+    const n = normaliserAdresse(url.href, dep.hotesAutorises);
+    return n.ok ? n.url : null;
+  };
+  const lireCss = async (adresse: URL) => {
+    const url = sure(adresse);
+    if (!url) return null;
     const l = await lireDansLeBudget(url, "GET", TAILLE_FEUILLE);
     return l.ok && l.statut < 400 && (l.typeContenu === "" || /css/i.test(l.typeContenu)) ? l.corps : null;
   };
-  const lireFichier = async <T extends string>(url: URL | null, tailleMax: number, typeDe: (o: Buffer) => T | null) => {
+  const lireFichier = async <T extends string>(adresse: URL | null, tailleMax: number, typeDe: (o: Buffer) => T | null) => {
+    const url = sure(adresse);
     if (!url) return null;
     const l = await lireDansLeBudget(url, "GET", tailleMax, true);
     const type = l.ok && l.statut < 400 && l.donnees ? typeDe(l.donnees) : null;
@@ -123,12 +144,20 @@ async function analyser(saisie: string, type: TypeSite, dep: Dependances): Promi
     return adresse && URL.canParse(adresse, fichier) ? lireFichier(new URL(adresse, fichier), TAILLE_POLICE, typePolice) : null;
   };
   const lireCharte = async (): Promise<Charte> => {
-    const sources = sourcesCharte(accueil.corps, accueil.urlFinale);
-    const feuilles = (await Promise.all(sources.feuilles.map(lireCss))).filter((f): f is string => f !== null);
-    const css = [sources.css, ...feuilles];
-    const police = policeDe(css, accueil.urlFinale);
-    const [dataUrl, logo] = await Promise.all([lirePolice(police.fichier), lireFichier(sources.logo, TAILLE_LOGO, typeImage)]);
-    return { ...couleursDe(css, sources.couleurTheme), police: { nom: police.nom, dataUrl, generique: police.generique }, logo };
+    try {
+      const sources = sourcesCharte(accueil.corps, accueil.urlFinale);
+      // Le logo ne dépend pas des feuilles : il est lu pendant qu'elles arrivent.
+      const logo = lireFichier(sources.logo, TAILLE_LOGO, typeImage).catch(() => null);
+      const feuilles = (await Promise.all(sources.feuilles.map(lireCss))).filter((f): f is string => f !== null);
+      const css = [sources.css, ...feuilles];
+      const police = policeDe(css, accueil.urlFinale);
+      const [dataUrl, logoLu] = await Promise.all([lirePolice(police.fichier), logo]);
+      return { ...couleursDe(css, sources.couleurTheme), police: { nom: police.nom, dataUrl, generique: police.generique }, logo: logoLu };
+    } catch (erreur) {
+      // Une panne imprévue n'ôte que la charte : le diagnostic aboutit quand même.
+      console.error("Diagnostic express : charte non relevée.", erreur);
+      return CHARTE_VIDE;
+    }
   };
   const [[flux, plan], verifies, charte] = await Promise.all([
     Promise.all(sourcesActualisation(accueil.corps, accueil.urlFinale).map(lireSource)),
@@ -159,7 +188,7 @@ async function analyser(saisie: string, type: TypeSite, dep: Dependances): Promi
     type,
     constats,
     projection: projeter({ html: accueil.corps, base: accueil.urlFinale, constats, maintenant, type }),
-    contenu: contenuDuSite(accueil.corps, typeof nom.valeurs?.nom === "string" ? nom.valeurs.nom : null),
+    contenu: contenuSur(accueil.corps, typeof nom.valeurs?.nom === "string" ? nom.valeurs.nom : null),
     charte,
   };
 }

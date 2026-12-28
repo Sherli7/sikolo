@@ -7,13 +7,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { TYPES_SITE } from "@/lib/diagnostic/types-site";
 import { analyserSite, type EtatDiagnostic } from "./actions";
+import { envoyerSansEtat } from "./envoi";
 import { Resultat } from "./resultat";
 
 const ETAT_REPOS: EtatDiagnostic = { statut: "repos" };
+const ENVOYER = envoyerSansEtat(analyserSite);
 
 export function FormulaireDiagnostic() {
   const t = useTranslations("diagnostic.page");
-  const [etat, envoyer, enCours] = useActionState(analyserSite, ETAT_REPOS);
+  const [etat, envoyer, enCours] = useActionState<EtatDiagnostic, FormData>(ENVOYER, ETAT_REPOS);
   const champ = useRef<HTMLInputElement>(null);
   const champType = useRef<HTMLSelectElement>(null);
   const alerte = useRef<HTMLDivElement>(null);
@@ -30,7 +32,7 @@ export function FormulaireDiagnostic() {
 
   return (
     <div className="space-y-12">
-      <form key={JSON.stringify(etat)} action={envoyer} noValidate className="max-w-2xl space-y-4">
+      <form key={etat.envoi ?? 0} action={envoyer} noValidate className="max-w-2xl space-y-4">
         <div>
           <Label htmlFor="champ-adresse" className="text-base">
             {t("champ")}

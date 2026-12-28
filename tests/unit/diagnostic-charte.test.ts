@@ -78,3 +78,42 @@ describe("sourcesCharte", () => {
     expect(s.logo?.pathname).toBe("/img/logo.svg");
   });
 });
+
+describe("CSS hostile ou trompeur (relecture)", () => {
+  const vite = (f: () => unknown) => {
+    const debut = performance.now();
+    f();
+    return performance.now() - debut;
+  };
+
+  it("300 Ko de CSS piégé se lisent en moins de 200 ms", () => {
+    for (const piege of ["a".repeat(300_000), "a:".repeat(150_000), "url(".repeat(75_000), "rgb(".repeat(75_000), "@font-face{".repeat(27_000), "x{color:" + "rgb(".repeat(75_000)]) {
+      expect(vite(() => couleursDe([piege], null))).toBeLessThan(200);
+      expect(vite(() => policeDe([`body{font-family:P} @font-face{font-family:P;src:${piege}`], BASE))).toBeLessThan(200);
+    }
+  });
+
+  it("le CSS écrit dans la page est plafonné", () => {
+    expect(sourcesCharte(`<style>${"a{color:#c81e28}".repeat(40_000)}</style>`, BASE).css.length).toBeLessThanOrEqual(300_000);
+  });
+
+  it("la palette par défaut de WordPress n'est pas prise pour la charte du site", () => {
+    const wp = ":root{--wp--preset--color--vivid-red:#cf2e2e;--wp--preset--color--luminous-vivid-orange:#ff6900;--wp--preset--gradient--a:linear-gradient(#ff6900,#ff6900,#0693e3)}";
+    expect(couleursDe([wp, "a{color:#123c7a}"], null)).toEqual({ principale: "#123c7a", secondaires: [] });
+  });
+
+  it("les feuilles de WordPress et de ses extensions ne sont pas lues pour la charte", () => {
+    const s = sourcesCharte(
+      '<link rel="stylesheet" href="/wp-includes/css/dist/block-library/style.min.css"><link rel="stylesheet" href="/wp-content/plugins/x/a.css"><link rel="stylesheet" href="/wp-content/themes/t/style.css">',
+      BASE,
+    );
+    expect(s.feuilles.map((u) => u.pathname)).toEqual(["/wp-content/themes/t/style.css"]);
+  });
+
+  it("le sous-ensemble latin de la police est préféré aux autres alphabets", () => {
+    const css = `@font-face{font-family:Inter;src:url(/i-cyr.woff2) format("woff2");unicode-range:U+0400-045F}
+      @font-face{font-family:Inter;src:url(/i-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131}
+      body{font-family:Inter,sans-serif}`;
+    expect(policeDe([css], BASE).fichier?.pathname).toBe("/i-lat.woff2");
+  });
+});

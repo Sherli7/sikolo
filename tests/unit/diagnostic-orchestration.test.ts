@@ -222,6 +222,26 @@ describe("type de site et charte", () => {
     expect(r.charte).toEqual({ principale: "#2e7d6b", secondaires: [], police: { nom: null, dataUrl: null, generique: "sans-serif" }, logo: null });
   });
 
+  it("un fichier de charte sur un port inhabituel n'est pas demandé", async () => {
+    const lus: string[] = [];
+    const d = depCharte({});
+    const accueil = page(200, "text/html; charset=utf-8", ACCUEIL_CHARTE.replace("/s.css", "http://autre.cm:25/s.css").replace("/logo.png", "http://x:y@autre.cm/logo.png"));
+    await diagnostiquer("exemple.cm", "entreprise", { ...d, lire: async (url: URL, o: OptionsLecture) => (lus.push(url.href), url.href === "https://exemple.cm/" ? accueil : d.lire(url, o)) });
+    expect(lus.filter((u) => u.includes("autre.cm"))).toEqual([]);
+  });
+
+  it("une panne dans la lecture de la charte n'ôte que la charte", async () => {
+    const accueil = page(200, "text/html; charset=utf-8", ACCUEIL_CHARTE);
+    const d = depCharte({});
+    // Une feuille dont la lecture lève une exception imprévue.
+    const r = await diagnostiquer("exemple.cm", "entreprise", { ...d, lire: async (url: URL, o: OptionsLecture) => {
+      if (url.pathname === "/s.css") throw new Error("imprévu");
+      return url.href === "https://exemple.cm/" ? accueil : d.lire(url, o);
+    } });
+    if (r.statut !== "ok") throw new Error(r.statut);
+    expect(r.charte).toEqual({ principale: null, secondaires: [], police: { nom: null, dataUrl: null, generique: "sans-serif" }, logo: null });
+  });
+
   it("une feuille qui n'est pas du CSS est ignorée", async () => {
     const r = await diagnostiquer("exemple.cm", "entreprise", depCharte({ "/s.css": () => page(200, "text/html", "<p style='color:#c81e28'>Erreur</p>") }));
     if (r.statut !== "ok") throw new Error(r.statut);
