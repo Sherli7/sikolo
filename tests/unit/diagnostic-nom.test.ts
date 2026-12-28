@@ -63,6 +63,18 @@ describe("constatNom", () => {
     expect(juger(html)).toMatchObject({ cle: "nom.coherent", appreciation: "appui", valeurs: { nom: "GPE CAMEROUN", sources: "titre,logo" } });
   });
 
+  it("« Accueil » dans le titre et sur le logo n'est pas un nom", () => {
+    const html = page({ titre: "Accueil | Université Cheikh Anta Diop de Dakar", corps: '<header><img src="/logo.jpg" alt="Accueil"></header>' });
+    expect(juger(html)).toMatchObject({ cle: "nom.une_source", valeurs: { nom: "Université Cheikh Anta Diop de Dakar" } });
+  });
+
+  it("une devise qui cite le mot « université » n'est pas un nom", () => {
+    for (const devise of ["Le trésor de la société c&#039;est son université", "Votre université au cœur de l’Afrique", "Une université tournée vers l’avenir"]) {
+      expect(juger(page({ titre: `Université de Dschang &#8211; ${devise}` })), devise).toMatchObject({ cle: "nom.une_source", valeurs: { nom: "Université de Dschang" } });
+    }
+    expect(juger(page({ titre: "Université de l’Est" }))).toMatchObject({ valeurs: { nom: "Université de l’Est" } });
+  });
+
   it("une phrase en capitales vue une seule fois n'est pas prise pour un nom", () => {
     expect(juger(page({ titre: "BIENVENUE SUR NOTRE SITE" }))).toMatchObject({ cle: "nom.non_releve" });
   });

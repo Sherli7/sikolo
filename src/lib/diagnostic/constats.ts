@@ -22,7 +22,8 @@ export type EntreeConstats = {
 
 const TEXTE_MINIMUM = 200;
 const POIDS_MAX_KO = 500;
-const TITRES_GENERIQUES = /^(accueil|home|homepage|page d['’]accueil|bienvenue|welcome|index|untitled|document|sans titre)$/i;
+/** Titres passe-partout, qui ne nomment pas l'institution. */
+export const TITRES_GENERIQUES = /^(accueil|home|homepage|page d['’]accueil|bienvenue|welcome|index|untitled|document|sans titre)$/i;
 
 const CRITERES: Record<Aspect, Critere> = {
   connexion: "coherence_standards",
