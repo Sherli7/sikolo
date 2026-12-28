@@ -104,6 +104,6 @@ async function analyser(saisie: string, dep: Dependances): Promise<ResultatDiagn
     adresse: adresse.url.href,
     analyseLe: maintenant.toISOString(),
     constats,
-    projection: projeter({ html: accueil.corps, base: accueil.urlFinale, constats, maintenant }),
+    projection: projeter({ html: accueil.corps, base: accueil.urlFinale, constats, maintenant, type: "enseignement" }),
   };
 }

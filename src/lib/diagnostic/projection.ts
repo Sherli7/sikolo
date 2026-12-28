@@ -1,36 +1,22 @@
 import { parse } from "node-html-parser";
 import type { Constat } from "./constats";
+import { PLANS, type Repere, type TypeSite } from "./types-site";
 
 export type Zone = "ou_suis_je" | "offre" | "nouveautes" | "chemins" | "ouverture";
 export type Marquage = "present" | "a_ameliorer" | "non_releve";
-export type ElementCible = { zone: Zone; cle: string; marquage: Marquage; valeurs?: Record<string, string | number> };
+/** `extrait` : intitulé du lien ou du titre du site qui a fait repérer l'élément. */
+export type ElementCible = { zone: Zone; cle: string; marquage: Marquage; valeurs?: Record<string, string | number>; extrait?: string };
 
 const JOUR_MS = 86_400_000;
 const FRAICHEUR_JOURS = 90;
 const AVANCE_MAX_JOURS = 30;
 const MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];
 
-/** Mots-clés cherchés dans les liens et les titres de la page (texte sans accents, en minuscules). */
-const MOTS: Record<string, RegExp> = {
-  presentation: /presentation|a propos|about|mot du (recteur|directeur|president)|historique|qui sommes[- ]nous/,
-  // Élargis aux structures qui ne sont pas des universités (programmes de formation, centres) : pôles, filiales, antennes.
-  composantes: /\bfacultes?\b|\becoles?\b|\binstituts?\b|departements?|etablissements|composantes|\bpoles?\b|antennes?|faculties|schools/,
-  formations: /\bformations?\b|filieres?|\bprogrammes?\b|\bcycles?\b|\blicences?\b|\bmasters?\b|diplomes?|\bprograms?\b|\bcourses\b/,
-  actualites: /actualites?|\bactus?\b|\bnews\b|agenda|evenements?|\bcommuniques?\b/,
+/** Mots-clés communs à tous les types (texte sans accents, en minuscules). */
+const MOTS = {
+  actualites: /actualites?|\bactus?\b|\bnews\b|agenda|evenements?|\bcommuniques?\b|\bblog\b|nouveautes/,
   plan_du_site: /plan[- ]du[- ]site|sitemap/,
   acces: /plan d.acces|localisation|nous trouver|acces au campus|itineraire|how to find/,
-  international: /international|cooperation|partenariats?|partenaires (etrangers|internationaux)|mobilite|\benglish\b/,
-  debouches: /orientation|debouches?|insertion|carrieres?|\bemplois?\b(?!\s+du\s+temps)|\bstages?\b|alumni|careers?/,
-  vie_etudiante: /vie[- ]etudiante|vie[- ](de|sur le)[- ]campus|associations? (etudiantes?|des etudiants)|logement|restauration|\bauditeurs?\b|\bapprenants?\b|\bparticipants?\b|\bstagiaires?\b|student life/,
-  inscription: /inscriptions?|candidatures?|admissions?|concours|\bapply\b/,
-  // Pas « médiathèque » : sur les sites relevés, c'est une galerie de photos et de vidéos.
-  bibliotheque: /bibliotheque|catalogue|library/,
-};
-
-/** Faux amis : « Inscription à la newsletter » n'est pas une inscription en ligne, un catalogue de formations n'est pas une bibliothèque. */
-const EXCLUS: Record<string, RegExp> = {
-  inscription: /newsletter|lettre d.information|infolettre/,
-  bibliotheque: /catalogue des (formations|programmes|cours)/,
 };
 
 const sansAccents = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -70,10 +56,10 @@ function dateLaPlusRecente(texte: string, horodatages: string[], maintenant: Dat
 }
 
 /**
- * Situe la page d'accueil par rapport au plan cible d'un site institutionnel (quatre questions de Hardy et Palermo,
+ * Situe la page d'accueil par rapport au plan cible de son type de site (quatre questions de Hardy et Palermo,
  * fonctions de la grille de Kosmos). Ce qui n'est pas repéré est « non relevé », jamais « absent ».
  */
-export function projeter({ html, base, constats, maintenant }: { html: string; base: URL; constats: Constat[]; maintenant: Date }): ElementCible[] {
+export function projeter({ html, base, constats, maintenant, type }: { html: string; base: URL; constats: Constat[]; maintenant: Date; type: TypeSite }): ElementCible[] {
   const doc = parse(html, { comment: false });
   const a = (cle: string) => constats.some((c) => c.cle === cle);
   const dependDuJavascript = a("contenu_javascript");
@@ -100,11 +86,28 @@ export function projeter({ html, base, constats, maintenant }: { html: string; b
       return (u.pathname + u.search).replace(/[-_/.?=&+]+/g, " ");
     }
   };
+  const propre = (t: string) => t.replace(/\s+/g, " ").trim();
+  const domaine = (href: string | undefined) => {
+    try {
+      return new URL(href ?? "", base).hostname.replace(/^www\./, "");
+    } catch {
+      return "";
+    }
+  };
   const cibles = [
-    ...liens.map((l) => sansAccents(`${l.text} ${l.getAttribute("title") ?? ""} ${l.getAttribute("aria-label") ?? ""} ${chemin(l.getAttribute("href"))}`)),
-    ...doc.querySelectorAll("h1, h2, h3").map((h) => sansAccents(h.text)),
+    ...liens.map((l) => ({
+      texte: sansAccents(`${l.text} ${l.getAttribute("title") ?? ""} ${l.getAttribute("aria-label") ?? ""} ${chemin(l.getAttribute("href"))}`),
+      intitule: propre(l.text) || propre(l.getAttribute("title") ?? "") || propre(l.getAttribute("aria-label") ?? ""),
+      domaine: domaine(l.getAttribute("href")),
+    })),
+    ...doc.querySelectorAll("h1, h2, h3").map((h) => ({ texte: sansAccents(h.text), intitule: propre(h.text), domaine: "" })),
   ];
-  const trouve = (cle: string) => cibles.some((t) => MOTS[cle].test(t) && !EXCLUS[cle]?.test(t));
+  /** Premier lien ou titre qui répond au repère ; son intitulé est repris dans l'aperçu. */
+  const reperer = ({ mots, exclus, domaines }: Repere) =>
+    cibles.find((c) => (mots.test(c.texte) && !exclus?.test(c.texte)) || (domaines?.includes(c.domaine) ?? false));
+  const commun = (cle: keyof typeof MOTS): Repere => ({ cle, mots: MOTS[cle] });
+  const trouve = (cle: keyof typeof MOTS) => reperer(commun(cle)) !== undefined;
+  const coupe = (t: string) => (t.length > 60 ? `${t.slice(0, 59).trimEnd()}…` : t);
   const anglais =
     doc.querySelectorAll("link[hreflang]").some((l) => /^en\b/i.test(l.getAttribute("hreflang") ?? "")) ||
     liens.some((l) => /^(en|eng|english|anglais|version anglaise)$/i.test(l.text.trim()) || /^\/en(\/|$)/.test(interne(l.getAttribute("href"))?.pathname ?? ""));
@@ -127,14 +130,17 @@ export function projeter({ html, base, constats, maintenant }: { html: string; b
   const derniere = dateLaPlusRecente(sansAccents(corps.structuredText), horodatages, maintenant);
 
   const p = (ok: boolean): Marquage => (ok ? "present" : "non_releve");
-  const elements: [Zone, string, Marquage, Record<string, string | number>?][] = [
+  const repere = (zone: Zone, r: Repere): [Zone, string, Marquage, undefined, string?] => {
+    const vu = reperer(r);
+    return [zone, r.cle, p(vu !== undefined), undefined, vu?.intitule ? coupe(vu.intitule) : undefined];
+  };
+  const plan = PLANS[type];
+  const elements: [Zone, string, Marquage, Record<string, string | number>?, string?][] = [
     ["ou_suis_je", "nom", a("moteurs.sans_titre") ? "non_releve" : a("moteurs.titre_generique") ? "a_ameliorer" : "present"],
     ["ou_suis_je", "logo", p(logo)],
     ["ou_suis_je", "langues", !a("langue.absente") && anglais ? "present" : !a("langue.absente") || anglais ? "a_ameliorer" : "non_releve"],
-    ["offre", "presentation", p(trouve("presentation"))],
-    ["offre", "composantes", p(trouve("composantes"))],
-    ["offre", "formations", p(trouve("formations"))],
-    ["nouveautes", "actualites", p(trouve("actualites"))],
+    ...plan.offre.map((r) => repere("offre", r)),
+    repere("nouveautes", commun("actualites")),
     [
       "nouveautes",
       "date_recente",
@@ -143,18 +149,14 @@ export function projeter({ html, base, constats, maintenant }: { html: string; b
     ],
     ["chemins", "menu", p(menu)],
     ["chemins", "recherche", p(recherche)],
-    ["chemins", "plan_du_site", p(trouve("plan_du_site"))],
+    repere("chemins", commun("plan_du_site")),
     ["chemins", "contact_acces", coordonnees && acces ? "present" : coordonnees || acces ? "a_ameliorer" : "non_releve"],
-    ["ouverture", "international", p(trouve("international"))],
-    ["ouverture", "debouches", p(trouve("debouches"))],
-    ["ouverture", "vie_etudiante", p(trouve("vie_etudiante"))],
-    ["ouverture", "inscription", p(trouve("inscription"))],
-    ["ouverture", "bibliotheque", p(trouve("bibliotheque"))],
+    ...plan.ouverture.map((r) => repere("ouverture", r)),
     ["ouverture", "reseaux", a("reseaux.vides") || a("reseaux.casses") ? "a_ameliorer" : a("reseaux.valides") || a("reseaux.refuses") ? "present" : "non_releve"],
   ];
 
-  return elements.map(([zone, cle, marquage, valeurs]) => {
+  return elements.map(([zone, cle, marquage, valeurs, extrait]) => {
     const vu = dependDuJavascript && cle !== "nom" && cle !== "langues" ? "non_releve" : marquage;
-    return { zone, cle, marquage: vu, ...(valeurs && vu !== "non_releve" ? { valeurs } : {}) };
+    return { zone, cle, marquage: vu, ...(valeurs && vu !== "non_releve" ? { valeurs } : {}), ...(extrait && vu !== "non_releve" ? { extrait } : {}) };
   });
 }
