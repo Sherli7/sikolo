@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { avecPostgresLocal, DEMANDE_VALIDE } from "./client";
-import { creerDemande, PREFIXE_DEMANDE, supprimerDonneesDeTest as supprimerDemandesDeTest } from "./fabriques";
+import { avecPostgresLocal } from "./client";
+import { creerDemande, supprimerDonneesDeTest as supprimerDemandesDeTest } from "./fabriques";
 import { creerMembre, supprimerMembresDeTest, type MembreDeTest } from "./comptes";
 
 describe("demandes : périmètre, transitions, notes, purge", () => {

@@ -60,6 +60,11 @@ Les limites d'authentification de `supabase/config.jsonc` (`auth.rate_limit` : 1
 
 Tous les textes du site sont dans `messages/fr.json`. Ceux qui ne sont pas repris mot pour mot du mémoire sont listés dans [`docs/textes-reformules.md`](docs/textes-reformules.md).
 
+## Formulaire de contact et sécurité des pages
+
+- **Limite d'envois** : 5 demandes par visiteur et par heure, 100 au total. Le dépôt passe par la fonction `deposer_demande`, réservée au serveur : il faut `SUPABASE_SERVICE_ROLE_KEY` et `DIAGNOSTIC_SEL`. La reconnaissance du visiteur est fiable sur Vercel seulement.
+- **En-têtes de sécurité** : `src/lib/entetes-securite.ts`, envoyés avec toutes les pages. Toute nouvelle source extérieure (vidéo, carte, mesure d'audience) doit y être ajoutée, sinon le navigateur la bloque.
+
 ## Diagnostic express
 
 La page publique `/diagnostic-express` lit la page d'accueil d'un site (adresse saisie par le visiteur) et affiche des constats automatiques tirés de la grille d'analyse du site web : appui, limite, à noter ou non vérifié. Pas d'intelligence artificielle, rien d'enregistré sur l'adresse ni le résultat.

@@ -52,6 +52,8 @@ test("audit : observation, capture, modification, suppression, mission close", a
   await carte.getByRole("button", { name: "Joindre la capture" }).click();
   await expect(carte.getByRole("alert")).toHaveText("Seules les images PNG ou JPEG sont acceptées.");
   await expect(carte.getByRole("img")).toHaveCount(1);
+  // L’image vient du stockage : elle doit se charger malgré les règles de sécurité de la page.
+  await expect.poll(() => carte.getByRole("img").evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 
   // Une capture trop lourde, même après réduction, est refusée avec un message clair (pas d'écran d'erreur).
   await carte.getByLabel("Fichier (PNG ou JPEG)").setInputFiles({ name: "lourde.png", mimeType: "image/png", buffer: Buffer.alloc(5 * 1024 * 1024, 1) });
