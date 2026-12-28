@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import type { Appreciation, Constat } from "@/lib/diagnostic/constats";
 import type { ResultatDiagnostic } from "@/lib/diagnostic/diagnostiquer";
-import { PlanCible } from "./plan-cible";
+import { Apercu } from "./apercu";
 
 const APPRECIATIONS: Appreciation[] = ["appui", "limite", "a_noter", "non_verifie"];
 const HORS_CHAMP = ["editorial", "identite", "autresPages", "organisation"] as const;
@@ -98,10 +98,7 @@ export function Resultat({ resultat, refTitre }: Props) {
         ))}
       </ul>
 
-      <PlanCible
-        projection={resultat.projection}
-        dependDuJavascript={resultat.constats.some((c) => c.cle === "contenu_javascript")}
-      />
+      <Apercu resultat={resultat} />
 
       <section aria-labelledby="titre-hors-champ">
         <h2 id="titre-hors-champ" className="text-2xl font-semibold">{p("horsChamp.titre")}</h2>

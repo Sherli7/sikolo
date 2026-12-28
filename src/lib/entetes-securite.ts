@@ -10,7 +10,7 @@ export function entetesSecurite({ urlSupabase, developpement }: { urlSupabase: s
     `script-src 'self' 'unsafe-inline'${developpement ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob:${stockage}`,
-    "font-src 'self'",
+    "font-src 'self' data:",
     `connect-src 'self'${developpement ? " ws:" : ""}`,
     "object-src 'none'",
     "base-uri 'self'",

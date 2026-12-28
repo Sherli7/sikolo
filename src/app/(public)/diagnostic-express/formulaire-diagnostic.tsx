@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TYPES_SITE } from "@/lib/diagnostic/types-site";
 import { analyserSite, type EtatDiagnostic } from "./actions";
 import { Resultat } from "./resultat";
 
@@ -14,15 +15,18 @@ export function FormulaireDiagnostic() {
   const t = useTranslations("diagnostic.page");
   const [etat, envoyer, enCours] = useActionState(analyserSite, ETAT_REPOS);
   const champ = useRef<HTMLInputElement>(null);
+  const champType = useRef<HTMLSelectElement>(null);
   const alerte = useRef<HTMLDivElement>(null);
   const titreResultat = useRef<HTMLHeadingElement>(null);
 
   const erreurDeChamp = etat.statut === "erreur" && etat.champ === "adresse";
+  const erreurDeType = etat.statut === "erreur" && etat.champ === "type";
   useEffect(() => {
     if (etat.statut === "ok") titreResultat.current?.focus();
     else if (erreurDeChamp) champ.current?.focus();
+    else if (erreurDeType) champType.current?.focus();
     else if (etat.statut === "erreur") alerte.current?.focus();
-  }, [etat, erreurDeChamp]);
+  }, [etat, erreurDeChamp, erreurDeType]);
 
   return (
     <div className="space-y-12">
@@ -52,6 +56,36 @@ export function FormulaireDiagnostic() {
             </p>
           )}
         </div>
+        <div>
+          <Label htmlFor="champ-type" className="text-base">
+            {t("champType")}
+          </Label>
+          <p id="aide-type" className="mt-1 text-sm">
+            {t("aideType")}
+          </p>
+          <select
+            ref={champType}
+            id="champ-type"
+            name="type"
+            required
+            defaultValue={etat.typeSaisi ?? ""}
+            aria-invalid={erreurDeType ? true : undefined}
+            aria-describedby={erreurDeType ? "aide-type erreur-type" : "aide-type"}
+            className="mt-2 h-11 w-full rounded-md border border-input bg-white px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive"
+          >
+            <option value="">{t("choisirType")}</option>
+            {TYPES_SITE.map((type) => (
+              <option key={type} value={type}>
+                {t(`types.${type}`)}
+              </option>
+            ))}
+          </select>
+          {erreurDeType && (
+            <p id="erreur-type" className="mt-1 text-sm text-destructive">
+              {t("erreurs.type")}
+            </p>
+          )}
+        </div>
         <Button type="submit" size="lg" disabled={enCours} className="h-auto min-h-11 px-5 py-2 text-base">
           {t("bouton")}
         </Button>
@@ -60,7 +94,7 @@ export function FormulaireDiagnostic() {
         </p>
       </form>
 
-      {etat.statut === "erreur" && !erreurDeChamp && (
+      {etat.statut === "erreur" && !erreurDeChamp && !erreurDeType && (
         <div ref={alerte} tabIndex={-1} role="alert" className="max-w-2xl rounded-lg border-2 border-destructive bg-white p-5 outline-none">
           <h2 className="text-lg font-semibold">{t("erreurTitre")}</h2>
           <p className="mt-1">{t(`erreurs.${etat.message}`)}</p>
