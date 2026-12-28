@@ -27,9 +27,10 @@ export type Dependances = {
   maintenant?: () => Date;
 };
 
-const BUDGET_TOTAL_MS = 15_000;
-const DELAI_ACCUEIL_MS = 8_000;
-const DELAI_LIEN_MS = 3_000;
+// Des sites d'universités actifs mettent 5 à 7 secondes à répondre : plus court, ils sortiraient « non vérifiés » à tort.
+const BUDGET_TOTAL_MS = 20_000;
+const DELAI_ACCUEIL_MS = 12_000;
+const DELAI_LIEN_MS = 6_000;
 const TAILLE_MAX = 2_000_000;
 const LIENS_MAX = 20;
 
@@ -69,14 +70,14 @@ async function analyser(saisie: string, dep: Dependances): Promise<ResultatDiagn
     if (restant <= 0) return Promise.resolve<Lecture>({ ok: false, raison: "delai" });
     return dep.lire(url, { delaiMs: Math.min(DELAI_LIEN_MS, restant), tailleMax: TAILLE_MAX, methode, hotesAutorises: dep.hotesAutorises });
   };
-  // Flux d'actualités et plan du site lus pendant la vérification des liens ; une page d'erreur n'est pas une source.
+  // Flux d'actualités et plan du site demandés juste avant la vérification des liens ; une page d'erreur n'est pas une source.
   const lireSource = async (url: URL) => {
     const lecture = await lireDansLeBudget(url, "GET");
     return lecture.ok && lecture.statut < 400 ? lecture.corps : null;
   };
-  const [verifies, [flux, plan]] = await Promise.all([
-    verifierLiens([...reseaux, ...internes], lireDansLeBudget, { max: LIENS_MAX }),
+  const [[flux, plan], verifies] = await Promise.all([
     Promise.all(sourcesActualisation(accueil.corps, accueil.urlFinale).map(lireSource)),
+    verifierLiens([...reseaux, ...internes], lireDansLeBudget, { max: LIENS_MAX }),
   ]);
   const etatDe = (url: string) => verifies.find((v) => v.url === url) ?? { url, etat: "delai" as const };
   const maintenant = dep.maintenant?.() ?? new Date();
