@@ -1583,7 +1583,7 @@
       "titre": "Comment un site institutionnel devrait se présenter",
       "intro": "Un visiteur qui arrive sur une page d’accueil se demande où il est, ce que le site peut lui offrir, ce qu’il y a de neuf et quels chemins il peut emprunter. Voici ce qu’une page d’accueil institutionnelle devrait lui montrer, et ce que nous avons repéré sur la vôtre.",
       "regle": "« Non relevé » ne veut pas dire absent : nous n’avons lu que la page d’accueil, et un élément peut se trouver ailleurs sur le site.",
-      "javascript": "Le contenu de cette page est chargé par JavaScript : nous n’avons pas pu le lire, si bien que la plupart des éléments restent non relevés.",
+      "javascript": "Cette page contient très peu de texte lisible, ou l’affiche par JavaScript : la plupart des éléments restent non relevés.",
       "marquages": {
         "present": "Présent",
         "a_ameliorer": "À améliorer",
