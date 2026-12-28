@@ -1,6 +1,6 @@
 # Diagnostic express : tout type de site et aperçu aux couleurs du site
 
-Date : 28 décembre 2026. Complète `2026-12-09-diagnostic-express-design.md` et remplace, dans la page de résultat, la section « Comment un site institutionnel devrait se présenter » (plan cible annoté du 14 décembre).
+Date : 28 décembre 2026. Conception approuvée par l'utilisatrice le 28 décembre 2026. Complète `2026-12-09-diagnostic-express-design.md` et remplace, dans la page de résultat, la section « Comment un site institutionnel devrait se présenter » (plan cible annoté du 14 décembre).
 
 ## Pourquoi
 
@@ -95,7 +95,7 @@ Le marquage est toujours écrit en toutes lettres, jamais porté par la seule co
 
 Si la page a moins de 200 caractères de texte visible (règle actuelle), l'aperçu affiche la charte relevée et une phrase : la page affiche son contenu par JavaScript, que l'outil ne lit pas, d'où les nombreux emplacements « à ajouter ». (Texte à rédiger et à valider.)
 
-## Plans cibles par type [à valider par l'utilisatrice]
+## Plans cibles par type [validés par l'utilisatrice le 28 décembre 2026]
 
 Les quatre premières zones (questions de Hardy et Palermo) valent pour tous les types. Le titre de la cinquième zone devient « Services et ouverture » pour tous. Les éléments marqués « commun » gardent leur repérage actuel.
 
