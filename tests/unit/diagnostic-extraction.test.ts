@@ -45,6 +45,32 @@ describe("extraire", () => {
     expect(e.titre).toBe("Portail");
   });
 
+  it("ne reconnaît un réseau que par le domaine du lien, pas par un mot de l'adresse", () => {
+    const e = extraire(
+      `<a href="/evenements/du-laboratoire-tiktok-la-science">Article</a>
+       <a href="https://exemple.cm/uploads/WhatsApp-Image-2025.jpg">Photo</a>
+       <a href="https://faux-facebook.com/x">Autre site</a>
+       <a href="https://exemple.cm/?partage=https://x.com/abc">Partage</a>
+       <a href="#"><img src="/uploads/WhatsApp-Image-2025.jpg" alt=""></a>`,
+      BASE,
+    );
+    expect(e.reseaux).toEqual([]);
+  });
+
+  it("reconnaît les sous-domaines, les liens sans protocole et les liens mal écrits d'un réseau", () => {
+    const e = extraire(
+      `<a href="https://fr-fr.facebook.com/a">a</a><a href="//www.instagram.com/b">b</a><a href="https://wa.me/237600000000">c</a><a href="www.linkedin.com/d">d</a>`,
+      BASE,
+    );
+    expect(e.reseaux).toEqual([
+      { plateforme: "facebook", href: "https://fr-fr.facebook.com/a", vide: false },
+      { plateforme: "instagram", href: "https://www.instagram.com/b", vide: false },
+      { plateforme: "whatsapp", href: "https://wa.me/237600000000", vide: false },
+      // Sans « https:// », le navigateur le prend pour une page du site : il reste tel quel, et sera déclaré cassé.
+      { plateforme: "linkedin", href: "www.linkedin.com/d", vide: false },
+    ]);
+  });
+
   it("limite les liens internes à 10", () => {
     const liens = Array.from({ length: 15 }, (_, i) => `<a href="/p${i}">p${i}</a>`).join("");
     expect(extraire(`<html><body>${liens}</body></html>`, BASE).liensInternes).toHaveLength(10);
