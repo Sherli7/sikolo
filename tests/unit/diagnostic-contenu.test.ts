@@ -18,7 +18,7 @@ describe("contenuDuSite", () => {
     const liens = Array.from({ length: 30 }, (_, i) => `<a href="/p${i}">Rubrique ${i} 🎓 ${"Lien ".repeat(20)}</a>`).join("");
     const c = contenuDuSite(`<html><head><meta name="description" content="${"x".repeat(500)}"></head><body><nav>${liens}</nav></body></html>`, null);
     expect(c.menu).toHaveLength(7);
-    expect(c.menu.every((m) => m.length <= 60)).toBe(true);
+    expect(c.menu.every((m) => [...m].length <= 60)).toBe(true); // un émoji compte pour un caractère
     expect(c.description).toHaveLength(300);
     expect(c.description!.endsWith("…")).toBe(true);
   });
