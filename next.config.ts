@@ -1,8 +1,19 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { entetesSecurite } from "./src/lib/entetes-securite";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  poweredByHeader: false,
+  headers: async () => [
+    {
+      source: "/:chemin*",
+      headers: entetesSecurite({
+        urlSupabase: process.env.NEXT_PUBLIC_SUPABASE_URL,
+        developpement: process.env.NODE_ENV === "development",
+      }),
+    },
+  ],
   // Rendu PDF côté serveur : la bibliothèque reste un module Node, et les polices et le logo sont embarqués.
   serverExternalPackages: ["@react-pdf/renderer"],
   outputFileTracingIncludes: {

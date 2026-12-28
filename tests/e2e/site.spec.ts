@@ -44,6 +44,20 @@ for (const chemin of PAGES) {
     expect(graves.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 
+  test(`${chemin} envoie les en-têtes de sécurité et ne les enfreint pas`, async ({ page }) => {
+    const refus: string[] = [];
+    page.on("console", (m) => {
+      if (/content security policy/i.test(m.text())) refus.push(m.text());
+    });
+    const reponse = await page.goto(chemin);
+    await page.waitForLoadState("networkidle");
+    const entetes = reponse!.headers();
+    expect(entetes["content-security-policy"]).toContain("frame-ancestors 'none'");
+    expect(entetes["x-content-type-options"]).toBe("nosniff");
+    expect(entetes["x-powered-by"]).toBeUndefined();
+    expect(refus).toEqual([]);
+  });
+
   test(`${chemin} ne déborde pas à 360 px`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(chemin);
