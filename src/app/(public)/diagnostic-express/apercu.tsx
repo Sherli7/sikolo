@@ -57,7 +57,8 @@ export function Apercu({ resultat }: { resultat: Ok }) {
 
   const zone = (z: Zone, place = "") => (
     <div className={`rounded-lg border bg-white p-4 ${place}`} style={{ borderColor: "#1a1a1a33", borderTopColor: accent, borderTopWidth: 4 }}>
-      <h3 className="text-lg font-semibold">{t(`zones.${z}`)}</h3>
+      {/* Les titres de la page dessinée suivent la police du site, pas celle de SIKOLO. */}
+      <h3 className="text-lg font-semibold" style={{ fontFamily: "inherit", color: TEXTE }}>{t(`zones.${z}`)}</h3>
       <ul className={`mt-3 grid gap-2 ${z === "chemins" || z === "ouverture" ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}>
         {de(z).map((e) => (
           <li key={e.cle} className={`flex flex-wrap items-start justify-between gap-2 rounded-md border-2 px-3 py-2 ${e.marquage === "non_releve" ? "border-dashed" : ""}`} style={{ borderColor: e.marquage === "non_releve" ? "#1a1a1a66" : "#1a1a1a1f" }}>
@@ -126,7 +127,7 @@ export function Apercu({ resultat }: { resultat: Ok }) {
       {police && <style>{`@font-face{font-family:sikolo-apercu;src:url(${police})}`}</style>}
       <div className="mt-6 overflow-hidden rounded-xl border-2 bg-[#f6f6f6]" style={{ fontFamily: familles, color: TEXTE, borderColor: fond }}>
         <div className="p-5 sm:p-6" style={{ backgroundColor: fond, color: texte }}>
-          <h3 className="text-sm font-semibold">{t("zones.ou_suis_je")}</h3>
+          <h3 className="text-sm font-semibold" style={{ fontFamily: "inherit", color: texte }}>{t("zones.ou_suis_je")}</h3>
           <div className="mt-3 flex flex-wrap items-center gap-4">
             {logo ? (
               // eslint-disable-next-line @next/next/no-img-element -- image en data: déjà vérifiée, que next/image n'optimise pas
