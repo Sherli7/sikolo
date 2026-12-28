@@ -360,6 +360,12 @@
       "droitsContact": "Adresse à laquelle exercer ces droits."
     }
   },
+  "erreurPage": {
+    "titre": "Cette page n’a pas pu s’afficher",
+    "texte": "Un incident technique est survenu de notre côté. Réessayez dans un instant.",
+    "reessayer": "Réessayer",
+    "retour": "Retour à l’accueil"
+  },
   "erreur404": {
     "titre": "Page introuvable",
     "texte": "La page demandée n’existe pas ou a été déplacée.",
