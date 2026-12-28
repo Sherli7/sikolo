@@ -4,7 +4,7 @@ import type { Lecture, OptionsLecture } from "@/lib/diagnostic/lecture";
 
 vi.mock("server-only", () => ({}));
 const { diagnostiquer } = await import("@/lib/diagnostic/diagnostiquer");
-const { empreinteDe } = await import("@/lib/diagnostic/limite");
+const { empreinteDe } = await import("@/lib/visiteur");
 
 const complet = readFileSync(new URL("./exemples-diagnostic/complet.html", import.meta.url), "utf-8");
 const page = (statut: number, typeContenu = "text/html; charset=utf-8", corps = complet): Lecture => ({

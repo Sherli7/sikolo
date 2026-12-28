@@ -4,7 +4,7 @@ import { etablirConstats, type Constat } from "./constats";
 import { extraire } from "./extraction";
 import type { Lecture, OptionsLecture } from "./lecture";
 import { constatActualisation, sourcesActualisation } from "./actualisation";
-import { empreinteDe } from "./limite";
+import { empreinteDe } from "@/lib/visiteur";
 import { constatNom, releverNoms } from "./nom";
 import { projeter, type ElementCible } from "./projection";
 import { verifierLiens } from "./verification";

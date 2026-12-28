@@ -305,6 +305,7 @@
     "erreurTitre": "La demande n’a pas été envoyée",
     "erreurChamps": "Corrigez les champs signalés ci-dessous.",
     "erreurServeur": "Un incident technique a empêché l’envoi. Vos informations sont conservées dans le formulaire : réessayez dans un instant.",
+    "erreurLimite": "Trop de demandes ont été envoyées en peu de temps. Vos informations sont conservées dans le formulaire : réessayez dans une heure.",
     "erreurs": {
       "institution": "Indiquez le nom de l’institution (2 à 200 caractères).",
       "nom": "Indiquez votre nom (2 à 200 caractères).",
@@ -353,11 +354,17 @@
       "conservationTitre": "Durée de conservation",
       "conservation": "Une demande qui ne donne pas lieu à une mission est conservée 12 mois au plus, puis supprimée.",
       "hebergementTitre": "Hébergement et sécurité",
-      "hebergement": "Les données sont hébergées par Supabase, région Union européenne (Paris). L’accès en est réservé aux membres habilités de l’agence.",
+      "hebergement": "Les données sont hébergées par Supabase, région Union européenne (Paris). L’accès en est réservé aux membres habilités de l’agence. Pour limiter les envois abusifs du formulaire, une empreinte chiffrée de votre adresse IP, jamais l’adresse elle-même, est aussi conservée : elle ne sert que pendant une heure, et elle est effacée à la première demande reçue après 24 heures.",
       "droitsTitre": "Vos droits",
       "droits": "Vous pouvez demander l’accès à vos données, leur rectification ou leur suppression.",
       "droitsContact": "Adresse à laquelle exercer ces droits."
     }
+  },
+  "erreurPage": {
+    "titre": "Cette page n’a pas pu s’afficher",
+    "texte": "Un incident technique est survenu de notre côté. Réessayez dans un instant.",
+    "reessayer": "Réessayer",
+    "retour": "Retour à l’accueil"
   },
   "erreur404": {
     "titre": "Page introuvable",

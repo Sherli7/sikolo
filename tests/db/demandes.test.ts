@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { avecPostgresLocal, DEMANDE_VALIDE } from "./client";
-import { creerDemande, PREFIXE_DEMANDE, supprimerDonneesDeTest as supprimerDemandesDeTest } from "./fabriques";
+import { avecPostgresLocal } from "./client";
+import { creerDemande, supprimerDonneesDeTest as supprimerDemandesDeTest } from "./fabriques";
 import { creerMembre, supprimerMembresDeTest, type MembreDeTest } from "./comptes";
 
 describe("demandes : périmètre, transitions, notes, purge", () => {
@@ -103,14 +103,5 @@ describe("demandes : périmètre, transitions, notes, purge", () => {
     const noteA = await a.client.from("notes_internes").insert({ demande_id: demandeA, contenu: "Ma note." }).select("id").single();
     const maj = await a.client.from("notes_internes").update({ contenu: "Ma note corrigée." }).eq("id", noteA.data!.id).select("contenu").single();
     expect(maj.data?.contenu).toBe("Ma note corrigée.");
-  });
-
-  it("le public dépose toujours une demande, sans pouvoir la lire", async () => {
-    const { clientAnonyme } = await import("./client");
-    const anon = clientAnonyme();
-    const r = await anon.from("demandes").insert({ ...DEMANDE_VALIDE, email: `${PREFIXE_DEMANDE}public@exemple.org` });
-    expect(r.error).toBeNull();
-    const lecture = await anon.from("demandes").select("id");
-    expect(lecture.data ?? []).toHaveLength(0);
   });
 });

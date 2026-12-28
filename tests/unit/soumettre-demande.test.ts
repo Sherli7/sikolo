@@ -76,6 +76,13 @@ describe("traiterDemande", () => {
     expect(etat.valeurs?.besoin).toBe(VALIDE.besoin);
   });
 
+  it("signale la limite d'envois et conserve la saisie", async () => {
+    const inserer = vi.fn().mockResolvedValue({ ok: false, limite: true });
+    const etat = await traiterDemande(formulaire(VALIDE), { inserer });
+    expect(etat).toMatchObject({ statut: "erreur", message: "limite" });
+    expect(etat.valeurs?.besoin).toBe(VALIDE.besoin);
+  });
+
   it("signale l'incident technique si l'enregistrement lève une exception", async () => {
     const inserer = vi.fn().mockRejectedValue(new Error("réseau"));
     const etat = await traiterDemande(formulaire(VALIDE), { inserer });

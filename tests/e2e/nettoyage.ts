@@ -12,6 +12,8 @@ export default async function nettoyer() {
     await supprimerMembresDeTest();
     // Diagnostic express : les analyses des tests ne doivent pas épuiser la limite par visiteur.
     await avecPostgresLocal((pg) => pg.query("delete from public.essais_diagnostic"));
+    // Formulaire de contact : même limite, même remise à zéro.
+    await avecPostgresLocal((pg) => pg.query("delete from public.essais_demande"));
   } catch {
     // Base injoignable : les tests de l'espace seront ignorés.
   }
