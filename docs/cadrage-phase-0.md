@@ -204,7 +204,7 @@ Vous m'avez délégué les questions du § 7. Voici mes choix, modifiables à to
 6. **Données personnelles.**
    - Case de consentement obligatoire sur le formulaire.
    - Pages « Mentions légales » et « Politique de confidentialité » créées avec des champs à compléter, clairement marqués (raison sociale, responsable de publication, hébergeur).
-   - Durée de conservation affichée : **12 mois** pour une demande sans suite. La purge reste manuelle, faite par l'administrateur : aucune suppression automatique.
+   - Durée de conservation affichée : **12 mois** pour une demande sans suite. Suppression **automatique** chaque nuit, notes comprises (décision du 28 décembre 2026, qui remplace la purge seulement manuelle prévue au départ). L'administrateur peut toujours supprimer une demande sans suite plus tôt.
 7. **Hébergement.** Supabase en région **Paris (eu-west-3)**, Vercel pour l'application. À reconsidérer si un client public exige un hébergement au Cameroun.
 8. **Notification.** Pas d'e-mail en phase 1. Les nouvelles demandes apparaissent dans l'espace agence (phase 2). À rouvrir quand un domaine sera choisi.
 9. **Environnement de développement.** Docker Desktop est installé mais n'est pas lancé. Je développe avec Supabase en local (Supabase CLI via `npx`, sans installation globale), ce qui demande de démarrer Docker Desktop. Les comptes Supabase et Vercel en ligne et le nom de domaine restent à créer par vous, au moment du déploiement.

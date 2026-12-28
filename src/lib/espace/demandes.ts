@@ -1,7 +1,7 @@
 export const STATUTS_DEMANDE = ["nouvelle", "en_qualification", "convertie", "sans_suite"] as const;
 export type StatutDemande = (typeof STATUTS_DEMANDE)[number];
 
-/** Durée de conservation d'une demande sans suite (cadrage, décision 6). */
+/** Durée de conservation d'une demande sans suite (cadrage, décision 6). La base applique la même durée chaque nuit (supprimer_demandes_echues). */
 export const MOIS_DE_CONSERVATION = 12;
 
 // Miroir du déclencheur SQL demandes_transition. « convertie » ne s'obtient que par la conversion.

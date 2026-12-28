@@ -65,6 +65,10 @@ Tous les textes du site sont dans `messages/fr.json`. Ceux qui ne sont pas repri
 - **Limite d'envois** : 5 demandes par visiteur et par heure, 100 au total. Le dépôt passe par la fonction `deposer_demande`, réservée au serveur : il faut `SUPABASE_SERVICE_ROLE_KEY` et `DIAGNOSTIC_SEL`. La reconnaissance du visiteur est fiable sur Vercel seulement.
 - **En-têtes de sécurité** : `src/lib/entetes-securite.ts`, envoyés avec toutes les pages. Toute nouvelle source extérieure (vidéo, carte, mesure d'audience) doit y être ajoutée, sinon le navigateur la bloque.
 
+## Suppression des demandes après 12 mois
+
+Chaque nuit à 2 h UTC, la base supprime les demandes classées sans suite depuis 12 mois, avec leurs notes (tâche `supprimer-demandes-echues`, extension `pg_cron`, créée par la migration). Passages : `select * from cron.job_run_details order by start_time desc;`.
+
 ## Diagnostic express
 
 La page publique `/diagnostic-express` lit la page d'accueil d'un site (adresse saisie par le visiteur) et affiche des constats automatiques tirés de la grille d'analyse du site web : appui, limite, à noter ou non vérifié. Pas d'intelligence artificielle, rien d'enregistré sur l'adresse ni le résultat.
