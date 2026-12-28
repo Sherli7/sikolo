@@ -19,6 +19,10 @@ describe("entetesSecurite", () => {
     expect(lire({ urlSupabase: undefined, developpement: false })["Content-Security-Policy"]).toContain("img-src 'self' data: blob:;");
   });
 
+  it("accepte la police de l'aperçu, servie en data:", () => {
+    expect(lire({ urlSupabase: undefined, developpement: false })["Content-Security-Policy"]).toContain("font-src 'self' data:;");
+  });
+
   it("en développement seulement, autorise ce dont l'outil a besoin", () => {
     const e = lire({ urlSupabase: undefined, developpement: true });
     expect(e["Content-Security-Policy"]).toContain("'unsafe-eval'");

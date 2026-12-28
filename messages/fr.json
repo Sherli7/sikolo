@@ -1415,7 +1415,7 @@
     "aspects": {
       "connexion": "Sécurité de la connexion",
       "domaine": "Nom de domaine",
-      "nom": "Nom de l’institution",
+      "nom": "Nom de la structure",
       "moteurs": "Ce qu’affichent les moteurs de recherche",
       "langue": "Langue déclarée",
       "telephone": "Lecture sur téléphone",
@@ -1465,7 +1465,7 @@
       "moteurs": {
         "complet": "La page a un titre et une description : l’extrait affiché par les moteurs de recherche est maîtrisé.",
         "sans_titre": "La page n’a pas de titre : les moteurs de recherche et les onglets n’affichent rien de clair.",
-        "titre_generique": "Le titre de la page, « {titre} », ne nomme pas l’institution.",
+        "titre_generique": "Le titre de la page, « {titre} », ne nomme pas la structure.",
         "sans_description": "La page n’a pas de description : les moteurs de recherche choisissent eux-mêmes l’extrait affiché."
       },
       "langue": {
@@ -1520,27 +1520,38 @@
       "nom": {
         "coherent": "Le nom « {nom} » s’écrit de la même façon dans {sources}.",
         "une_source": "Le nom « {nom} » n’apparaît qu’à un endroit lisible par une machine : {source}. Le titre, le nom du site et le texte du logo le rendent visible aux moteurs de recherche et aux lecteurs d’écran.",
-        "variantes": "L’institution est nommée de plusieurs façons : {noms}.",
-        "sigle_seul": "L’institution n’est désignée que par son sigle, « {sigle} » : un sigle reste opaque pour qui ne le connaît pas, le nom complet le rend lisible.",
+        "variantes": "La structure est nommée de plusieurs façons : {noms}.",
+        "sigle_seul": "La structure n’est désignée que par son sigle, « {sigle} » : un sigle reste opaque pour qui ne le connaît pas, le nom complet le rend lisible.",
         "sigles_differents": "Le sigle s’écrit de plusieurs façons : {noms}.",
-        "non_releve": "Le nom de l’institution n’a été repéré ni dans le titre, ni dans le nom du site, ni dans le texte du logo, ni dans le pied de page."
+        "non_releve": "Le nom de la structure n’a été repéré ni dans le titre, ni dans le nom du site, ni dans le texte du logo, ni dans le pied de page."
       }
     },
     "page": {
       "meta": {
         "titre": "Diagnostic express de votre site",
-        "description": "Collez l’adresse du site de votre institution : l’outil relève en quelques secondes ce qu’une machine peut constater sur sa page d’accueil."
+        "description": "Collez l’adresse de votre site : l’outil relève en quelques secondes ce qu’une machine peut constater sur sa page d’accueil."
       },
       "titre": "Diagnostic express de votre site",
-      "intro": "Collez l’adresse du site de votre institution : en quelques secondes, l’outil relève ce qu’une machine peut constater sur la page d’accueil. Gratuit et automatique, il ne remplace pas le diagnostic initial conduit par l’agence.",
+      "intro": "Collez l’adresse de votre site et choisissez son type : en quelques secondes, l’outil relève ce qu’une machine peut constater sur la page d’accueil et montre comment elle pourrait se présenter. Gratuit et automatique, il ne remplace pas le diagnostic initial conduit par l’agence.",
       "champ": "Adresse du site",
-      "aide": "Par exemple : www.mon-universite.cm",
+      "aide": "Par exemple : www.mon-site.cm",
+      "champType": "Type de site",
+      "aideType": "Le plan attendu dépend de ce que fait la structure.",
+      "choisirType": "Choisissez un type",
+      "types": {
+        "enseignement": "Établissement d’enseignement ou de formation",
+        "public": "Administration ou organisme public",
+        "entreprise": "Entreprise ou commerce",
+        "association": "Association ou ONG",
+        "plateforme": "Plateforme ou application en ligne"
+      },
       "bouton": "Analyser le site",
       "enCours": "Analyse en cours…",
       "erreurTitre": "L’analyse n’a pas abouti",
       "erreurs": {
         "vide": "Saisissez l’adresse du site.",
-        "invalide": "Cette adresse n’est pas valide. Exemple : www.mon-universite.cm",
+        "invalide": "Cette adresse n’est pas valide. Exemple : www.mon-site.cm",
+        "type": "Choisissez le type de site.",
         "protocole": "L’adresse doit commencer par http:// ou https://.",
         "port": "Seules les adresses web habituelles sont acceptées, sans numéro de port.",
         "identifiants": "L’adresse ne doit contenir ni identifiant ni mot de passe.",
@@ -1587,8 +1598,19 @@
       }
     },
     "projection": {
-      "titre": "Comment un site institutionnel devrait se présenter",
-      "intro": "Un visiteur qui arrive sur une page d’accueil se demande où il est, ce que le site peut lui offrir, ce qu’il y a de neuf et quels chemins il peut emprunter. Voici ce qu’une page d’accueil institutionnelle devrait lui montrer, et ce que nous avons repéré sur la vôtre.",
+      "titre": "Aperçu de votre page d’accueil, bien présentée",
+      "intro": "Un visiteur qui arrive sur une page d’accueil se demande où il est, ce que le site peut lui offrir, ce qu’il y a de neuf et quels chemins il peut emprunter. Voici votre page d’accueil réorganisée pour lui répondre, avec votre logo, vos couleurs, votre police et vos propres textes.",
+      "aAjouter": "à ajouter",
+      "charte": {
+        "titre": "Votre charte graphique, telle que relevée",
+        "couleurs": "Couleurs",
+        "police": "Police",
+        "policeProche": "{police}, affichée avec une police proche",
+        "logo": "Logo",
+        "nonRelevee": "Non relevée",
+        "nonRelevees": "Non relevées",
+        "nonReleve": "Non relevé"
+      },
       "regle": "« Non relevé » ne veut pas dire absent : nous n’avons lu que la page d’accueil, et un élément peut se trouver ailleurs sur le site.",
       "javascript": "Cette page contient très peu de texte lisible, ou l’affiche par JavaScript : la plupart des éléments restent non relevés.",
       "marquages": {
@@ -1601,13 +1623,13 @@
         "offre": "Que peut m’offrir ce site ?",
         "nouveautes": "Qu’y a-t-il de neuf ?",
         "chemins": "Quels chemins puis-je emprunter ?",
-        "ouverture": "Ouverture et services"
+        "ouverture": "Services et ouverture"
       },
       "elements": {
-        "nom": "Nom de l’institution dans le titre",
+        "nom": "Nom dans le titre",
         "logo": "Logo ou emblème",
         "langues": "Langue déclarée et version anglaise",
-        "presentation": "Présentation de l’institution",
+        "presentation": "Présentation",
         "composantes": "Composantes ou départements : facultés, écoles, pôles",
         "formations": "Formations",
         "actualites": "Actualités",
@@ -1621,7 +1643,31 @@
         "vie_etudiante": "Vie des étudiants ou des apprenants",
         "inscription": "Inscription en ligne",
         "bibliotheque": "Bibliothèque en ligne",
-        "reseaux": "Réseaux sociaux"
+        "reseaux": "Réseaux sociaux",
+        "missions": "Présentation et missions",
+        "services": "Services et démarches",
+        "documents": "Documents officiels",
+        "demarches_en_ligne": "Démarches en ligne",
+        "accueil_public": "Accueil du public",
+        "appels_offres": "Appels d’offres et recrutements",
+        "produits": "Produits ou services",
+        "prix": "Prix ou tarifs",
+        "commande": "Commande ou devis en ligne",
+        "references": "Références et avis",
+        "recrutement": "Recrutement",
+        "mission": "Présentation et mission",
+        "actions": "Actions et projets",
+        "rapports": "Résultats et rapports",
+        "don": "Faire un don",
+        "adhesion": "Adhésion et bénévolat",
+        "partenaires": "Partenaires",
+        "fonctionnement": "Fonctionnement du service",
+        "annonces": "Offres ou annonces",
+        "application": "Application à télécharger",
+        "compte": "Création de compte et connexion",
+        "publier": "Publier ou déposer",
+        "aide": "Aide et questions fréquentes",
+        "conditions": "Conditions d’utilisation et confidentialité"
       },
       "precisions": {
         "date_recente": "Date la plus récente repérée : {date}"

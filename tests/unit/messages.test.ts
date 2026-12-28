@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import fr from "../../messages/fr.json";
+import { PLANS, TYPES_SITE } from "@/lib/diagnostic/types-site";
 
 const SLUGS_POLES = ["audit", "conseil", "accompagnement", "formation", "ia-responsable"];
 const SLUGS_FORMULES = ["diagnostic", "structuration", "accompagnement", "ia-responsable", "transformation"];
@@ -12,6 +13,17 @@ function toutesLesValeurs(objet: unknown): string[] {
 }
 
 describe("messages/fr.json", () => {
+  it("chaque élément des plans par type et chaque type de site a son libellé", () => {
+    const elements = fr.diagnostic.projection.elements as Record<string, string>;
+    for (const plan of Object.values(PLANS)) for (const r of [...plan.offre, ...plan.ouverture]) expect(elements[r.cle], r.cle).toBeTruthy();
+    const types = fr.diagnostic.page.types as Record<string, string>;
+    for (const t of TYPES_SITE) expect(types[t], t).toBeTruthy();
+  });
+
+  it("le diagnostic express ne suppose plus une institution", () => {
+    expect(toutesLesValeurs(fr.diagnostic).filter((v) => /institution/i.test(v))).toEqual([]);
+  });
+
   it("le refus mission_close ne demande pas de rouvrir une mission que seul l'administration peut rouvrir", () => {
     expect(fr.espace.refus.mission_close).toBe("Cette mission est close. Seule l’administration peut la rouvrir, depuis la fiche de la mission.");
   });

@@ -9,10 +9,21 @@ import { estIpInterdite } from "./ip";
 export type RaisonEchec = "interdite" | "dns" | "dns_delai" | "delai" | "trop_lourd" | "redirections" | "connexion";
 
 export type Lecture =
-  | { ok: true; urlFinale: URL; statut: number; typeContenu: string; corps: string; octets: number; dureeMs: number; redirections: URL[] }
+  | {
+      ok: true;
+      urlFinale: URL;
+      statut: number;
+      typeContenu: string;
+      corps: string;
+      octets: number;
+      dureeMs: number;
+      redirections: URL[];
+      /** Octets reçus, seulement si `brut` a été demandé (logo, police). */
+      donnees?: Buffer;
+    }
   | { ok: false; raison: RaisonEchec };
 
-export type OptionsLecture = { delaiMs: number; tailleMax: number; methode?: "GET" | "HEAD"; hotesAutorises?: string[] };
+export type OptionsLecture = { delaiMs: number; tailleMax: number; methode?: "GET" | "HEAD"; hotesAutorises?: string[]; brut?: boolean };
 
 /** Résolution DNS du système, remplaçable dans les tests. */
 export type Resoudre = typeof resoudreSysteme;
@@ -135,7 +146,7 @@ function unSaut(url: URL, methode: "GET" | "HEAD", autorise: boolean, restantMs:
  * délai, taille et nombre de redirections bornés.
  */
 export async function lireSansDanger(url: URL, options: OptionsLecture, resoudre: Resoudre = resoudreSysteme): Promise<Lecture> {
-  const { delaiMs, tailleMax, methode = "GET", hotesAutorises = [] } = options;
+  const { delaiMs, tailleMax, methode = "GET", hotesAutorises = [], brut = false } = options;
   const fin = Date.now() + delaiMs;
   const redirections: URL[] = [];
   let courante = url;
@@ -167,6 +178,7 @@ export async function lireSansDanger(url: URL, options: OptionsLecture, resoudre
         octets: corps.length,
         dureeMs,
         redirections,
+        ...(brut ? { donnees: corps } : {}),
       };
     }
   } catch (e) {

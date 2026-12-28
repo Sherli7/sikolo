@@ -20,6 +20,8 @@ beforeAll(async () => {
     } else if (chemin === "/vers-interne") {
       const { port } = serveur.address() as AddressInfo;
       res.writeHead(301, { Location: `http://127.0.0.2:${port}/page` }).end();
+    } else if (chemin === "/logo") {
+      res.writeHead(200, { "Content-Type": "image/png" }).end(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0xff, 0x00]));
     } else if (chemin === "/lourde") {
       res.writeHead(200, { "Content-Type": "text/html" }).end("x".repeat(3_000_000));
     } else if (chemin === "/lente") {
@@ -82,6 +84,14 @@ describe("lireSansDanger", () => {
     expect(await lireSansDanger(new URL("http://169.254.169.254/latest/meta-data/"), o)).toEqual({ ok: false, raison: "interdite" });
     expect(await lireSansDanger(new URL("http://[::1]/"), o)).toEqual({ ok: false, raison: "interdite" });
     expect(await lireSansDanger(new URL("http://localhost/"), o)).toEqual({ ok: false, raison: "interdite" });
+  });
+
+  it("rend les octets bruts seulement sur demande", async () => {
+    const brut = await lireSansDanger(url("/logo"), { ...options(), brut: true });
+    expect(brut.ok && brut.donnees).toEqual(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0xff, 0x00]));
+    const texte = await lireSansDanger(url("/logo"), options());
+    expect(texte.ok && "donnees" in texte).toBe(false);
+    expect(await lireSansDanger(url("/logo"), { ...options(), brut: true, tailleMax: 5 })).toEqual({ ok: false, raison: "trop_lourd" });
   });
 
   it("s'arrête au-delà de la taille permise", async () => {

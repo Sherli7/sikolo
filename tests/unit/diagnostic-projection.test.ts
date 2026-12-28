@@ -3,11 +3,12 @@ import { describe, expect, it } from "vitest";
 import { etablirConstats } from "@/lib/diagnostic/constats";
 import { extraire } from "@/lib/diagnostic/extraction";
 import { projeter, type ElementCible } from "@/lib/diagnostic/projection";
+import { estTypeSite, TYPES_SITE, type TypeSite } from "@/lib/diagnostic/types-site";
 
 const BASE = new URL("https://exemple.cm/");
 const exemple = (nom: string) => readFileSync(new URL(`./exemples-diagnostic/${nom}.html`, import.meta.url), "utf-8");
 
-function projection(html: string, maintenant = new Date("2026-12-14T10:00:00Z")): ElementCible[] {
+function projection(html: string, maintenant = new Date("2026-12-14T10:00:00Z"), type: TypeSite = "enseignement"): ElementCible[] {
   const extraits = extraire(html, BASE);
   const constats = etablirConstats({
     urlSaisie: BASE,
@@ -16,7 +17,7 @@ function projection(html: string, maintenant = new Date("2026-12-14T10:00:00Z"))
     reseaux: extraits.reseaux.filter((r) => !r.vide).map((r) => ({ url: r.href, etat: "ok" as const })),
     internes: extraits.liensInternes.map((u) => ({ url: u.href, etat: "ok" as const })),
   });
-  return projeter({ html, base: BASE, constats, maintenant });
+  return projeter({ html, base: BASE, constats, maintenant, type });
 }
 const marquage = (p: ElementCible[], cle: string) => p.find((e) => e.cle === cle)?.marquage;
 
@@ -24,6 +25,39 @@ const CLES = [
   "nom", "logo", "langues", "presentation", "composantes", "formations", "actualites", "date_recente", "menu",
   "recherche", "plan_du_site", "contact_acces", "international", "debouches", "vie_etudiante", "inscription", "bibliotheque", "reseaux",
 ];
+
+describe("projeter selon le type de site", () => {
+  it("le type enseignement garde l'ordre et les repérages actuels", () => {
+    expect(projection(exemple("institution"), undefined, "enseignement").map((e) => e.cle)).toEqual(CLES);
+  });
+
+  it("une plateforme est jugée sur son propre plan", () => {
+    const p = projection(exemple("plateforme"), undefined, "plateforme");
+    expect(p.filter((e) => e.zone === "offre").map((e) => e.cle)).toEqual(["fonctionnement", "annonces", "application"]);
+    expect(p.filter((e) => e.zone === "ouverture").map((e) => e.cle)).toEqual(["compte", "publier", "aide", "conditions", "reseaux"]);
+    expect(marquage(p, "application")).toBe("present");
+    expect(p.find((e) => e.cle === "annonces")?.extrait).toBe("Toutes les annonces");
+    expect(marquage(p, "publier")).toBe("present");
+    expect(marquage(p, "compte")).toBe("non_releve");
+    expect(p.some((e) => e.cle === "formations")).toBe(false);
+  });
+
+  it("blog compte comme actualités", () => {
+    expect(marquage(projection(`<html><body><a href="/blog">Blog</a><p>${"Texte de la page. ".repeat(20)}</p></body></html>`, undefined, "entreprise"), "actualites")).toBe("present");
+  });
+
+  it.each(TYPES_SITE)("le plan %s finit par les réseaux sociaux et n'a pas de clé en double", (type) => {
+    const cles = projection(exemple("institution"), undefined, type).map((e) => e.cle);
+    expect(cles.at(-1)).toBe("reseaux");
+    expect(new Set(cles).size).toBe(cles.length);
+  });
+
+  it("estTypeSite refuse un type inconnu", () => {
+    expect(estTypeSite("plateforme")).toBe(true);
+    expect(estTypeSite("autre")).toBe(false);
+    expect(estTypeSite(undefined)).toBe(false);
+  });
+});
 
 describe("projeter", () => {
   it("une page d'institution complète remplit tout le plan cible, dans l'ordre", () => {
@@ -69,7 +103,7 @@ describe("projeter", () => {
       <a href="/catalogue-des-formations">Catalogue des formations</a>
       <a href="/nous-joindre">Communiquez avec nous</a>
       <a href="https://www.campusfrance.org/fr/actualites">Campus France</a></nav></body></html>`;
-    const p = projeter({ html, base: new URL("https://www.ecole-normale.cm/"), constats: [], maintenant: new Date("2026-12-14T10:00:00Z") });
+    const p = projeter({ html, base: new URL("https://www.ecole-normale.cm/"), constats: [], maintenant: new Date("2026-12-14T10:00:00Z"), type: "enseignement" });
     for (const cle of ["composantes", "vie_etudiante", "debouches", "inscription", "bibliotheque", "actualites"]) expect(marquage(p, cle), cle).toBe("non_releve");
     expect(marquage(p, "formations")).toBe("present");
   });
@@ -96,7 +130,7 @@ describe("projeter", () => {
 
   it("une médiathèque (galerie de médias) n'est pas prise pour une bibliothèque", () => {
     const html = `<html lang="fr"><head><title>Programme X</title></head><body>${"Texte de présentation. ".repeat(12)}<nav><a href="/mediatheque">Médiathèque</a><a href="/e-campus">E-Campus</a></nav></body></html>`;
-    const p = projeter({ html, base: new URL("https://www.programme-x.cm/"), constats: [], maintenant: new Date("2026-12-14T10:00:00Z") });
+    const p = projeter({ html, base: new URL("https://www.programme-x.cm/"), constats: [], maintenant: new Date("2026-12-14T10:00:00Z"), type: "enseignement" });
     expect(marquage(p, "bibliotheque")).toBe("non_releve");
   });
 
@@ -105,7 +139,7 @@ describe("projeter", () => {
       <a href="/pole-management">Pôle management public</a>
       <a href="/partenaires">Nos partenaires étrangers</a>
       <a href="/auditeurs">Nos auditeurs</a></nav></body></html>`;
-    const p = projeter({ html, base: new URL("https://www.programme-x.cm/"), constats: [], maintenant: new Date("2026-12-14T10:00:00Z") });
+    const p = projeter({ html, base: new URL("https://www.programme-x.cm/"), constats: [], maintenant: new Date("2026-12-14T10:00:00Z"), type: "enseignement" });
     for (const cle of ["composantes", "international", "vie_etudiante"]) expect(marquage(p, cle), cle).toBe("present");
   });
 });

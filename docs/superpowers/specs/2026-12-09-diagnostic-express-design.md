@@ -2,6 +2,8 @@
 
 Date : 2026-12-09 · Branche : `diagnostic-express` (depuis `main`) · Statut : à valider par l'utilisatrice
 
+> Depuis le 28 décembre 2026, le diagnostic sert tout type de site et le « plan cible annoté » est remplacé par un aperçu aux couleurs du site : voir [2026-12-28-apercu-par-type-design.md](2026-12-28-apercu-par-type-design.md).
+
 ## Intention
 
 Un visiteur du site public (par exemple la personne chargée de la communication d'une université) colle l'adresse du site de son institution et obtient **immédiatement, à l'écran**, un premier diagnostic. Le but (supposition, non dit par l'utilisatrice) : montrer en quelques secondes ce que SIKOLO sait voir, et amener le visiteur à demander un vrai diagnostic.
