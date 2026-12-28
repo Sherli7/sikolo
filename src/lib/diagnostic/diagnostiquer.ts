@@ -13,7 +13,7 @@ export type ResultatDiagnostic =
   | { statut: "ok"; adresse: string; analyseLe: string; constats: Constat[]; projection: ElementCible[] }
   | {
       statut: "erreur";
-      message: "adresse_invalide" | "introuvable" | "inaccessible" | "pas_html" | "trop_essais" | "serveur";
+      message: "adresse_invalide" | "introuvable" | "suspendu" | "inaccessible" | "pas_html" | "trop_essais" | "serveur";
       champ?: "adresse";
       detail?: ErreurAdresse;
     };
@@ -59,10 +59,14 @@ async function analyser(saisie: string, dep: Dependances): Promise<ResultatDiagn
   // Un DNS lent garde souvent la réponse en mémoire : le deuxième essai aboutit là où le premier a expiré.
   if (!accueil.ok && accueil.raison === "dns_delai") accueil = await lireAccueil();
   if (!accueil.ok && (accueil.raison === "dns" || accueil.raison === "dns_delai")) return { statut: "erreur", message: "introuvable" };
-  if (!accueil.ok || accueil.statut >= 400) return { statut: "erreur", message: "inaccessible" };
-  if (!/text\/html|application\/xhtml\+xml/i.test(accueil.typeContenu)) return { statut: "erreur", message: "pas_html" };
+  if (!accueil.ok) return { statut: "erreur", message: "inaccessible" };
+  const estHtml = /text\/html|application\/xhtml\+xml/i.test(accueil.typeContenu);
+  const extraits = estHtml ? extraire(accueil.corps, accueil.urlFinale) : null;
+  // Avant le statut : une page de maintenance répond souvent 503, une page suspendue 403.
+  if (extraits?.enAttente) return { statut: "erreur", message: "suspendu" };
+  if (accueil.statut >= 400) return { statut: "erreur", message: "inaccessible" };
+  if (!extraits) return { statut: "erreur", message: "pas_html" };
 
-  const extraits = extraire(accueil.corps, accueil.urlFinale);
   const reseaux = extraits.reseaux.filter((r) => !r.vide).map((r) => r.href);
   const internes = extraits.liensInternes.map((u) => u.href);
   const lireDansLeBudget = (url: URL, methode: "GET" | "HEAD") => {

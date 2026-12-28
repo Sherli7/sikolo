@@ -13,7 +13,14 @@ export type Extraits = {
   reseaux: { plateforme: Plateforme; href: string; vide: boolean }[];
   liensInternes: URL[];
   texteVisible: number;
+  /** Page d'attente de l'hébergeur ou du site : suspendu, en maintenance. */
+  enAttente: boolean;
 };
+
+/** En dessous, la page n'a presque pas de texte : vide, d'attente, ou affichée par JavaScript. */
+export const TEXTE_MINIMUM = 200;
+
+const ATTENTE = /\bsuspend(u|ue|ed)\b|\b(en|under|scheduled|mode) maintenance\b|\bmaintenance (en cours|mode)\b/i;
 
 const LIENS_INTERNES_MAX = 10;
 
@@ -115,9 +122,11 @@ export function extraire(html: string, base: URL): Extraits {
 
   const corps = doc.querySelector("body") ?? doc;
   corps.querySelectorAll("script, style, noscript, template").forEach((el) => el.remove());
+  const titre = texte(doc.querySelector("title"));
+  const visible = texte(corps) ?? "";
 
   return {
-    titre: texte(doc.querySelector("title")),
+    titre,
     description: doc.querySelector('meta[name="description" i]')?.getAttribute("content")?.trim() || null,
     langue: doc.querySelector("html")?.getAttribute("lang")?.trim() || null,
     versionsLinguistiques: hreflangs.size > 0 ? hreflangs.size : lienDeLangue ? 2 : 0,
@@ -135,6 +144,7 @@ export function extraire(html: string, base: URL): Extraits {
     },
     reseaux,
     liensInternes,
-    texteVisible: corps.text.replace(/\s+/g, " ").trim().length,
+    texteVisible: visible.length,
+    enAttente: visible.length < TEXTE_MINIMUM && ATTENTE.test(`${titre ?? ""} ${visible}`),
   };
 }
