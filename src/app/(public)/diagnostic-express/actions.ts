@@ -1,9 +1,9 @@
 "use server";
 
-import { headers } from "next/headers";
 import { diagnostiquer, type ResultatDiagnostic } from "@/lib/diagnostic/diagnostiquer";
 import { hotesDeTest, lireSansDanger } from "@/lib/diagnostic/lecture";
 import { essaiPermis } from "@/lib/diagnostic/limite";
+import { ipDuVisiteur } from "@/lib/visiteur";
 
 export type EtatDiagnostic = (ResultatDiagnostic | { statut: "repos" }) & { saisie?: string };
 
@@ -15,10 +15,8 @@ export async function analyserSite(_etat: EtatDiagnostic, formData: FormData): P
     console.error("Diagnostic express : DIAGNOSTIC_SEL n'est pas défini.");
     return { statut: "erreur", message: "serveur", saisie };
   }
-  const entetes = await headers();
-  const ip = entetes.get("x-forwarded-for")?.split(",")[0]?.trim() || entetes.get("x-real-ip")?.trim() || "inconnue";
   const resultat = await diagnostiquer(saisie, {
-    ip,
+    ip: await ipDuVisiteur(),
     sel,
     hotesAutorises: hotesDeTest(process.env),
     permis: essaiPermis,

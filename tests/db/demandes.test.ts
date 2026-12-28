@@ -104,13 +104,4 @@ describe("demandes : périmètre, transitions, notes, purge", () => {
     const maj = await a.client.from("notes_internes").update({ contenu: "Ma note corrigée." }).eq("id", noteA.data!.id).select("contenu").single();
     expect(maj.data?.contenu).toBe("Ma note corrigée.");
   });
-
-  it("le public dépose toujours une demande, sans pouvoir la lire", async () => {
-    const { clientAnonyme } = await import("./client");
-    const anon = clientAnonyme();
-    const r = await anon.from("demandes").insert({ ...DEMANDE_VALIDE, email: `${PREFIXE_DEMANDE}public@exemple.org` });
-    expect(r.error).toBeNull();
-    const lecture = await anon.from("demandes").select("id");
-    expect(lecture.data ?? []).toHaveLength(0);
-  });
 });

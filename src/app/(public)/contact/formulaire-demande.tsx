@@ -94,7 +94,7 @@ export function FormulaireDemande() {
           className="rounded-lg border-2 border-destructive bg-white p-5 outline-none"
         >
           <h2 className="text-lg font-semibold">{t("erreurTitre")}</h2>
-          <p className="mt-1">{etat.message === "serveur" ? t("erreurServeur") : t("erreurChamps")}</p>
+          <p className="mt-1">{etat.message === "limite" ? t("erreurLimite") : etat.message === "serveur" ? t("erreurServeur") : t("erreurChamps")}</p>
           {champsEnErreur.length > 0 && (
             <ul className="mt-3 list-disc space-y-1 pl-5">
               {champsEnErreur.map((c) => (

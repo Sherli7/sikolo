@@ -8,14 +8,15 @@ export type EtatFormulaire = {
   /** Champ → clé du message dans `contact.erreurs`. */
   erreurs?: Partial<Record<ChampDemande, string>>;
   /** Clé du message général dans `contact` (ex. « serveur » → `erreurServeur`). */
-  message?: "champs" | "serveur";
+  message?: "champs" | "serveur" | "limite";
   /** Saisie renvoyée pour la réafficher après une erreur. */
   valeurs?: Partial<Record<ChampDemande, string>>;
 };
 
 export const ETAT_INITIAL: EtatFormulaire = { statut: "initial" };
 
-export type Inserer = (demande: Demande) => Promise<{ ok: boolean }>;
+/** `limite` : trop d'envois récents, rien n'a été enregistré. */
+export type Inserer = (demande: Demande) => Promise<{ ok: boolean; limite?: boolean }>;
 
 function lireChamps(formData: FormData) {
   const valeurs: Partial<Record<ChampDemande, string>> = {};
@@ -52,7 +53,8 @@ export async function traiterDemande(formData: FormData, { inserer }: { inserer:
   if (envoiTropRapide(formData)) return { statut: "succes" };
 
   try {
-    const { ok } = await inserer(resultat.donnees);
+    const { ok, limite } = await inserer(resultat.donnees);
+    if (limite) return { statut: "erreur", message: "limite", valeurs };
     if (!ok) return { statut: "erreur", message: "serveur", valeurs };
   } catch {
     return { statut: "erreur", message: "serveur", valeurs };
