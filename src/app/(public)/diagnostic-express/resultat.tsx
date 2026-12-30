@@ -113,7 +113,7 @@ export function Resultat({ resultat, refTitre }: Props) {
         <h2 id="titre-aller-plus-loin" className="text-2xl font-semibold text-white">{p("appel.titre")}</h2>
         <p className="mt-3 max-w-[58ch] leading-relaxed">{p("appel.texte")}</p>
         <Button asChild size="lg" className="mt-6 h-auto min-h-11 bg-white px-5 py-2 text-base whitespace-normal text-bleu-fonce hover:bg-creme">
-          <Link href={`/contact?pole=audit&site=${encodeURIComponent(resultat.adresse)}`}>{p("appel.bouton")}</Link>
+          <Link href={`/contact?pole=audit&site=${encodeURIComponent(resultat.adresse)}&type=${resultat.type}`}>{p("appel.bouton")}</Link>
         </Button>
       </section>
     </section>
