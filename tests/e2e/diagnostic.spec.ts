@@ -61,9 +61,9 @@ test("une analyse affiche les constats et mène à une demande de diagnostic pr�
   await verifierAccessibilite(page);
 
   await page.getByRole("link", { name: "Demander un diagnostic" }).last().click();
-  await expect(page).toHaveURL(/\/contact\?pole=audit&site=/);
+  await expect(page).toHaveURL(/\/contact\?pole=audit&site=.+&type=enseignement/);
   await expect(page.getByLabel("Pôle concerné")).toHaveValue("audit");
-  await expect(page.getByLabel("Votre besoin")).toHaveValue("Site analysé : http://127.0.0.1:3201/");
+  await expect(page.getByLabel("Votre besoin")).toHaveValue("Site analysé : http://127.0.0.1:3201/\nType de site : Établissement d’enseignement ou de formation");
 });
 
 test("sans type choisi, l'erreur porte sur le champ du type et l'adresse est gardée", async ({ page }) => {
@@ -108,4 +108,9 @@ test("l'accueil, la méthode et le pied de page mènent au diagnostic express", 
   await page.goto("/methode");
   await expect(page.getByRole("link", { name: "Essayer le diagnostic express sur votre site" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Navigation principale" }).getByRole("link", { name: /diagnostic express/i })).toHaveCount(0);
+});
+
+test("un type inconnu dans l'adresse du formulaire est ignoré", async ({ page }) => {
+  await page.goto("/contact?pole=audit&site=https%3A%2F%2Fexemple.cm%2F&type=inconnu");
+  await expect(page.getByLabel("Votre besoin")).toHaveValue("Site analysé : https://exemple.cm/");
 });

@@ -24,7 +24,7 @@ function baseJoignable(): Promise<boolean> {
 }
 
 async function remplirDemande(page: Page) {
-  await page.getByLabel("Institution").fill("Institut de test");
+  await page.getByLabel("Nom de la structure").fill("Institut de test");
   await page.getByLabel("Nom et prénom").fill("Personne Test");
   await page.getByLabel("Fonction").fill("Chargée de communication");
   await page.getByLabel("Adresse e-mail").fill("e2e@exemple.org");
@@ -133,7 +133,7 @@ test("sans base joignable, l'envoi signale l'incident et conserve la saisie", as
   await expect(page.getByRole("alert").filter({ hasText: "La demande n’a pas été envoyée" })).toContainText(
     "Un incident technique a empêché l’envoi.",
   );
-  await expect(page.getByLabel("Institution")).toHaveValue("Institut de test");
+  await expect(page.getByLabel("Nom de la structure")).toHaveValue("Institut de test");
   await expect(page.getByLabel(/J’accepte que ces informations/)).toBeChecked();
 });
 
@@ -163,7 +163,7 @@ test("le sitemap liste les sept pages publiques et robots.txt protège /espace",
 
 test("le focus clavier est nettement visible sur les boutons et les champs", async ({ page }) => {
   await page.goto("/contact");
-  const cibles = [page.getByLabel("Institution"), page.getByRole("button", { name: "Envoyer la demande" })];
+  const cibles = [page.getByLabel("Nom de la structure"), page.getByRole("button", { name: "Envoyer la demande" })];
   for (const cible of cibles) {
     await cible.focus();
     await page.keyboard.press("Shift+Tab");

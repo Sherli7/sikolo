@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ETAT_INITIAL, type EtatFormulaire } from "@/lib/demande/traiter";
+import { estTypeSite } from "@/lib/diagnostic/types-site";
 import { SLUGS_POLES, type SlugPole } from "@/lib/types-publics";
 import type { ChampDemande } from "@/lib/validation/demande";
 import { soumettreDemande } from "./actions";
@@ -31,6 +32,7 @@ const ORDRE_ERREURS: ChampDemande[] = ["institution", "nom", "fonction", "email"
 export function FormulaireDemande() {
   const t = useTranslations("contact");
   const poles = useTranslations("poles.liste");
+  const typesSite = useTranslations("diagnostic.page.types");
   const [etat, envoyer, enCours] = useActionState<EtatFormulaire, FormData>(soumettreDemande, ETAT_INITIAL);
   const debut = useRef<number | null>(null);
   const duree = useRef<HTMLInputElement>(null);
@@ -46,12 +48,16 @@ export function FormulaireDemande() {
     if (selectPole.current && selectPole.current.value === "" && SLUGS_POLES.includes(pole as SlugPole)) {
       selectPole.current.value = pole as string;
     }
-    // Venue du diagnostic express (?site=) : l'adresse analysée amorce le besoin, sans écraser une saisie.
-    const site = new URLSearchParams(window.location.search).get("site");
+    // Venue du diagnostic express (?site=&type=) : l'adresse analysée et le type choisi amorcent le besoin, sans écraser une saisie.
+    const parametres = new URLSearchParams(window.location.search);
+    const site = parametres.get("site");
     if (site && site.length <= 300 && /^https?:\/\/[^\s]+$/i.test(site) && champBesoin.current && champBesoin.current.value === "") {
-      champBesoin.current.value = t("siteAnalyse", { adresse: site });
+      const type = parametres.get("type");
+      const lignes = [t("siteAnalyse", { adresse: site })];
+      if (estTypeSite(type)) lignes.push(t("typeAnalyse", { type: typesSite(type) }));
+      champBesoin.current.value = lignes.join("\n");
     }
-  }, [t]);
+  }, [t, typesSite]);
 
   useEffect(() => {
     if (etat.statut === "succes") accuse.current?.focus();

@@ -17,7 +17,7 @@ async function verifierAccessibilite(page: Page) {
 
 async function deposerDemande(page: Page, institution: string) {
   await page.goto("/contact");
-  await page.getByLabel("Institution").fill(institution);
+  await page.getByLabel("Nom de la structure").fill(institution);
   await page.getByLabel("Nom et prénom").fill("Personne Test");
   await page.getByLabel("Fonction").fill("Chargée de communication");
   await page.getByLabel("Adresse e-mail").fill(`test-demande-${randomUUID().slice(0, 8)}@exemple.org`);

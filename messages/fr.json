@@ -279,14 +279,14 @@
   "contact": {
     "meta": {
       "titre": "Demander un diagnostic",
-      "description": "Présentez votre institution et votre besoin : demande de diagnostic auprès de SIKOLO Agence Conseil."
+      "description": "Présentez votre structure et votre besoin : demande de diagnostic auprès de SIKOLO Agence Conseil."
     },
     "titre": "Demander un diagnostic",
-    "intro": "Présentez votre institution et votre besoin. Les informations transmises restent confidentielles.",
+    "intro": "Présentez votre structure et votre besoin. Les informations transmises restent confidentielles.",
     "obligatoire": "obligatoire",
     "champsObligatoires": "Tous les champs sont obligatoires, sauf le pôle concerné.",
     "champs": {
-      "institution": "Institution",
+      "institution": "Nom de la structure",
       "nom": "Nom et prénom",
       "fonction": "Fonction",
       "email": "Adresse e-mail",
@@ -307,7 +307,7 @@
     "erreurServeur": "Un incident technique a empêché l’envoi. Vos informations sont conservées dans le formulaire : réessayez dans un instant.",
     "erreurLimite": "Trop de demandes ont été envoyées en peu de temps. Vos informations sont conservées dans le formulaire : réessayez dans une heure.",
     "erreurs": {
-      "institution": "Indiquez le nom de l’institution (2 à 200 caractères).",
+      "institution": "Indiquez le nom de la structure (2 à 200 caractères).",
       "nom": "Indiquez votre nom (2 à 200 caractères).",
       "fonction": "Indiquez votre fonction (2 à 200 caractères).",
       "email": "Indiquez une adresse e-mail valide.",
@@ -317,7 +317,8 @@
       "consentement": "Votre accord est nécessaire pour traiter la demande."
     },
     "autresMoyens": "Nous joindre autrement",
-    "siteAnalyse": "Site analysé : {adresse}"
+    "siteAnalyse": "Site analysé : {adresse}",
+    "typeAnalyse": "Type de site : {type}"
   },
   "legal": {
     "aCompleter": "À compléter",
@@ -346,7 +347,7 @@
       "responsableTitre": "Responsable du traitement",
       "responsable": "Identité et coordonnées du responsable du traitement.",
       "donneesTitre": "Données recueillies",
-      "donnees": "Le formulaire « Demander un diagnostic » recueille : le nom de l’institution, vos nom et prénom, votre fonction, votre adresse e-mail, votre numéro de téléphone, la description de votre besoin et, si vous l’indiquez, le pôle concerné.",
+      "donnees": "Le formulaire « Demander un diagnostic » recueille : le nom de votre structure, vos nom et prénom, votre fonction, votre adresse e-mail, votre numéro de téléphone, la description de votre besoin et, si vous l’indiquez, le pôle concerné.",
       "diagnosticTitre": "Diagnostic express",
       "diagnostic": "Le diagnostic express n’enregistre ni l’adresse analysée ni le résultat. Pour limiter les abus, une empreinte chiffrée de votre adresse IP, jamais l’adresse elle-même, est conservée 24 heures puis effacée.",
       "finaliteTitre": "Finalité",
